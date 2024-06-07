@@ -42,3 +42,26 @@ end
     Sales->>Sales: Add Sales Forecast
     Sales-->>-Client: Service Proposal & Bid
 ```
+
+## Bidding Result
+
+```mermaid
+sequenceDiagram
+    actor Client 
+
+box Sanjel
+    actor Sales
+    actor Engineering
+    actor Operation
+    actor Logistics
+    actor accounting
+end
+    Client->>+Sales: Binding Result
+    alt Won
+      Sales->>Operation: Operation Forecast
+    end
+    opt Lost
+      Sales->>Sales: Archive Proposal
+    end
+
+```

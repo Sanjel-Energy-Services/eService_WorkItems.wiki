@@ -1,5 +1,7 @@
 # High Level
 
+## Client vs Sanjel
+
 ```mermaid
 sequenceDiagram
 box Oil & Gas Industry
@@ -12,7 +14,30 @@ end
     Sanjel->>Sanjel: Perform Cementing Service
     Sanjel->>Client: Service Report & Invoice
     Client->>Sanjel: Make Payment
+    Sanjel->>Sanjel: Post Job Analisys
     
 
 ```
 
+# Sanjel Internal Flow
+
+## Bidding
+
+```mermaid
+sequenceDiagram
+    actor Client 
+
+box Sanjel
+    actor Sales
+    actor Engineering
+    actor Operation
+    actor Logistics
+    actor accounting
+end
+    Client->>+Sales: Cementing Service Invitation
+    Sales->>+Engineering: Request Job Design
+    Engineering -->>-Sales: Job Design
+    Sales->>Sales: Prepare Job Proposal & Bid
+    Sales->>Sales: Add Sales Forecast
+    Sales-->>-Client: Service Proposal & Bid
+```

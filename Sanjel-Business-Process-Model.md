@@ -9,7 +9,7 @@ box Oil & Gas Industry
     actor Sanjel
 end
     Client->>Sanjel: Cementing Service Invitation
-    Sanjel->>Client: Service Proposal & Bid
+    Sanjel->>Client: Service Proposal & Bidding
     Client->>Sanjel: Cementing Service Request
     Sanjel->>Sanjel: Perform Cementing Service
     Sanjel->>Client: Service Report & Invoice
@@ -21,7 +21,7 @@ end
 
 # Sanjel Internal Flow
 
-## Bidding
+## Service Proposal & Bidding
 
 ```mermaid
 sequenceDiagram

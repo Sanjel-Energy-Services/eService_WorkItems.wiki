@@ -10,6 +10,7 @@ box Oil & Gas Industry
 end
     Client->>Sanjel: Cementing Service Invitation
     Sanjel->>Client: Service Proposal & Bidding
+    Client->>Sanjel: Bidding Result
     Client->>Sanjel: Cementing Service Request
     Sanjel->>Sanjel: Perform Cementing Service
     Sanjel->>Client: Service Report & Invoice

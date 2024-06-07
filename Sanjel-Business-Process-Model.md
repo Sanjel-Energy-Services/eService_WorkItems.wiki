@@ -36,6 +36,8 @@ box Sanjel
     actor accounting
 end
     Client->>+Sales: Cementing Service Invitation
+    Sales->>+accounting: Credit Checking
+    accounting-->>-Sales: Credit Result
     Sales->>+Engineering: Request Job Design
     Engineering -->>-Sales: Job Design
     Sales->>Sales: Prepare Job Proposal & Bid
@@ -58,7 +60,11 @@ box Sanjel
 end
     Client->>+Sales: Binding Result
     alt Won
-      Sales->>Operation: Operation Forecast
+      Sales->>Operation: Notify
+      Operation->>Operation: Operation Forecast
+      Operation->>Operation: Resource Planning
+      Operation->>Logistics: Notify
+      Logistics->>Logistics: Material Forecast
     end
     opt Lost
       Sales->>Sales: Archive Proposal

@@ -71,3 +71,25 @@ end
     end
 
 ```
+
+## Cementing Service Request
+
+```mermaid
+sequenceDiagram
+    actor Client 
+
+box Sanjel
+    actor Operation
+    actor Logistics
+    actor accounting
+end
+    Client->>Operation: Cementing Service Request
+    Operation->>Operation: Find Program
+    Operation->>Client: Request Job Info Confirmation
+    Client-->>Operation: Confirm Job Infomation
+    Operation->>Operation: Create Call Sheet
+    Operation->>Operation: Assign Resources
+    Operation-->>Logistics: Notify
+    Logistics->>Logistics: Prepare Material
+
+```

@@ -39,7 +39,7 @@ end
     Sales->>+Engineering: Request Job Design
     Engineering -->>-Sales: Job Design
     Sales->>Sales: Prepare Job Proposal & Bid
-    Sales->>Sales: Add Sales Forecast
+    Sales->>Sales: Sales Forecast
     Sales-->>-Client: Service Proposal & Bid
 ```
 

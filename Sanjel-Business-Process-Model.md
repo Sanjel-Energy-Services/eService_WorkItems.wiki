@@ -90,7 +90,7 @@ end
     Operation->>Operation: Create Call Sheet
     Operation->>Operation: Plan Crew
     Operation->>Operation: Plan Equipment
-    Logistics->>Logistics: Plan Material
+    Operation->>Operation: Plan Material
     Operation-->>Logistics: Notify
     Logistics->>Logistics: Prepare Material
 

@@ -1,3 +1,4 @@
+```mermaid
 sequenceDiagram
     actor B as Operation Dispatch
 box Logistics
@@ -21,3 +22,4 @@ F-->>E: Blend Loaded
 A->>D: Call Bulker Crew
 D->>D: Ship Blend
 D->>E: Blend On Location
+```

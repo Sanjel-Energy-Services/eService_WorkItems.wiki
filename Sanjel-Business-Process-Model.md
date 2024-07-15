@@ -88,7 +88,9 @@ end
     Operation->>Client: Request Job Info Confirmation
     Client-->>Operation: Confirm Job Infomation
     Operation->>Operation: Create Call Sheet
-    Operation->>Operation: Assign Resources
+    Operation->>Operation: Plan Crew
+    Operation->>Operation: Plan Equipment
+    Logistics->>Logistics: Plan Material
     Operation-->>Logistics: Notify
     Logistics->>Logistics: Prepare Material
 

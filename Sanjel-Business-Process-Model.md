@@ -58,7 +58,7 @@ box Sanjel
     actor Logistics
     actor accounting
 end
-    Client->>+Sales: Binding Result
+    Client->>+Sales: Bidding Result
     alt Won
       Sales->>Operation: Notify
       Operation->>Operation: Operation Forecast

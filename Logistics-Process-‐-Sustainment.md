@@ -1,4 +1,4 @@
-# # 1. Put logistics functionality in a single location
+# 1. Put logistics functionality in a single location
 
 ```mermaid
 

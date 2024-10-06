@@ -120,7 +120,6 @@ classDiagram
     }
 
     class RigJobViewModelBase {
-        +BinSectionModel BinSectionModel
         +int RowMergeNumber
         +StyledCell SequenceNumber
         +StyledCell Rig
@@ -287,7 +286,6 @@ classDiagram
     }
 
     class RigJobViewModelBase {
-        +BinSectionModel BinSectionModel
         +int RowMergeNumber
         +StyledCell SequenceNumber
         +StyledCell Rig
@@ -361,7 +359,6 @@ classDiagram
     }
 
     class RigJobViewModelBase {
-        +BinSectionModel BinSectionModel
         +int RowMergeNumber
         +StyledCell SequenceNumber
         +StyledCell Rig

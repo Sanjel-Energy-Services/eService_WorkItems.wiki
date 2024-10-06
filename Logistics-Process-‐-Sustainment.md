@@ -1,4 +1,4 @@
-# Sequence Diagram for overall Logistics Process
+## Sequence Diagram for overall Logistics Process
 
 ```mermaid
 
@@ -27,7 +27,9 @@ sequenceDiagram
     LogisticsDispatch->>JobBoard: 4. Logistics decides go with Bulker Crew
 
 ```
-#Class Diagram for overall Logistics Process 
+
+## Class Diagram for overall Logistics Process 
+
 ```mermaid
 classDiagram
     class LogisticsDispatch {
@@ -64,7 +66,7 @@ classDiagram
 
 ```
 
-# Class Diagram for ViewModels which can reflect the UI structure
+## Class Diagram for ViewModels which can reflect the UI structure
 
 ```mermaid
 
@@ -222,7 +224,7 @@ classDiagram
 
 ```
 
-# Class Diagram for RigBoard ViewModels
+## Class Diagram for RigBoard ViewModels
 
 ```mermaid
 
@@ -267,7 +269,7 @@ classDiagram
 
 ```
 
-# Class Diagram for JobBoard ViewModels
+## Class Diagram for JobBoard ViewModels
 
 ```mermaid
 
@@ -342,7 +344,7 @@ classDiagram
 
 ```
 
-# Class Diagram for BulkPlant ViewModels
+## Class Diagram for BulkPlant ViewModels
 
 ```mermaid
 
@@ -391,7 +393,7 @@ classDiagram
 
 ```
 
-# Class Diagram for Crew ViewModels
+## Class Diagram for Crew ViewModels
 
 ```mermaid
 classDiagram

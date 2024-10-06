@@ -1,5 +1,3 @@
-# 1. Put logistics functionality in a single location
-
 ```mermaid
 
 sequenceDiagram
@@ -61,5 +59,162 @@ classDiagram
     LogisticsDispatch --> BulkPlant
     LogisticsDispatch --> CrewManagement
     LogisticsDispatch --> JobBoard
+
+```
+
+```mermaid
+
+classDiagram
+    class RigBoardViewModel {
+    }
+
+    RigBoardViewModel *--> "*" RigJobViewModel : RigJobViewModels
+    RigBoardViewModel *--> "1" RetrievalCondition
+
+    class RetrievalCondition  {
+        +int BR
+        +int RD
+        +int Edm
+        +int Eds
+        +int GP
+        +int FSJ
+        +int EST
+        +int SC
+        +int KD
+        +int LLD
+        +int LLB
+        +int NW
+        +int DrillingRig
+        +int ServiceRig
+        +int IsProjectRig
+        +int IsPrejobTesting
+        +int Alerted
+        +int Pending
+        +int Confirmed
+        +int Dispatched
+        +int Scheduled
+        +int InProgress
+        +int Completed
+        +int IsShowFutureJobs
+        +bool IsChange
+        +int PageNumber
+    }
+
+    class ModelBase~Entity~ {
+        +string LoggedUser
+        +IMemoryCache _memoryCache
+        +virtual void PopulateFrom(TEntity entity)
+        +virtual void PopulateTo(TEntity entity)
+   }
+
+    ModelBase~Entity~   *--> "1" NoteModel : NoteModel
+
+    class NoteModel {
+
+    }
+
+    class RigJobViewModelBase {
+        +BinSectionModel BinSectionModel
+        +int RowMergeNumber
+        +StyledCell SequenceNumber
+        +StyledCell Rig
+        +StyledCell Bin
+        +int Sequence
+        +bool IsBulkPlant
+    }
+
+    RigJobViewModelBase   *--> "1" BinSectionModel : BinSectionModel
+    class BinSectionModel {
+
+    }
+
+    class RigJobViewModel {
+        +StyledCell Lsd
+        +StyledCell Company
+        +StyledCell Job
+        +StyledCell Date
+        +StyledCell Bl1
+        +StyledCell Bl2
+        +StyledCell Bl3
+        +StyledCell Crew
+        +StyledCell Notes
+        +StyledCell ConsultantContacts
+    }
+
+    RigJobViewModel *--> "1" BlendProductHaulModel : BlendProductHaulModel1
+    RigJobViewModel *--> "1" BlendProductHaulModel : BlendProductHaulModel2
+    RigJobViewModel *--> "1" BlendProductHaulModel : BlendProductHaulModel3
+    RigJobViewModel *--> "1" ConsultantViewModel : ConsultantViewModel
+    RigJobViewModel *--> "*" RigJobCrewSectionModel : RigJobCrewSectionModels
+    RigJobViewModel *--> "*" CrewModel : CrewModels
+    RigJobViewModel *--> "*" ThirdPartyCrewModel : ThirdPartyCrewModels
+    RigJobViewModel *--> "*" ProductHaulLoad : ProductHaulLoadList
+
+    class BlendProductHaulModel {
+    }
+
+    class ConsultantViewModel {
+    }
+
+    class RigJobCrewSectionModel {
+    }
+
+    class CrewModel {
+    }
+
+    class ThirdPartyCrewModel {
+    }
+
+    class ProductHaulLoad {
+    }
+
+    class BulkPlantJobViewModel  {
+        +StyledCell Capacity
+        +StyledCell BlendInBin
+        +StyledCell Quantity
+        +StyledCell TestingStatus
+        +StyledCell BlendScheduled
+        +StyledCell ScheduledQuantity
+        +StyledCell BlendingStatus
+        +StyledCell RigName
+        +StyledCell CSNum
+        +StyledCell ClientName
+        +StyledCell BinReqNum
+        +StyledCell BlendReqNum
+    }
+
+    class CrewViewModel {
+        +StyledCell Units
+        +StyledCell Workers
+        +StyledCell JobInformation
+        +StyledCell Notes
+        +string CrewType
+        +int CrewTypeId
+        +StyledCell Rotation
+        +string JobInfo
+    }
+
+    CrewViewModel *--> "*" TruckUnitModel : UnitModels
+    CrewViewModel *--> "*" EmployeeModel : EmployeeModels
+    CrewViewModel *--> "*" ScheduleModel : ScheduleModels
+    CrewViewModel *--> "*" CrewScheduleViewModel : CrewScheduleViewModels
+
+    class TruckUnitModel {
+
+    }
+    class EmployeeModel {
+
+    }
+    class ScheduleModel {
+
+    }
+    class CrewScheduleViewModel{
+        
+    }
+
+    ModelBase~Entity~  <|--  RigJobViewModelBase
+    RigJobViewModelBase  <|--  RigJobViewModel
+    RigJobViewModelBase  <|--  BulkPlantJobViewModel
+    ModelBase~Entity~  <|--  CrewViewModel
 
 ```

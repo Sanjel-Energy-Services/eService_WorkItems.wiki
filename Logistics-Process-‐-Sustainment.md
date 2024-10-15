@@ -456,21 +456,6 @@ classDiagram
     }
 
     class ProductHaulLoadModel {
-        ```mermaid
-classDiagram
-    class ModelBase~Entity~ {
-        +string LoggedUser
-        +IMemoryCache _memoryCache
-        +virtual void PopulateFrom(TEntity entity)
-        +virtual void PopulateTo(TEntity entity)
-   }
-
-    ModelBase~Entity~   *--> "1" NoteModel : NoteModel
-
-    class NoteModel {
-    }
-
-    class ProductHaulLoadModel {
          
         + int ProductHaulLoadId  
         + int ProductHaulId  
@@ -505,6 +490,7 @@ classDiagram
         + int BlendSectionId  
         + bool IsBlendTest  
         + string StatusString 
+        
     }
 
  
@@ -515,11 +501,6 @@ classDiagram
 
 
 
-    }
-
- 
-
-    ModelBase~Entity~  <|--  ProductHaulLoadModel
 
 
 

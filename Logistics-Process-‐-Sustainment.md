@@ -456,8 +456,7 @@ classDiagram
     }
 
     class ProductHaulLoadModel {
-        +ProductHaulLoadId 
-                + ProductHaulLoadId 
+        + ProductHaulLoadId 
         + ProductHaulId 
         + CallSheetNumber 
         + RigName 
@@ -483,7 +482,7 @@ classDiagram
         + HaulAmount  
         + BinInformationId  
         + BinInformationName  
-        +IsTotalBlendTonnage 
+        + IsTotalBlendTonnage 
         + TotalBlendWeight 
         + BaseBlendWeight 
         + BlendSectionId 

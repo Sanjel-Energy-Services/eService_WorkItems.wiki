@@ -440,7 +440,7 @@ classDiagram
 
 ```
 
-## Class Diagram for Crew ProductHaulLoadModel
+## Class Diagram for ProductHaulLoadModel
 ```mermaid
 classDiagram
     class ModelBase~Entity~ {

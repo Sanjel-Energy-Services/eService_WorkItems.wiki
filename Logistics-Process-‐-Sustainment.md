@@ -456,39 +456,65 @@ classDiagram
     }
 
     class ProductHaulLoadModel {
-        + ProductHaulLoadId 
-        + ProductHaulId 
-        + CallSheetNumber 
-        + RigName 
-        + RigId 
-        + Category 
-        + BaseBlend 
-        + BaseBlendName 
-        + Amount 
-        + BulkUnitName 
-        + TractorUnitName 
-        + Driver 
-        + BinNumber 
-        + BinId 
-        + PodIndex  
-        + MixWater 
-        + Yield 
-        + Density 
-        + BulkVolume 
-        + SackWeight 
-        + ServicePointName 
-        + BulkPlantName 
-        + BulkPlantId 
-        + HaulAmount  
-        + BinInformationId  
-        + BinInformationName  
-        + IsTotalBlendTonnage 
-        + TotalBlendWeight 
-        + BaseBlendWeight 
-        + BlendSectionId 
-        + IsBlendTest 
-        + StatusString 
-        
+        ```mermaid
+classDiagram
+    class ModelBase~Entity~ {
+        +string LoggedUser
+        +IMemoryCache _memoryCache
+        +virtual void PopulateFrom(TEntity entity)
+        +virtual void PopulateTo(TEntity entity)
+   }
+
+    ModelBase~Entity~   *--> "1" NoteModel : NoteModel
+
+    class NoteModel {
+    }
+
+    class ProductHaulLoadModel {
+         
+        + int ProductHaulLoadId  
+        + int ProductHaulId  
+        + int CallSheetNumber  
+        + string RigName  
+        + int RigId  
+        + string Category  
+        + string BaseBlend  
+        + string BaseBlendName  
+        + double Amount  
+        + string BulkUnitName  
+        + string TractorUnitName  
+        + string Driver  
+        + string BinNumber  
+        + int BinId  
+        + int PodIndex  
+        + double MixWater  
+        + double Yield  
+        + double Density  
+        + double BulkVolume  
+        + double SackWeight  
+        + string ServicePointName  
+        + string BulkPlantName  
+        + int BulkPlantId  
+    
+        + double HaulAmount  
+        + int BinInformationId  
+        + string BinInformationName  
+        + bool IsTotalBlendTonnage  
+        + double TotalBlendWeight  
+        + double BaseBlendWeight  
+        + int BlendSectionId  
+        + bool IsBlendTest  
+        + string StatusString 
+    }
+
+ 
+
+    ModelBase~Entity~  <|--  ProductHaulLoadModel
+
+
+
+
+
     }
 
  

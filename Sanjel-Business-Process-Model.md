@@ -93,5 +93,6 @@ end
     Operation->>Operation: Plan Material
     Operation-->>Logistics: Notify
     Logistics->>Logistics: Prepare Material
+    Logistics->>Logistics: Deliver Material
 
 ```

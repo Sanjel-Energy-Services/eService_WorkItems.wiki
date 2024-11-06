@@ -96,3 +96,18 @@ end
     Logistics->>Logistics: Deliver Material
 
 ```
+## Deliver Material
+
+```mermaid
+sequenceDiagram
+    actor Logistics
+
+box Product Haul System
+    participant ProductHaulBoard
+end
+    Logistics->>ProductHaulBoard: Schedule Product Haul
+    Logistics->>ProductHaulBoard: View Product Haul
+    Logistics->>ProductHaulBoard: Re-Schedule Product Haul
+    Logistics->>ProductHaulBoard: Cancel Product Haul
+
+```

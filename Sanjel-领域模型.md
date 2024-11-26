@@ -40,6 +40,87 @@ BinInformation "1"-->"1" Bin
 -	JobDesign: Entity is renamed for concept Program to avoid potential naming conflict with system reserved name
 -	JobDesginPumpingJobSection: It contains information as per Job Type. It will provide the information for each Job (RigJob or EstimateJob)
 
+
+## Blend Request Oriented Domain Model
+
+```mermaid
+classDiagram
+class JobDesign {
+<<Program>>
++ProgramId
++ProgramRevision
+}
+class JobDesignPumpingJobSection
+class JobDesignBlendSection
+class CallSheetBlendSection
+class BlendSection {
++Id
++BlendCategory
++NeedTest
++Yield
++SackWeight
++MixWater
+}
+class CallSheet{
++Id
+}
+class BlendChemical {
++IsAirborneHarzard
++NeedFlush
++Yield
+}
+class RigJob {
++CallSheetNumber
++JobDateTime
++ClientRpresentative
++ServicePoint
++JobType
++Rig
+WellLocation
+}
+class BlendRequest { 
+<<ProductHaulLoad>>
++BaseBlendWeight
++TotalBlendWeight
++IsTotalBlendTonnage
++Unit
++ProductHaulLoadLifeStatus
++EstimateLoadTime
++ExpectedOnLocationTime
++BlendShippingStatus
++BlendTestingStatus
++DispatchedBy
++Comments
+}
+class BinInformation {
++PodIndex
+}
+class Bin
+class BulkPlant {
+<<Rig>>
+}
+class Customer
+BlendSection<|--JobDesignBlendSection
+BlendSection<|--CallSheetBlendSection
+RigJob-->Rig
+CallSheet..>JobDesignPumpingJobSection
+RigJob<-->CallSheet : equivalence
+CallSheet "1"*-->"1..*" CallSheetBlendSection
+JobDesign "1"*-->"1..*" JobDesignPumpingJobSection
+JobDesignPumpingJobSection "1"*-->"1..*" JobDesignBlendSection
+BulkPlant "1" <-- "0..*" BinInformation
+BinInformation "*"-->"1" Bin
+BlendRequest --> BlendChemical
+BlendChemical..>BlendSection : Gerenerated From
+CallSheet <.. BlendRequest
+BlendRequest --> BulkPlant : Blended By
+BlendRequest-->BinInformation : Load To
+Customer<--RigJob
+
+```
+
+### Property ProductHaul, SourceStorage are not in use.
+
 ## Schedule Oriented Domain Model
 
 ```mermaid

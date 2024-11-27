@@ -148,7 +148,7 @@ Id
 BlendTestingStatus
 IsAirborneHazard
 }
-Rig "1" <-- "0..*" BinInformation: Assign To
+Rig "1" <-- "0..*" BinInformation: Working In
 BinInformation "*"-->"1" Bin: Per Pod
 BinInformation --> BlendChemical: Contains
 BinInformation-->ServicePoint: Assign To

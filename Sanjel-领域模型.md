@@ -118,6 +118,8 @@ BlendRequest-->BinInformation : Load To
 Customer<--RigJob
 
 ```
+### Property ProductHaul, SourceStorage are not in use.
+
 ## BinInformation Oriented Domain Model
 
 ```mermaid
@@ -153,9 +155,8 @@ BinInformation-->ServicePoint: Assign To
 ProductHaulLoad-->BlendChemical: Load To Bin
 BinInformation..>ProductHaulLoad
 ```
+### BinStatus definition is not 100% right now. 
 
-
-### Property ProductHaul, SourceStorage are not in use.
 
 ## Schedule Oriented Domain Model
 

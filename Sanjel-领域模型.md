@@ -118,6 +118,42 @@ BlendRequest-->BinInformation : Load To
 Customer<--RigJob
 
 ```
+## BinInformation Oriented Domain Model
+
+```mermaid
+classDiagram
+class ServicePoint
+class Rig
+class BinInformation {
+ BlendChemical
+ Quantity
+ WorkingServicePoint
+ PodIndex
+ Capacity
+ LastProductHaulLoadId
+ BlendTestingStatus
+ BinStatus
+ Quatity
+ Volume
+}
+class Bin{
+PodCount
+}
+class BlendChemical
+class ProductHaulLoad {
+<<BlendRequest>>
+Id
+BlendTestingStatus
+IsAirborneHazard
+}
+Rig "1" <-- "0..*" BinInformation: Assign To
+BinInformation "*"-->"1" Bin: Per Pod
+BinInformation --> BlendChemical: Contains
+BinInformation-->ServicePoint: Assign To
+ProductHaulLoad-->BlendChemical: Load To Bin
+BinInformation..>ProductHaulLoad
+```
+
 
 ### Property ProductHaul, SourceStorage are not in use.
 

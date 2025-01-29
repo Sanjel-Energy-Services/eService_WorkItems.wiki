@@ -118,7 +118,75 @@ BatchRequest"1" <-- "1..*"BlendCut
 BlendCut"1" --> "1..*"BlendSample 
 
 ```
-### Property ProductHaul, SourceStorage are not in use.
+## Product Haul Oriented Domain Model
+
+```mermaid
+classDiagram
+class Bin
+class ProductHaul
+class ProductHaulLoad {
+<<BlendRequest>>
++ BlendTestingStatus
+}
+class RigJobSanjelCrewSection
+class RigJobThirdPartyCrewSection
+class SanjelCrewSchedule
+class ThirdPartyCrewSchedule
+class UnitSchedule
+class WorkerSchedule
+class RigJob
+class SanjelCrew
+class ThirdPartyCrew
+class RigJobCrewSection
+class Employee
+class TruckUnit
+class ShippingLoadSheet {
++ Rig
++ CallSheetNumber
++ Client
++ ClientRep
++ Destination
++ BlendDescription
++ BlendShippingStatus
++ IsGoWithCrew
+}
+class PodLoad {
++ PodIndex
++ LoadAmount
+}
+class BlendUnloadSheet {
++Weight
+}
+class BinInformation 
+class LabSample
+ProductHaul"0..1"<--"1..*" ProductHaulLoad
+RigJobSanjelCrewSection --> ProductHaul
+SanjelCrew o-- TruckUnit
+SanjelCrew o-- Employee
+RigJobCrewSection "0..*" -->"0..1"RigJob
+RigJobCrewSection "0..*" -->"0..1"ProductHaul
+RigJobSanjelCrewSection" 1"<--"1"SanjelCrewSchedule
+RigJobThirdPartyCrewSection "1"<--"1"ThirdPartyCrewSchedule
+RigJobSanjelCrewSection "1..*"-->"1"SanjelCrew
+RigJobThirdPartyCrewSection "1..*" -->"1"ThirdPartyCrew
+RigJobCrewSection<|--RigJobSanjelCrewSection
+RigJobCrewSection<|--RigJobThirdPartyCrewSection
+UnitSchedule"1..*"-->"1"TruckUnit
+WorkerSchedule"1..*"-->"1"Employee
+SanjelCrewSchedule *--> UnitSchedule
+SanjelCrewSchedule *--> WorkerSchedule
+ProductHaulLoad"Destination"-->"0..1"BinInformation
+ProductHaul *--> ShippingLoadSheet
+ProductHaul *--> PodLoad
+PodLoad --> ShippingLoadSheet
+ShippingLoadSheet"SourceStorage"-->"0..1"BinInformation
+ShippingLoadSheet *-- BlendUnloadSheet
+ShippingLoadSheet --> ProductHaulLoad
+BlendUnloadSheet "DestinationStorage"-->BinInformation
+BinInformation -->ProductHaulLoad
+LabSample-->ProductHaulLoad
+BinInformation-->Bin
+```
 
 ## BinInformation Oriented Domain Model
 

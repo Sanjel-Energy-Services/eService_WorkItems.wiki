@@ -78,19 +78,14 @@ class RigJob {
 +Rig
 WellLocation
 }
-class BlendRequest { 
+class BatchRequest { 
 <<ProductHaulLoad>>
++ProgramId
++CallSheetId
++BlendCategory
++BlendSectionId
 +BaseBlendWeight
 +TotalBlendWeight
-+IsTotalBlendTonnage
-+Unit
-+ProductHaulLoadLifeStatus
-+EstimateLoadTime
-+ExpectedOnLocationTime
-+BlendShippingStatus
-+BlendTestingStatus
-+DispatchedBy
-+Comments
 }
 class BinInformation {
 +PodIndex
@@ -100,6 +95,7 @@ class BulkPlant {
 <<Rig>>
 }
 class Customer
+class BlendCut
 BlendSection<|--JobDesignBlendSection
 BlendSection<|--CallSheetBlendSection
 RigJob-->Rig
@@ -108,14 +104,18 @@ RigJob<-->CallSheet : equivalence
 CallSheet "1"*-->"1..*" CallSheetBlendSection
 JobDesign "1"*-->"1..*" JobDesignPumpingJobSection
 JobDesignPumpingJobSection "1"*-->"1..*" JobDesignBlendSection
-BulkPlant "1" <-- "0..*" BinInformation
+Rig "1" <-- "0..*" BinInformation
+BulkPlant --|> Rig
 BinInformation "*"-->"1" Bin
-BlendRequest --> BlendChemical
+BatchRequest --> BlendChemical
 BlendChemical..>BlendSection : Gerenerated From
-CallSheet <.. BlendRequest
-BlendRequest --> BulkPlant : Blended By
-BlendRequest-->BinInformation : Load To
+CallSheet <.. BatchRequest
+BatchRequest --> BulkPlant : Blended By
+BatchRequest-->BinInformation : Load To
 Customer<--RigJob
+BatchRequest"1" --> "1..*"BlendSection
+BatchRequest"1" <-- "1..*"BlendCut
+BlendCut"1" --> "1..*"BlendSample 
 
 ```
 ### Property ProductHaul, SourceStorage are not in use.

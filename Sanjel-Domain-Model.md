@@ -124,8 +124,8 @@ BlendCut"1" --> "1..*"BlendSample
 classDiagram
 class Bin
 class ProductHaul
-class ProductHaulLoad {
-<<BlendRequest>>
+class BatchRequest {
+<<ProductHaulLoad>>
 + BlendTestingStatus
 }
 class RigJobSanjelCrewSection
@@ -157,15 +157,16 @@ class PodLoad {
 class BlendUnloadSheet {
 +Weight
 }
-class BinInformation 
-class LabSample
-ProductHaul"0..1"<--"1..*" ProductHaulLoad
-RigJobSanjelCrewSection --> ProductHaul
+class BinInformation {
++BatchRequestId
+}
+class Rig
+
+ProductHaul"0..1"<--"1..*" BatchRequest
 SanjelCrew o-- TruckUnit
 SanjelCrew o-- Employee
 RigJobCrewSection "0..*" -->"0..1"RigJob
 RigJobCrewSection "0..*" -->"0..1"ProductHaul
-RigJobSanjelCrewSection" 1"<--"1"SanjelCrewSchedule
 RigJobThirdPartyCrewSection "1"<--"1"ThirdPartyCrewSchedule
 RigJobSanjelCrewSection "1..*"-->"1"SanjelCrew
 RigJobThirdPartyCrewSection "1..*" -->"1"ThirdPartyCrew
@@ -175,19 +176,20 @@ UnitSchedule"1..*"-->"1"TruckUnit
 WorkerSchedule"1..*"-->"1"Employee
 SanjelCrewSchedule *--> UnitSchedule
 SanjelCrewSchedule *--> WorkerSchedule
-ProductHaulLoad"Destination"-->"0..1"BinInformation
+BatchRequest"Destination"-->"0..1"BinInformation
 ProductHaul *--> ShippingLoadSheet
 ProductHaul *--> PodLoad
 PodLoad --> ShippingLoadSheet
 ShippingLoadSheet"SourceStorage"-->"0..1"BinInformation
 ShippingLoadSheet *-- BlendUnloadSheet
-ShippingLoadSheet --> ProductHaulLoad
+ShippingLoadSheet --> BatchRequest
 BlendUnloadSheet "DestinationStorage"-->BinInformation
-BinInformation -->ProductHaulLoad
-LabSample-->ProductHaulLoad
+BinInformation -->BatchRequest
+RigJob"*"-->Rig
+BinInformation"*"-->Rig
 BinInformation-->Bin
-```
 
+```
 ## BinInformation Oriented Domain Model
 
 ```mermaid

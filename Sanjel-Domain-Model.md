@@ -113,7 +113,7 @@ CallSheet <.. BatchRequest
 BatchRequest --> BulkPlant : Blended By
 BatchRequest-->BinInformation : Load To
 Customer<--RigJob
-BatchRequest"1" --> "1..*"BlendSection
+BatchRequest"1..*" --> "1"BlendSection
 BatchRequest"1" <-- "1..*"BlendCut
 BlendCut"1" --> "1..*"BlendSample 
 

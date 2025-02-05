@@ -101,8 +101,8 @@ BlendSection<|--CallSheetBlendSection
 RigJob-->Rig
 CallSheet..>JobDesignPumpingJobSection
 RigJob<-->CallSheet : equivalence
-CallSheet "1"*-->"1..*" CallSheetBlendSection
-JobDesign "1"*-->"1..*" JobDesignPumpingJobSection
+CallSheet "1"*-->"1..*" CallSheetBlendSection: Need these blend
+JobDesign "1"*-->"1..*" JobDesignPumpingJobSection: Need these blend
 JobDesignPumpingJobSection "1"*-->"1..*" JobDesignBlendSection
 Rig "1" <-- "0..*" BinInformation
 BulkPlant --|> Rig
@@ -113,7 +113,7 @@ CallSheet <.. BatchRequest
 BatchRequest --> BulkPlant : Blended By
 BatchRequest-->BinInformation : Load To
 Customer<--RigJob
-BatchRequest"1..*" --> "1"BlendSection
+BatchRequest"1..*" --> "1"BlendSection: Mixed in batches
 BatchRequest"1" <-- "1..*"BlendCut
 BlendCut"1" --> "1..*"BlendSample 
 

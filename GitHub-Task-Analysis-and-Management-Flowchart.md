@@ -19,7 +19,7 @@ graph TD
     N --> O[Task Analysis Completed]
 ```
 
-# GitHub Monthly Daily Standup Task Management
+# GitHub Monthly Daily Standup Task Management Flowchart
 ```mermaid
 graph TD
     A[On the 1st of each month, create a monthly stand-up meeting ticket e.g., Feb 2025 meetings] --> B[Fill in the ticket details: Iteration, Estimate Hours , Remain Hours, Category as Misc]

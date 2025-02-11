@@ -18,20 +18,21 @@ graph TD
     M --> N[Select Repository Publish  Convert to Issue]
     N --> O[Task Analysis Completed]
 ```
-#  GitHub 月度每日早会任务管理
+
+# GitHub Monthly Daily Standup Task Management
 ```mermaid
 graph TD
-    A[每月1日创建本月早会任务Ticket 名称如:Feb 2025 meetings.  ] --> B[填写该ticket的如下信息: Iteration, Estimate Hours, 0, Remain Hours, Category 为 Misc]
-    B --> C{参加每日早会}
-    C -- 不参加 --> J[不用登记工时和任务信息]
-    J -- 第二日 --> C{参加每日早会}
-    C -- 参加 --> D[What was completed yesterday?]
-    C -- 参加 --> E[ What is planned for today?]
-    C -- 参加 --> F[Any issues or blockers?]
-    D --> G[每日StandUp会议后填写任务工时信息和讨论内容]
-    E --> G[每日StandUp会议后填写任务工时信息和讨论内容]
-    F --> G[每日StandUp会议后填写任务工时信息和讨论内容]
-    G --> H{结束早会}
-    G --> C{参加每日早会}
-    H --> I[每月清理任务]
+    A[On the 1st of each month, create a monthly stand-up meeting ticket e.g., Feb 2025 meetings] --> B[Fill in the ticket details: Iteration, Estimate Hours , Remain Hours, Category as Misc]
+    B --> C{Attend daily stand-up meetings}
+    C -- Not attending --> J[No need to log work hours or task details]
+    J -- Next day --> C{Attend daily stand-up meetings}
+    C -- Attending --> D[What was completed yesterday?]
+    C -- Attending --> E[What is planned for today?]
+    C -- Attending --> F[Any issues or blockers?]
+    D --> G[Log work hours and discussion details after the stand-up meeting]
+    E --> G[Log work hours and discussion details after the stand-up meeting]
+    F --> G[Log work hours and discussion details after the stand-up meeting]
+    G --> H{End stand-up meeting}
+    G --> C{Attend daily stand-up meetings}
+    H --> I[Monthly ticket cleanup]
 ```

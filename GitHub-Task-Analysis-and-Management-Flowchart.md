@@ -18,12 +18,13 @@ graph TD
     M --> N[Select Repository Publish  Convert to Issue]
     N --> O[Task Analysis Completed]
 ```
-#  GitHub 每日早会任务管理
+#  GitHub 月度每日早会任务管理
 ```mermaid
 graph TD
     A[每月1日创建本月早会任务Ticket 名称如:Feb 2025 meetings.  ] --> B[填写该ticket的如下信息: Iteration, Estimate Hours, 0, Remain Hours, Category 为 Misc]
     B --> C{参加每日早会}
-    C -- 不参加 --> K[不用登记工时和任务信息]
+    C -- 不参加 --> J[不用登记工时和任务信息]
+    J -- 第二日 --> C{参加每日早会}
     C -- 参加 --> D[What was completed yesterday?]
     C -- 参加 --> E[ What is planned for today?]
     C -- 参加 --> F[Any issues or blockers?]
@@ -31,6 +32,6 @@ graph TD
     E --> G[每日StandUp会议后填写任务工时信息和讨论内容]
     F --> G[每日StandUp会议后填写任务工时信息和讨论内容]
     G --> H{结束早会}
-    G --> B[继续更新讨论内容]
-    G --> H[每月清理任务]
+    G --> C{参加每日早会}
+    H --> I[每月清理任务]
 ```

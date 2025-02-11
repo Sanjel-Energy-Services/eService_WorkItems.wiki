@@ -7,9 +7,9 @@ graph TD
     D --> E[Create Subtasks]
     E --> F[Create sub-issue or Add existing issue]
     F --> G[Fill Subtask Information]
-    G --> H[Iteration, Estimate Hours, Remain Hours, Category...]
+    G --> H[Fill in the ticket details: Iteration, Estimate Hours, Remain Hours, Category...]
     C -- No --> I[Fill Task Information]
-    I --> J[Iteration, Estimate Hours, Remain Hours, Category...]
+    I --> J[Fill in the ticket details: Iteration, Estimate Hours, Remain Hours, Category...]
     J --> K{Does the task require hours?}
     H --> K{Does the task require hours?}
     K -- Yes --> L[Category as Task]

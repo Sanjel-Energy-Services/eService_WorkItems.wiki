@@ -23,7 +23,7 @@ graph TD
 graph TD
     A[每月1日创建本月早会任务Ticket 名称如:Feb 2025 meetings.  ] --> B[填写该ticket的如下信息: Iteration, Estimate Hours, 0, Remain Hours, Category 为 Misc]
     B --> C{参加每日早会}
-    B -- 不参加 --> K[不用登记工时和任务信息]
+    C -- 不参加 --> K[不用登记工时和任务信息]
     C -- 参加 --> D[What was completed yesterday?]
     C -- 参加 --> E[ What is planned for today?]
     C -- 参加 --> F[Any issues or blockers?]
@@ -32,5 +32,5 @@ graph TD
     F --> G[每日StandUp会议后填写任务工时信息和讨论内容]
     G --> H{结束早会}
     G --> B[继续更新讨论内容]
-    J --> L[每月清理任务]
+    G --> H[每月清理任务]
 ```

@@ -1,4 +1,4 @@
-# GitHub Task Analysis and Management Flowchart
+# GitHub Task Analysis and Evaluate Flowchart
 ```mermaid
 graph TD
     A[Claim or Assign Task] --> B[Analyze and Evaluate Task]

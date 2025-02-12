@@ -36,3 +36,33 @@ graph TD
     G --> C{Attend daily stand-up meetings}
     H --> I[Monthly ticket cleanup]
 ```
+```mermaid
+graph TD
+    subgraph Pull Request Process
+        A[创建任务分支] -->|新功能/大版本| B[基于 develop 分支创建]
+        A -->|Bug修复/小改进| C[基于 release 分支创建]
+        B & C --> D[实现变更并更新 ReleaseData.cs]
+        D --> E[创建 Pull Request]
+        E --> F[添加审查者]
+        E --> G[关联任务 closes #<task_num>]
+        E --> H[自动触发构建和测试]
+        H --> I{测试通过?}
+        I -->|否| J[修复测试/代码]
+        J --> H
+        I -->|是| K{审查通过?}
+        K -->|否| L[处理审查意见]
+        L --> K
+        K -->|是| M{目标分支是 release→develop?}
+        M -->|是| N[普通合并]
+        M -->|否| O[Squash and Merge]
+        N & O --> P[删除分支]
+        P --> Q[自动部署到 Dev/Pre-UAT]
+    end
+
+    classDef decision fill:#f9f,stroke:#333,stroke-width:2px;
+    classDef action fill:#bbf,stroke:#333,stroke-width:2px;
+    classDef subprocess fill:#f96,stroke:#333,stroke-width:2px;
+    class I,K,M decision;
+    class A,B,C,D,E,F,G,H,J,L,N,O,P,Q action;
+    class Pull_Request_Process,Release_Process subprocess;
+```

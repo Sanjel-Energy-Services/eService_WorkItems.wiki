@@ -107,7 +107,7 @@ flowchart TD
     L --> M{Is UAT validated?}
     M -->|Yes| N[Deploy to Staging via GitHub Action]
     M -->|No| Z
-    N --> O[Create tag off of release (e.g., 1.1.0)]
+    N --> O[Create tag off of release e.g., 1.1.0]
     O --> P[Inform Sanjel Team that Staging is ready for smoke testing]
     P --> Q{Is smoke testing done?}
     Q -->|Yes| R[Arrange 5-minute outage for production deployment]

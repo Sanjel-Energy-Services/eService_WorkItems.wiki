@@ -89,7 +89,7 @@ flowchart TD
     M --> R[合并到 develop/release 分支会触发构建并部署到 Dev/Pre-UAT 环境]
     R --> S[部署到 Test/UAT 环境需要额外操作]
 ```
-
+#  GitHub Release Process Flowchart
 ```mermaid
 flowchart TD
     A[Deploy to Pre-UAT] --> B[Team validation of Pre-UAT]
@@ -119,4 +119,35 @@ flowchart TD
     V --> W[Copy action artifact to release]
     W --> X[Merge main into release]
     X --> Y[Merge release into develop]
+```
+# GitHub Release Process Flowchart(中文)
+```mermaid
+flowchart TD
+    A[部署到 Pre-UAT] --> B[团队验证 Pre-UAT]
+    B --> C{Pre-UAT 是否通过验证？}
+    C -->|是| D[通过 GitHub Action 部署到 UAT]
+    C -->|否| Z[修复问题并重新部署到 Pre-UAT]
+    D --> E[通知 Sanjel 团队 UAT 已更新]
+    E --> F[发送包含版本号的邮件]
+    F --> G[更新 ReleaseData.cs 和流水线版本变量]
+    G --> H[从 GitHub 获取当前 Release 构建号和日期]
+    H --> I[更新 Components/ReleaseNotes/ReleaseData.cs]
+    I --> J[复制当前 Release 并粘贴到下方]
+    J --> K[更新版本号和日期]
+    K --> L[移除顶部 Release 的内容]
+    L --> M{UAT 是否通过验证？}
+    M -->|是| N[通过 GitHub Action 部署到 Staging]
+    M -->|否| Z
+    N --> O[从 Release 分支创建标签 例如 1.1.0]
+    O --> P[通知 Sanjel 团队 Staging 已准备好进行冒烟测试]
+    P --> Q{冒烟测试是否完成？}
+    Q -->|是| R[安排 5 分钟停机时间以部署到生产环境]
+    Q -->|否| Z
+    R --> S[通过 GitHub Action 部署到生产环境]
+    S --> T[通知 Sanjel 团队生产环境部署已完成]
+    T --> U[将 Release 分支合并到 main]
+    U --> V[在 GitHub 中创建 Release 并关联 Git 标签]
+    V --> W[将构建产物复制到 Release]
+    W --> X[将 main 合并到 release]
+    X --> Y[将 release 合并到 develop]
 ```

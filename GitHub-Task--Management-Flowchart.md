@@ -69,7 +69,7 @@ flowchart TD
     A[创建任务分支] --> B[为分支命名，例如 '123-fix-for-wrong-header-on-scheduler']
     B --> C[在分支中实现更改]
     C --> D[在 'ReleaseData.cs' 中添加任务备注]
-    D --> E[在 GitHub 上创建 Pull Request (PR)，目标分支根据任务目的选择]
+    D --> E[在 GitHub 上创建 Pull Request PR，目标分支根据任务目的选择]
     E --> F[在 PR 右上角添加评审人]
     F --> G[在 Development 部分添加任务或写 'closes #<任务编号>']
     G --> H[PR 自动触发构建和测试]

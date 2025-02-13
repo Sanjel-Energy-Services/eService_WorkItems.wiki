@@ -63,7 +63,7 @@ flowchart TD
     M --> R[Merge to develop/release triggers build and deploy to Dev/Pre-UAT]
     R --> S[Additional actions needed for Test/UAT deployment]
 ```
-
+#  GitHub Pull Request Process Flowchart(中文)
 ```mermaid
 flowchart TD
     A[创建任务分支] --> B[为分支命名，例如 '123-fix-for-wrong-header-on-scheduler']
@@ -88,4 +88,35 @@ flowchart TD
     P -->|否| J
     M --> R[合并到 develop/release 分支会触发构建并部署到 Dev/Pre-UAT 环境]
     R --> S[部署到 Test/UAT 环境需要额外操作]
+```
+
+```mermaid
+flowchart TD
+    A[Deploy to Pre-UAT] --> B[Team validation of Pre-UAT]
+    B --> C{Is Pre-UAT validated?}
+    C -->|Yes| D[Deploy to UAT via GitHub Action]
+    C -->|No| Z[Fix issues and re-deploy to Pre-UAT]
+    D --> E[Inform Sanjel Team that UAT has been updated]
+    E --> F[Send email with version number]
+    F --> G[Update ReleaseData.cs and pipeline version variables for next release]
+    G --> H[Get current release build number and date from GitHub]
+    H --> I[Update Components/ReleaseNotes/ReleaseData.cs]
+    I --> J[Copy current release and paste below itself]
+    J --> K[Update Version and Date]
+    K --> L[Remove Items from topmost Release]
+    L --> M{Is UAT validated?}
+    M -->|Yes| N[Deploy to Staging via GitHub Action]
+    M -->|No| Z
+    N --> O[Create tag off of release (e.g., 1.1.0)]
+    O --> P[Inform Sanjel Team that Staging is ready for smoke testing]
+    P --> Q{Is smoke testing done?}
+    Q -->|Yes| R[Arrange 5-minute outage for production deployment]
+    Q -->|No| Z
+    R --> S[Deploy to Production via GitHub Action]
+    S --> T[Inform Sanjel Team that deployment to Production is complete]
+    T --> U[Merge release branch into main]
+    U --> V[Create release in GitHub and associate with git tag]
+    V --> W[Copy action artifact to release]
+    W --> X[Merge main into release]
+    X --> Y[Merge release into develop]
 ```

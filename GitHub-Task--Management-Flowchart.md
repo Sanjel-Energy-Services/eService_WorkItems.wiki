@@ -36,6 +36,8 @@ graph TD
     G --> C{Attend daily stand-up meetings}
     H --> I[Monthly ticket cleanup]
 ```
+
+#  GitHub Pull Request Process Flowchart
 ```mermaid
 graph TD
     subgraph Pull Request Process

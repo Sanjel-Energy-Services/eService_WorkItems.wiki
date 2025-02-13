@@ -48,17 +48,18 @@ flowchart TD
     F --> G[Add task to Development section or write 'closes #<task_num>']
     G --> H[PR triggers build and tests automatically]
     H --> I{Are tests passing and code reviewed?}
-    I -->|Yes| J[Merge PR to target branch]
-    I -->|No| K{Are there reviewer comments?}
-    K -->|Yes| L[Fix comments in your branch and push changes]
-    L --> H
-    K -->|No| M{Are tests failing?}
-    M -->|Yes| N[Fix tests or implementation]
-    N --> H
-    M -->|No| J
-    J --> O[Squash and Merge if multiple commits]
-    O --> P[Delete your branch after merging]
-    P --> Q[Merge to develop/release triggers build and deploy to Dev/Pre-UAT]
-    Q --> R[Additional actions needed for Test/UAT deployment]
-
+    I -->|Yes| J{Is PR from 'release' to 'develop'?}
+    J -->|Yes| K[Plain Merge to keep history consistent]
+    J -->|No| L[Squash and Merge if multiple commits]
+    K --> M[Delete your branch after merging]
+    L --> M
+    I -->|No| N{Are there reviewer comments?}
+    N -->|Yes| O[Fix comments in your branch and push changes]
+    O --> H
+    N -->|No| P{Are tests failing?}
+    P -->|Yes| Q[Fix tests or implementation]
+    Q --> H
+    P -->|No| J
+    M --> R[Merge to develop/release triggers build and deploy to Dev/Pre-UAT]
+    R --> S[Additional actions needed for Test/UAT deployment]
 ```

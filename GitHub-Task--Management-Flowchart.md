@@ -39,32 +39,26 @@ graph TD
 
 #  GitHub Pull Request Process Flowchart
 ```mermaid
-graph TD
-    subgraph Pull Request Process
-        A[创建任务分支] -->|新功能/大版本| B[基于 develop 分支创建]
-        A -->|Bug修复/小改进| C[基于 release 分支创建]
-        B & C --> D[实现变更并更新 ReleaseData.cs]
-        D --> E[创建 Pull Request]
-        E --> F[添加审查者]
-        E --> G[关联任务 closes #<task_num>]
-        E --> H[自动触发构建和测试]
-        H --> I{测试通过?}
-        I -->|否| J[修复测试/代码]
-        J --> H
-        I -->|是| K{审查通过?}
-        K -->|否| L[处理审查意见]
-        L --> K
-        K -->|是| M{目标分支是 release→develop?}
-        M -->|是| N[普通合并]
-        M -->|否| O[Squash and Merge]
-        N & O --> P[删除分支]
-        P --> Q[自动部署到 Dev/Pre-UAT]
-    end
+flowchart TD
+    A[Create a branch for your task] --> B[Name branch with meaningful name, e.g., '123-fix-for-wrong-header-on-scheduler']
+    B --> C[Implement changes in your branch]
+    C --> D[Add task note to 'ReleaseData.cs']
+    D --> E[Create a pull request on GitHub targeting the correct branch]
+    E --> F[Add reviewers in the top right section]
+    F --> G[Add task to Development section or write 'closes #<task_num>']
+    G --> H[PR triggers build and tests automatically]
+    H --> I{Are tests passing and code reviewed?}
+    I -->|Yes| J[Merge PR to target branch]
+    I -->|No| K{Are there reviewer comments?}
+    K -->|Yes| L[Fix comments in your branch and push changes]
+    L --> H
+    K -->|No| M{Are tests failing?}
+    M -->|Yes| N[Fix tests or implementation]
+    N --> H
+    M -->|No| J
+    J --> O[Squash and Merge if multiple commits]
+    O --> P[Delete your branch after merging]
+    P --> Q[Merge to develop/release triggers build and deploy to Dev/Pre-UAT]
+    Q --> R[Additional actions needed for Test/UAT deployment]
 
-    classDef decision fill:#f9f,stroke:#333,stroke-width:2px;
-    classDef action fill:#bbf,stroke:#333,stroke-width:2px;
-    classDef subprocess fill:#f96,stroke:#333,stroke-width:2px;
-    class I,K,M decision;
-    class A,B,C,D,E,F,G,H,J,L,N,O,P,Q action;
-    class Pull_Request_Process,Release_Process subprocess;
 ```

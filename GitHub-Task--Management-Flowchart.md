@@ -63,3 +63,29 @@ flowchart TD
     M --> R[Merge to develop/release triggers build and deploy to Dev/Pre-UAT]
     R --> S[Additional actions needed for Test/UAT deployment]
 ```
+
+```mermaid
+flowchart TD
+    A[创建任务分支] --> B[为分支命名，例如 '123-fix-for-wrong-header-on-scheduler']
+    B --> C[在分支中实现更改]
+    C --> D[在 'ReleaseData.cs' 中添加任务备注]
+    D --> E[在 GitHub 上创建 Pull Request (PR)，目标分支根据任务目的选择]
+    E --> F[在 PR 右上角添加评审人]
+    F --> G[在 Development 部分添加任务或写 'closes #<任务编号>']
+    G --> H[PR 自动触发构建和测试]
+    H --> I{测试通过且代码评审完成了吗？}
+    I -->|是| J{PR 是从 'release' 合并到 'develop' 吗？}
+    J -->|是| K[使用 Plain Merge 保持历史一致性]
+    J -->|否| L[如果有多个提交，使用 Squash and Merge]
+    K --> M[合并后删除分支]
+    L --> M
+    I -->|否| N{有评审人评论需要修复吗？}
+    N -->|是| O[在分支中修复评论并推送更改]
+    O --> H
+    N -->|否| P{测试失败了吗？}
+    P -->|是| Q[修复测试或调整实现]
+    Q --> H
+    P -->|否| J
+    M --> R[合并到 develop/release 分支会触发构建并部署到 Dev/Pre-UAT 环境]
+    R --> S[部署到 Test/UAT 环境需要额外操作]
+```

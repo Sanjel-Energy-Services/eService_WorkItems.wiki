@@ -97,6 +97,7 @@ class BulkPlant {
 class Customer
 class BlendCut
 class LabSample
+class BinLoadHistory
 BlendSection<|--JobDesignBlendSection
 BlendSection<|--CallSheetBlendSection
 RigJob-->Rig
@@ -118,6 +119,7 @@ BatchRequest"1..*" --> "1"BlendSection: Mixed in batches
 BatchRequest"1" <-- "1..*"BlendCut
 BlendCut"1" <-- "1..*"BlendSample 
 LabSample "1"-->"1"BlendSample
+BinLoadHistory ..> BinInformation
 ```
 ## Product Haul Oriented Domain Model
 

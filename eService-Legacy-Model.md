@@ -7,9 +7,9 @@ class BlendSection
 class BlendAdditiveSection
 class TestRequestSection
 
-CallSheet *--> BlendSection
-BlendSection *-->BlendAdditiveSection
-BlendSection *--> TestRequestSection
+CallSheet "1" *--> "*" BlendSection
+BlendSection "1" *--> "*"BlendAdditiveSection
+BlendSection "1" --> "1" TestRequestSection
 
 ```
 

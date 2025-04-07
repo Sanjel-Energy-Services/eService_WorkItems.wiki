@@ -1,3 +1,35 @@
+`GitHub 使用的几点注意事项`
+
+1. 创建新任务时，注意所创建任务所属的代码仓库，初始分类为Task。
+2. 只有需要创建分支，才需要创建任务。如果是子任务，需从主任务中创建子任务，自动形成关联。
+3. 初步分析工作，不需要单独创建子任务，工时直接计入到主任务下。如果主任务需转化为Summary任务，则工时转计入到第一个子任务中，并说明。
+4. 所有相关测试案例链接需罗列在主任务之下，供开发员理解需求和执行测试之用。
+5. 每个主任务下可创建一个测试执行子任务，供测试工时记录和测试备注之用
+6. 测试失败，需在相关任务下创建bug子任务
+7. 事务性任务，可以建立Misc类型任务，它没有关联的代码仓库
+8. 模型变动及代码库发布任务在其服务的主任务下建立子任务，并在主任务中回贴通知相关人员
+
+Key Considerations for Using GitHub
+
+1. Task Repository Assignment​​: When creating a new task, ensure it is assigned to the correct code repository. The default category for new tasks is "Task".
+> ​​代码仓库分配​​：创建新任务时，确保其归属于正确的代码仓库。新任务的默认分类为 "Task"（任务）。
+
+2. ​​Branch-Based Task Creation​​: Only create a task when a new branch is required. For subtasks, create them under the parent task to automatically establish dependencies.
+> ​​基于分支的任务创建​​：仅在需要新建分支时创建任务。子任务需从主任务下创建，以自动建立关联。
+3. Preliminary Analysis Work​​: No need to create separate subtasks for initial analysis. Track time directly under the parent task. If the parent task is converted into a "Summary" task, transfer logged time to the first subtask and document the change.
+> 初步分析工作​​：初步分析无需单独创建子任务，工时直接计入主任务。若主任务转为 "Summary"（汇总任务），则将工时转移至首个子任务并说明变更。
+4. ​​Test Case Links​​: List all relevant test case links under the parent task for developers to review requirements and execute tests.
+> 测试案例链接​​：所有相关测试案例链接需列在主任务下，供开发人员理解需求并执行测试。
+5. Test Execution Subtask​​: Create one "Test Execution" subtask per parent task to log testing time and notes.
+> ​​测试执行子任务​​：每个主任务下可创建一个 "Test Execution"（测试执行）子任务，用于记录测试工时和备注。
+6. ​​Bug Subtasks​​: If a test fails, create a "Bug" subtask under the relevant parent task.
+> ​​Bug子任务​​：测试失败时，需在相关主任务下创建 "Bug"（缺陷）子任务。
+7. ​​Miscellaneous Tasks​​: Use the "Misc" task type for administrative work unrelated to a code repository.
+> ​​事务性任务​​：使用 "Misc"（杂项）类型任务处理与代码仓库无关的事务性工作。
+8.  ​Model/Codebase Updates​​: For model changes or codebase releases, create subtasks under the parent task and notify stakeholders by posting a reply in the parent task.
+> ​​模型/代码库更新​​：模型变动或代码库发布任务需在主任务下建立子任务，并通过在主任务中回复通知相关人员。
+
+
 # GitHub Task Analysis and Evaluate Flowchart
 ```mermaid
 graph TD

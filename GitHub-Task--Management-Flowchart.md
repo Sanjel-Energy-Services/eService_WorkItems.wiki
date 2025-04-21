@@ -33,7 +33,7 @@ Key Considerations for Using GitHub
 # GitHub Task Analysis and Evaluate Flowchart
 ```mermaid
 graph TD
-    A[Claim or Assign Task] --> B[Analyze and Evaluate Task]
+    A[Create or Assign Task] --> B[Analyze and Evaluate Task]
     B --> C{Does the task need to be split?}
     C -- Yes --> D[Split Task]
     D --> E[Create Subtasks]

@@ -137,7 +137,9 @@ class SanjelCrewSchedule
 class ThirdPartyCrewSchedule
 class UnitSchedule
 class WorkerSchedule
-class RigJob
+class RigJob {
++ ServicePoint
+}
 class SanjelCrew
 class ThirdPartyCrew
 class RigJobCrewSection
@@ -164,7 +166,7 @@ class BinInformation {
 +BatchRequestId
 }
 class Rig
-
+class BulkPlant
 ProductHaul"0..1"<--"1..*" BatchRequest
 SanjelCrew o-- TruckUnit
 SanjelCrew o-- Employee
@@ -188,7 +190,8 @@ ShippingLoadSheet *-- BlendUnloadSheet
 ShippingLoadSheet --> BatchRequest
 BlendUnloadSheet "DestinationStorage"-->BinInformation
 BinInformation -->BatchRequest
-RigJob"*"-->Rig
+RigJob"1..*"-->"1"Rig
+BulkPlant --|> Rig
 BinInformation"*"-->Rig
 BinInformation-->Bin
 

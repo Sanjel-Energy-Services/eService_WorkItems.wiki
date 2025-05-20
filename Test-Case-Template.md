@@ -10,11 +10,25 @@ Objective: {what's the purpose of the test}
 
 * { links to the system collaboration diagram }
 
+## Prerequisites
+
+#### General conditions that must be met before starting test steps.
+
+1. {instructions for setting up test}
+
+2. {any tests that need to be run first}
+
+   #### Focus: Broader requirements that need to be fulfilled before proceeding to 
+
 ## Pre-conditions
 
-1. {environment setup}
-2. {any tests that need to be run first}
-3. {any data preparation need to be set up}
+#### Specific conditions that must be true or met before starting test steps
+
+1. {any data preparation need to be set up, values are specified}
+
+   #### **Focus**: Specific requirements directly related to the action or event that follows
+
+   
 
 ## Direct URL(s)
 
@@ -24,10 +38,6 @@ Objective: {what's the purpose of the test}
 
 1. {some sort of title}
     * {data}
-
-## Prerequisites
-
-1. {instructions for setting up test}
 
 ## Instructions
 

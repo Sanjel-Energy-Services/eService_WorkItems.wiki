@@ -614,7 +614,13 @@ TruckUnit master data contains all vehichles in Sanjel, they are categorized by 
 		[Description("PartialHaulScheduled")]
 		PartialHaulScheduled = 14,
 		
-	}
+		[EnumMember]
+		[Description("BpoConfirmed")]
+		BpoConfirmed = 15,
+		
+		[EnumMember]
+		[Description("BlendingCanCommence")]
+		BlendingCanCommence = 16,
 ```
 
 ### Shipping Load Sheet

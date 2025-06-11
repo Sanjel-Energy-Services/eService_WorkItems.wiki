@@ -4,7 +4,7 @@ The development process following Rathional Unified Process and adopts Agile dev
 
 - Raw Requirement. This is the original documentation from end user, it describes the problems or benifits, and the ideas for demands and improvements.
 - Business Process Diagram. This is in the format of UML Activity Diagram, normally people knows it as Flowchart. Normally we will describe the current process and future process to understand the changes needed to satisfy the requirements.
-- Domain Model Diagra. This is a conceputal model of business entities and relationships. It is in the format of UML Class Diagram.
+- Domain Model Diagram. This is a conceputal model of business entities and relationships. It is in the format of UML Class Diagram.
 - System Collaboration Diagram. This is in the format of UML Sequence Diagram and applies new idea of Everything Collaborate. It describles the interactions among system/entities/people to achieve the value a system will deliver. 
 - Test Case. This details the steps and mocked data to verify the new process and system behaviors.
 

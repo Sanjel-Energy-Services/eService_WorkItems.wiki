@@ -20,4 +20,4 @@
 - [eService-Legacy-Model](./eService-Legacy-Model)
 - [Question-Answer_1](./Question-Answer_1)
 - [Sanjel业务流程](./Sanjel业务流程)
-- [Job Design Process] (https://github.com/Sanjel-Energy-Services/eService_WorkItems/wiki/_new)
+- [Job Design Process] (https://github.com/Sanjel-Energy-Services/eService_WorkItems/wiki/Job-Design-Process)

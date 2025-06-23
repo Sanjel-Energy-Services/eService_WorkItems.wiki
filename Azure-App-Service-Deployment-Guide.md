@@ -20,6 +20,8 @@
 
 ![image](https://github.com/user-attachments/assets/445d7033-3ccb-498d-b484-7396a618707c)
 
+###  Deployment
+   - Basic authentication Enable
 
 ###  Networking 
 

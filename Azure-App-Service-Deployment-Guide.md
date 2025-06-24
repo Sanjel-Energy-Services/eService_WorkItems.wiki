@@ -65,7 +65,7 @@ Click Review + Create , wait for the deployment finishes.
 
 1. Navigate App Service on the left menu select Overview 
    - Click on "Download publish profile"
-   - Save the content of the file as a secret in a GitHub repository, copy the file's content, navigate to the repository settings, go to "Secrets and variables" under the "Security" section.
+   - Save the content of the file as a secret in a GitHub repository, copy the file's content, navigate to the repository settings, go to "Secrets and variables" -> "Actions" under the "Security" section.
 
 ![image](https://github.com/user-attachments/assets/e1291adf-a746-4cde-a8fd-31d076864131)
 

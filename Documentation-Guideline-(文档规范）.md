@@ -48,6 +48,51 @@ In eServiceMDM wiki, following documents can be found here
 
 
 
+- [SanjelCommonLibrary](https://github.com/Sanjel-Energy-Services/SanjelCommonLibrary/wiki)
+
+
+
+- [SanjelEService](https://github.com/Sanjel-Energy-Services/SanjelEService/wiki)
+
+
+
+- [SanjelClientSolutionTool](https://github.com/Sanjel-Energy-Services/SanjelClientSolutionTool)
+
+
+
+- [eServiceOnline](https://github.com/Sanjel-Energy-Services/eServiceOnline)
+
+
+
+- [DigitalResourceBoard](https://github.com/Sanjel-Energy-Services/DigitalResourceBoard/wiki)
+
+
+
+- [eServiceCloud](https://github.com/Sanjel-Energy-Services/eServiceCloud/wiki)
+
+
+
+- [eServiceExpress](https://github.com/Sanjel-Energy-Services/eServiceExpress)
+
+
+
+- [SanjelMessaging](https://github.com/Sanjel-Energy-Services/SanjelMessaging/wiki)
+
+
+
+- [LocalDataManager](https://github.com/Sanjel-Energy-Services/LocalDataManager/wiki)
+
+
+
+- [LabDatabase](https://github.com/Sanjel-Energy-Services/LabDatabase/wiki)
+
+
+
+- 
+
+
+
+
 -------------------------------------------------
 
 以下是该段落的中文翻译：

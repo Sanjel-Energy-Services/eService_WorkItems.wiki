@@ -1,7 +1,7 @@
 
 - [专有名词解释](./专有名词解释)
-- [Guideline](./001-Documentation-Guideline)-[文档指南](./zh/001-Documentation-Guideline)
-- [Sanjel-Business-Process-Model](./002-Sanjel-Business-Process-Model)([Sanjel业务流程](./zh/002-Sanjel-Business-Process-Model))
+- [Guideline](./001-Documentation-Guideline)-[文档指南](./001-Documentation-Guideline-zh)
+- [Sanjel-Business-Process-Model](./002-Sanjel-Business-Process-Model)([Sanjel业务流程](./002-Sanjel-Business-Process-Model-zh))
 - [Sanjel-Enterprise-Model](./Sanjel-Enterprise-Model)
 
 - [Azure-App-Service-Deployment-Guide](./Azure-App-Service-Deployment-Guide)

@@ -1,5 +1,7 @@
 
 - [专有名词解释](./专有名词解释)
+- [Guideline](./001-Documentation-Guideline)-[文档指南](./zh/001-Documentation-Guideline)
+- [Sanjel-Business-Process-Model](./002-Sanjel-Business-Process-Model)([Sanjel业务流程](./zh/002-Sanjel-Business-Process-Model))
 - [Sanjel-Enterprise-Model](./Sanjel-Enterprise-Model)
 
 - [Azure-App-Service-Deployment-Guide](./Azure-App-Service-Deployment-Guide)
@@ -19,5 +21,4 @@
 - [Windows-Application-Deployment-Guide](./Windows-Application-Deployment-Guide)
 - [eService-Legacy-Model](./eService-Legacy-Model)
 - [Question-Answer_1](./Question-Answer_1)
-- [Sanjel业务流程](./Sanjel业务流程)
 - [Job Design Process](https://github.com/Sanjel-Energy-Services/eService_WorkItems/wiki/Job-Design-Process)

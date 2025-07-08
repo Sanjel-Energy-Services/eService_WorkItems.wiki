@@ -248,6 +248,31 @@ end
 BlendRequest->>BlendRequest: 常规流程
 ```
 
+### 角色职责说明
+
+En|zh|Description
+---|---|---
+Client|客户|甲方,钻井公司或施工公司
+Engineer|工程师|
+Sales|销售|在Sanjel公司售卖Sanjel水泥产品
+Engineering|工程|
+Operation|操作员|
+Logistics|后勤|
+accounting|会计|
+Dispatch|调度|
+Lab|实验室|
+BulkerCrew|散装工|
+BPO|散装工厂操作员|
+ProductHaulBoard|产品运输看板|
+RigJob|
+ProductHaul|产品运输|
+BlendRequest|搅拌请求|
+TestRequest|测试请求|对水泥的各种指标进行测试，用以满足不同地层的固井服务
+BPBin|散装工厂仓库|用来存储水泥的容器
+RigBin|
+BlendSample|搅拌样本|随机从搅拌过的水泥中抽取的样本，它可以代表搅拌过的水泥的各种指标
+TestResult|测试结果|对水泥的各种指标的测试结果，它是检验水泥的质量是否符合要求的重要条件
+
 ### 集成和触发点
 
 - Test Request creation 

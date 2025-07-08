@@ -258,7 +258,7 @@ Sales|销售|在Sanjel公司售卖Sanjel水泥产品
 Engineering|工程|
 Operation|操作员|
 Logistics|后勤|
-accounting|会计|
+accounting|会计|负责公司账务
 Dispatch|调度|
 Lab|实验室|
 BulkerCrew|散装工|

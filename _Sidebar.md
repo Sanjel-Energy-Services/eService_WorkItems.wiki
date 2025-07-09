@@ -4,11 +4,12 @@
 - [Sanjel-Business-Process-Model(Sanjel业务流程模型)](./002-Sanjel-Business-Process-Model)
 - [Sanjel-Enterprise-Model(Sanjel-企业模型)](./003-Sanjel-Enterprise-Model)
 
-- Design
+- **Design**
 	- [实现模式](./实现模式)
-- Development
-- [Azure-App-Service-Deployment-Guide](./Azure-App-Service-Deployment-Guide)
-- [GitHub-Task--Management-Flowchart](./GitHub-Task--Management-Flowchart)
+- **Development**
+	- [Azure-App-Service-Deployment-Guide](./Azure-App-Service-Deployment-Guide)
+	- [GitHub-Task--Management-Flowchart](./GitHub-Task--Management-Flowchart)
+
 - [Reference-Classes](./Reference-Classes)
 - [Shipping-Blend](./Shipping-Blend)
 - [Blend-Request-Scenarios](./Blend-Request-Scenarios)

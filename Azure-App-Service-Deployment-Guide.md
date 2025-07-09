@@ -18,7 +18,7 @@
    - Select region, for dev and uat is West US 2
    - Select App Service Plan tier (if new windows plan)
 
-![image](https://github.com/user-attachments/assets/445d7033-3ccb-498d-b484-7396a618707c)
+![alt text](./imgs/azure_create_web_app.png)
 
 ###  Deployment
    - Basic authentication Enable
@@ -47,9 +47,8 @@ Click Review + Create , wait for the deployment finishes.
 4. Configure VNet settings:
    - Select existing VNet used by Sanjel
  
-![image](https://github.com/user-attachments/assets/0d97617f-b354-4f9c-911d-6145ea44ff53)
-![image](https://github.com/user-attachments/assets/2ddeb361-b652-45aa-9343-a2aba4717188)
-
+![alt text](./imgs/azure_networking.png)
+![alt text](./imgs/azure_outbound_traffic_not_configured.png)
 
 ## Environment Variables Configuration
 
@@ -58,8 +57,7 @@ Click Review + Create , wait for the deployment finishes.
 3. Click "Add" for each variable:
    - Set Name and Value
 
-![image](https://github.com/user-attachments/assets/e4d35ba5-60c1-43fa-bc6d-65dc561410b2)
-
+![alt text](./imgs/azure_add_env.png)
 
 ## Deployment with GitHub Workflow
 
@@ -67,8 +65,7 @@ Click Review + Create , wait for the deployment finishes.
    - Click on "Download publish profile"
    - Save the content of the file as a secret in a GitHub repository, copy the file's content, navigate to the repository settings, go to "Secrets and variables" -> "Actions" under the "Security" section.
 
-![image](https://github.com/user-attachments/assets/e1291adf-a746-4cde-a8fd-31d076864131)
-
+![alt text](./imgs/azure_download_publish_profile.png)
 
 ## Clonning existing app
 

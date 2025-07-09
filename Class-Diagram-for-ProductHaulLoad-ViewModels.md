@@ -13,8 +13,7 @@ classDiagram
     }
 
     class ProductHaulLoadModel {
-        +ProductHaulLoadId 
-                + ProductHaulLoadId 
+        + ProductHaulLoadId 
         + ProductHaulId 
         + CallSheetNumber 
         + RigName 

@@ -1,26 +1,48 @@
-## Enterprise Master Data Domain Model
+# Sanjel-Domain-Model(Sanjel领域模型)
+
+## Enterprise Master Data Domain Model(企业主数据领域模型)
 
 ```mermaid
-classDiagram
-class Employee
-class BonusPosition
-Employee "1..*" --> "0..1"BonusPosition
+erDiagram
+
+"Employee<br>雇员" }|..o| "BonusPosition<br>奖金" : "get<br>获得"
 ```
 
 
+## RigJob Oriented Domain Model(面向钻井作业领域模型)
 
-## RigJob Oriented Domain Model
+```mermaid
+erDiagram
+direction TB
+
+JobDesign["JobDesign<br>岗位规划"]
+JobDesignPumpingJobSection["JobDesignPumpingJobSection<br>泵送作业岗位"]
+RigJob["RigJob<br>钻井作业"]
+ServicePoint["ServicePoint<br>服务点"]
+JobType["JobType<br>岗位类型"]
+Rig["Rig<br>钻井平台"]
+BinInformation["BinInformation<br>存储罐信息"] {
+	BlendChemical BlendChemical
+	double Quantity
+	int WorkingServicePoint
+}
+Bin["Bin<br>存储罐"]
+
+RigJob ||..|| Rig : "on<br>在"
+RigJob ||..|{ JobDesignPumpingJobSection : "do<br>负责"
+JobDesign ||--o{ JobDesignPumpingJobSection : "is<br>是"
+RigJob }o--|| JobType : "contains<br>包含"
+JobDesignPumpingJobSection }o--|| JobType : "contains<br>包含"
+RigJob ||..o{ ServicePoint: "has<br>有"
+Rig ||..o{ BinInformation : "contains<br>包含"
+BinInformation ||--|| Bin : "belongs to<br>属于"
+```
 
 ```mermaid
 classDiagram
 class JobDesign {
 <<Program>>
 }
-class JobDesignPumpingJobSection
-class ServicePoint
-class JobType
-class RigJob
-class Rig
 class BinInformation {
  BlendChemical
  Quantity
@@ -36,12 +58,14 @@ RigJob-->ServicePoint
 Rig "1" <-- "0..*" BinInformation
 BinInformation "1"-->"1" Bin
 ```
-### Entity Explanation
+
+### Entity Explanation(实体解释)
 -	JobDesign: Entity is renamed for concept Program to avoid potential naming conflict with system reserved name
--	JobDesginPumpingJobSection: It contains information as per Job Type. It will provide the information for each Job (RigJob or EstimateJob)
+> 岗位规划: 实体重命名，避免与系统保留名称发生命名冲突
+-	JobDesignPumpingJobSection: It contains information as per Job Type. It will provide the information for each Job (RigJob or EstimateJob)
+> 泵送作业岗位: 包含关作业类型。它将提供每个作业（钻井作业或预算作业）的信息
 
-
-## Blend Request Oriented Domain Model
+## Blend Request Oriented Domain Model(搅拌请求导向的领域模型)
 
 ```mermaid
 classDiagram

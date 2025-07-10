@@ -61,9 +61,9 @@ BinInformation "1"-->"1" Bin
 
 ### Entity Explanation(实体解释)
 -	JobDesign: Entity is renamed for concept Program to avoid potential naming conflict with system reserved name
-> 岗位规划: 实体重命名，避免与系统保留名称发生命名冲突
--	JobDesignPumpingJobSection: It contains information as per Job Type. It will provide the information for each Job (RigJob or EstimateJob)
-> 泵送作业岗位: 包含关作业类型。它将提供每个作业（钻井作业或预算作业）的信息
+> 岗位规划: 为避免与系统保留名称发生命名冲突,实体重命名为Program
+-	JobDesignPumpingJobSection: It contains information as per Job Type does. It will provide the information for each Job (RigJob or EstimateJob)
+> 作业岗位泵送区: 包含关作业类型。它将为后续作业（钻井作业或预算作业）提供源头信息
 
 ## Blend Request Oriented Domain Model(搅拌请求导向的领域模型)
 

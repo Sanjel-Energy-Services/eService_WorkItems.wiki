@@ -65,7 +65,7 @@ BinInformation "1"-->"1" Bin
 -	JobDesignPumpingJobSection: It contains information as per Job Type does. It will provide the information for each Job (RigJob or EstimateJob)
 > 作业岗位泵送区: 包含关作业类型。它将为后续作业（钻井作业或预算作业）提供源头信息
 
-## Blend Request Oriented Domain Model(搅拌请求导向的领域模型)
+## Blend Request Oriented Domain Model(搅拌请求部分的领域模型)
 
 ```mermaid
 classDiagram
@@ -145,7 +145,8 @@ BlendCut"1" <-- "1..*"BlendSample
 LabSample "1"-->"1"BlendSample
 BinLoadHistory ..> BinInformation
 ```
-## Product Haul Oriented Domain Model
+
+## Product Haul Oriented Domain Model(产品运输部分的领域模型)
 
 ```mermaid
 classDiagram
@@ -227,26 +228,26 @@ classDiagram
 class ServicePoint
 class Rig
 class BinInformation {
- BlendChemical
- Quantity
- WorkingServicePoint
- PodIndex
- Capacity
- LastProductHaulLoadId
- BlendTestingStatus
- BinStatus
- Quatity
- Volume
+	BlendChemical
+	Quantity
+	WorkingServicePoint
+	PodIndex
+	Capacity
+	LastProductHaulLoadId
+	BlendTestingStatus
+	BinStatus
+	Quatity
+	Volume
 }
 class Bin{
-PodCount
+	PodCount
 }
 class BlendChemical
 class ProductHaulLoad {
-<<BlendRequest>>
-Id
-BlendTestingStatus
-IsAirborneHazard
+	<<BlendRequest>>
+	Id
+	BlendTestingStatus
+	IsAirborneHazard
 }
 Rig "1" <-- "0..*" BinInformation: Working In
 BinInformation "*"-->"1" Bin: Per Pod
@@ -306,8 +307,8 @@ state is_bulker_loaded <<choice>>
 OffDuty-->LoadRequested: Product Haul is assigend
 LoadRequested-->Called: Crew is good to go, call Driver
 Called--> is_bulker_loaded: Is bulker loaded?
-	is_bulker_loaded --> Loading: No
-	is_bulker_loaded --> Loaded: Yes
+is_bulker_loaded --> Loading: No
+is_bulker_loaded --> Loaded: Yes
 state OnDuty {
 	Enroute-->OnLocation: Crew is on location
 	OnLocation-->OnWayIn: Crew is on way in
@@ -323,26 +324,26 @@ will_be_off_duty-->OffDuty: Yes
 OffDuty-->Down: Set crew down
 ```
 
-### Product Haul Working Cycle (Shipping status)
+### Product Haul Working Cycle (Shipping status)运输状态
 
 ```mermaid
 stateDiagram-v2
 [*]-->Scheduled
-Scheduled-->Loaded:BPAVS has Loaded the bulker
-Loaded-->InProgress:Crew assignemnt is set Enroute
+Scheduled-->Loaded: BPAVS has Loaded the bulker
+Loaded-->InProgress: Crew assignemnt is set Enroute
 InProgress-->OnLocation: Set as OnLocation on either RigBoard or DRB
 OnLocation-->[*]
-Scheduled-->[Deleted]:Canceled
-Loaded-->[Deleted]:Canceled
+Scheduled-->[Deleted]: Canceled<br>取消
+Loaded-->[Deleted]: Canceled<br>取消
 ```
 
-### Crew Assignment Life Cycle
+### Crew Assignment Life Cycle(运输班组状态)
 
 ```mermaid
 stateDiagram-v2
 [*]-->Scheduled
 Scheduled-->Loading:Blend is loading to the bulker
-Loading-->Loaded: Blend has Loaded in the bulker
+Loading-->Loaded: Blend has been Loaded in the bulker
 Loaded-->EnRoute:Crew assignemnt is set Enroute while depature on DRB
 EnRoute-->OnLocation:Set as OnLocation on either RigBoard or DRB
 OnLocation-->OnWayIn:Set as OnWayIn on DRB
@@ -363,7 +364,7 @@ class SalesProject {
 	- District: ServicePoint
 	- ServiceLIne: ServiceLine
 	- Rig: Rig
-	- Area: string
+	- Area: stringt
 	- StartTime: DateTime 
 	- EndTime: DateTime
 	- ProgramId: string
@@ -419,7 +420,7 @@ SalesProject *-->SalesSpecialtyProduct
 
 ## Model Update History
 
-[Model Update History](https://github.com/Sanjel-Energy-Services/eServiceMDM/wiki/Model-Update-History)
+[Model Update History](../../eServiceMDM/wiki/Model-Update-History)
 
 
 ## Entity Definition Explanation

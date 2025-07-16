@@ -2,6 +2,18 @@
 
 ![SanjelApplicationStack-ApplicationStack](./imgs/sanjel_application_stack.jpg)
 
+
+- Application Status
+	- eProgram
+	- eService Cloud
+	- eService Online
+	- Lab Database
+	- TODO:
+
+> 尝试使用框图绘制
+
+mermaid的框图还有一些问题，特别是嵌套的group的列宽问题。
+
 ```mermaid
 block-beta
 
@@ -131,7 +143,7 @@ classDef color5 fill:#67ab9f,color:#fff
 classDef color6 fill:#fff2cc,color:#5a2e27
 ```
 
-- Application Status(当前应用的状态)
+- 当前应用的状态
 
 	- eProgram
 	- eService Cloud

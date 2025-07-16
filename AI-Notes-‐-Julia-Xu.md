@@ -1,5 +1,16 @@
 # AI Notes - Julia Xu
 
+## Things I use AI for
+
+- Explain repository structure
+- Explain code
+- Write code using specific instructions
+- Write code using reference
+- Write code without specific instructions, to see what the AI comes up with
+- Fix bugs
+- Refactor code
+- Clean up code
+
 ## Tips
 
 - Always use instructions file

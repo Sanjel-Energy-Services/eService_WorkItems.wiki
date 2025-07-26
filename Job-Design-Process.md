@@ -1,193 +1,973 @@
 ### Current Process (AS IS) Summary 
 
 
+```
+
+> 中文翻译
+
+### 当前流程(现状)总结
+
+```mermaid
+flowchart TD
+
+    actor Client as 客户
+    A["接收销售邮件"] --> B["确认工作请求"]
+    B --> C["分析井身图获取所需信息"]
+    C --> D["打开工作设计模板"]
+    D --> E["将井身图信息输入模板"]
+    E --> F["搜索实验室数据库获取所需配方"]
+    F --> G{"是否需要更新试拌测试?"}
+    G -- 是 --> H["创建测试请求"]
+    G -- 否 --> I["跳过测试请求"]
+    H --> J["将配方和性能数据输入模板"]
+    I --> J
+    J --> K{"程序是否已更新?"}
+    K -- 是 --> L["更新程序"]
+    K -- 否 --> M["跳过程序更新"]
+    L --> N["根据销售指示更新定价"]
+    M --> N
+    N --> O["提交进行同行评审"]
+    O --> P["提交进行最终审批"]
+    P --> Q["已批准"]
+
+```
+
+### 当前流程(现状)扩展
+
+```mermaid
+flowchart TD
+
+    %% 接收
+    actor Client as 客户
+    A[开始] --> B[接收请求 - 通过邮件]
+    B --> C[确认已接收]
+    C --> D{信息是否充足?}
+    D -- 否 --> E[请求更多信息] --> C
+    D -- 是 --> F[打开模板]
+
+    %% 模板流程
+    F --> G{模板类型}
+    G -- 相似 --> H{是否足够相似?}
+    H -- 是 --> I[修改/更新井数据]
+    H -- 否 --> J[输入客户/井/联系人信息]
+    I--> K
+    G -- 新 --> J
+
+    J --> K{是否有区域历史数据?}
+    K -- 否 --> L[通过SME获取更多信息]
+    L --> M[根据井参数审查配方数据]
+    K -- 是 --> M
+
+    M --> N{是否有配方数据?}
+    N -- 否 --> O[测试请求]
+    O --> P{配方是否满足规格?}
+    P -- 否 --> O
+    P -- 是 --> Q[更新结果]
+    N -- 是 --> R{配方性能是否足够?}
+    R -- 否 --> O
+    R -- 是 --> Q
+
+    Q --> S[输入配方数据]
+    S --> T[更新程序]
+
+    %% 复杂度和模拟
+    T --> U[更新并确认复杂度矩阵评分]
+    U --> V{是否需要模拟?}
+    V -- 是 --> W[创建模拟]
+    W --> X[更新程序]
+    V -- 否 --> X
+
+    %% 成本计算
+    X --> Y{CS是否批准定价?}
+    Y -- 否 --> Z[执行成本分析]
+    Z --> AA[设置定价 - PC/PR/折扣]
+    AA --> AB[更新复杂度矩阵评分]
+    Y -- 是 --> AC[创建PDF]
+    AB --> AC
+
+    %% 审查
+    AC --> AD[审查作业设计和复杂度矩阵]
+    AD --> AE{作业设计是否正确?}
+    AE -- 否 --> AF[修改/修订程序] --> AC
+    AE -- 是 --> AG[创建导入文件]
+
+    %% 提交
+    AG --> AH[打开eProgram]
+    AH --> AI[导入程序]
+    AI --> AJ{导入是否就绪?}
+    AJ -- 否 --> AK[修改程序] --> AI
+    AJ -- 是 --> AL[在Ops文件夹中保存PDF]
+    AL --> AM[邮件发送给客户/CS]
+
+    %% CWOP / 更新
+    AM --> AN[创建CWOP文档]
+    AN --> AO{是否需要更新作业设计?}
+    AO -- 是 --> AF
+    AO -- 否 --> AP[结束]
+
+```
+
+### 未来流程(目标)
+
+```mermaid
+flowchart TD
+
+    subgraph "接收 & 优先级排序"
+        actor Client as 客户
+        A[通过FreshService或其它应用接收程序请求] --> B[在FreshService/新应用中记录请求]
+        B --> C[优先级排序并分配程序请求]
+        C --> D[向销售发送确认通知]
+    end
+
+    subgraph "作业设计初始化"
+        D --> E[使用集成工具导入井身图 - 例如Relay,Airtable等]
+        E --> F[提取并填充井信息 - OH, 套管, 岩层等]
+        F --> G[自动生成井图并填充模板]
+    end
+
+    subgraph "模拟集成"
+        G --> H{先模拟还是先作业设计?}
+        H -- "从Cementics开始模拟" --> I[在Cementics中运行模拟]
+        I --> J[导出模拟输出用于作业设计工具]
+        H -- "从作业设计开始" --> K[构建初始作业设计]
+        K --> L[导出数据到Cementics进行模拟]
+        J --> M[将数据合并到最终作业设计模板]
+        L --> M
+        M --> N[确认数据往返完整性]
+    end
+
+    subgraph "设计开发"
+        N --> O[通过配方选择界面从实验室数据库提取配方]
+        O --> P{配方是否过时?}
+        P -- 是 --> Q[自动触发试拌测试请求]
+        P -- 否 --> R[使用现有配方]
+        Q --> S[通知实验室即将进行的工作]
+        R --> S
+        S --> T[自动填充性能&实验室配方ID到模板]
+        T --> U[自动运行体积&强度计算]
+        U --> V[添加井特定程序, 关键说明]
+        V --> W[应用区域特定或客户特定程序]
+    end
+
+    subgraph "审查 & 批准"
+        W --> X[根据CM评分确定审查级别]
+        X --> Y{CM评分颜色?}
+        Y -- 绿色 --> Z[同行评审]
+        Y -- 黄色 --> AA[经理评审]
+        Y -- 红色/黑色 --> AB[经理&SLT批准]
+        Z --> AC[在FreshService/Teams/新应用中批准程序]
+        AA --> AC
+        AB --> AC
+    end
+
+    subgraph "成本计算 & 客户输出"
+        AC --> AD[将程序推送到成本计算工具 - 可选集成]
+        AD --> AE[销售团队更新定价]
+        AE --> AF[自动生成面向客户的文档]
+        AF --> AG[选择文档类型: 产品摘要, 程序等]
+        AG --> AH[发送文档给客户]
+    end
+
+    subgraph "预测 & 报告"
+        AC --> AI[将程序链接到销售&运营预测]
+        AI --> AJ[启用单井, 多井或平台程序]
+        AJ --> AK[更新DRB页面&运营预测仪表板]
+    end
+```
+
 ```mermaid  
 flowchart TD
    
-    A["Receive email from Sales\n收到销售邮件"] --> B["Acknowledge job request\n确认工单请求"]
-    B --> C["Analyze Stick Diagram for required information
-分析Stick Diagram获取所需信息"]
-    C --> D["Open Job Design Template
-打开工单模板"]
-    D --> E["Enter Stick Diagram info into Template
-输入Stick Diagram信息"]
-    E --> F["Search Lab Database for Required Blends
-在实验室数据库中查找搅拌请求"]
-    F --> G{"Is updated pilot testing required?
-是否需要更新测试？"}
-    G -- Yes --> H["Create Test Request
-创建测试请求"]
-    G -- No --> J
+    A["Receive email from Sales"] --> B["Acknowledge job request"]
+    B --> C["Analyze Stick Diagram for required information"]
+    C --> D["Open Job Design Template"]
+    D --> E["Enter Stick Diagram info into Template"]
+    E --> F["Search Lab Database for Required Blends"]
+    F --> G{"Is updated pilot testing required?"}
+    G -- Yes --> H["Create Test Request"]
+    G -- No --> I["Skip Test Request"]
     H --> J["Enter Blends and Performance Data into Template"]
-    J --> K{"Are procedures updated?
-是否需要更新手册？"}
-    K -- Yes --> L["Update Procedures
-更新手册"]
-    K -- No --> N
-    L --> N["Update Pricing as directed by Sales
-按销售指导更新价格"]
-    N --> O["Submit for Peer Review
-提交给同事审核"]
-    O --> P["Submit for Final Approval
-提交给客户审核"]
-    P --> Q["Approved
-审核通过"]
+    I --> J
+    J --> K{"Are procedures updated?"}
+    K -- Yes --> L["Update Procedures"]
+    K -- No --> M["Skip Procedure Update"]
+    L --> N["Update Pricing as directed by Sales"]
+    M --> N
+    N --> O["Submit for Peer Review"]
+    O --> P["Submit for Final Approval"]
+    P --> Q["Approved"]
     
 
 ```
-### Current Process (AS IS) Expanded 
 
-```mermaid 
+> 中文翻译
+
+### 当前流程(现状)总结
+
+```mermaid
 flowchart TD
 
-%% Intake 接单
-A[Start] --> B[Receive Request - Via Email
-收到搅拌请求邮件]
-B --> C[Acknowledge Received
-请求确认]
-C --> D{Enough Info?
-信息完整?}
-D -- Yes --> F[Open Template
-打开模板]
-D -- No --> E[Request More Info
-请求完整信息] --> C
+    actor Client as 客户
+    A["接收销售邮件"] --> B["确认工作请求"]
+    B --> C["分析井身图获取所需信息"]
+    C --> D["打开工作设计模板"]
+    D --> E["将井身图信息输入模板"]
+    E --> F["搜索实验室数据库获取所需配方"]
+    F --> G{"是否需要更新试拌测试?"}
+    G -- 是 --> H["创建测试请求"]
+    G -- 否 --> I["跳过测试请求"]
+    H --> J["将配方和性能数据输入模板"]
+    I --> J
+    J --> K{"程序是否已更新?"}
+    K -- 是 --> L["更新程序"]
+    K -- 否 --> M["跳过程序更新"]
+    L --> N["根据销售指示更新定价"]
+    M --> N
+    N --> O["提交进行同行评审"]
+    O --> P["提交进行最终审批"]
+    P --> Q["已批准"]
 
-%% Template Flow 模板流程
-F --> G{Type of Template
-模板类型判定}
-G -- Similar<br>熟悉 --> H{Similar Enough?<br>足够熟悉}
-H -- Yes --> I[Modify/Update Well Data<br>修改更新油井信息]
-H -- No --> J[Input Client/Well/Contact Info<br>输入客户/油井/联系人信息]
+```
+
+### 当前流程(现状)扩展
+
+```mermaid
+flowchart TD
+
+    %% 接收
+    actor Client as 客户
+    A[开始] --> B[接收请求 - 通过邮件]
+    B --> C[确认已接收]
+    C --> D{信息是否充足?}
+    D -- 否 --> E[请求更多信息] --> C
+    D -- 是 --> F[打开模板]
+
+    %% 模板流程
+    F --> G{模板类型}
+    G -- 相似 --> H{是否足够相似?}
+    H -- 是 --> I[修改/更新井数据]
+    H -- 否 --> J[输入客户/井/联系人信息]
+    I--> K
+    G -- 新 --> J
+
+    J --> K{是否有区域历史数据?}
+    K -- 否 --> L[通过SME获取更多信息]
+    L --> M[根据井参数审查配方数据]
+    K -- 是 --> M
+
+    M --> N{是否有配方数据?}
+    N -- 否 --> O[测试请求]
+    O --> P{配方是否满足规格?}
+    P -- 否 --> O
+    P -- 是 --> Q[更新结果]
+    N -- 是 --> R{配方性能是否足够?}
+    R -- 否 --> O
+    R -- 是 --> Q
+
+    Q --> S[输入配方数据]
+    S --> T[更新程序]
+
+    %% 复杂度和模拟
+    T --> U[更新并确认复杂度矩阵评分]
+    U --> V{是否需要模拟?}
+    V -- 是 --> W[创建模拟]
+    W --> X[更新程序]
+    V -- 否 --> X
+
+    %% 成本计算
+    X --> Y{CS是否批准定价?}
+    Y -- 否 --> Z[执行成本分析]
+    Z --> AA[设置定价 - PC/PR/折扣]
+    AA --> AB[更新复杂度矩阵评分]
+    Y -- 是 --> AC[创建PDF]
+    AB --> AC
+
+    %% 审查
+    AC --> AD[审查作业设计和复杂度矩阵]
+    AD --> AE{作业设计是否正确?}
+    AE -- 否 --> AF[修改/修订程序] --> AC
+    AE -- 是 --> AG[创建导入文件]
+
+    %% 提交
+    AG --> AH[打开eProgram]
+    AH --> AI[导入程序]
+    AI --> AJ{导入是否就绪?}
+    AJ -- 否 --> AK[修改程序] --> AI
+    AJ -- 是 --> AL[在Ops文件夹中保存PDF]
+    AL --> AM[邮件发送给客户/CS]
+
+    %% CWOP / 更新
+    AM --> AN[创建CWOP文档]
+    AN --> AO{是否需要更新作业设计?}
+    AO -- 是 --> AF
+    AO -- 否 --> AP[结束]
+
+```
+
+### 未来流程(目标)
+
+```mermaid
+flowchart TD
+
+    subgraph "接收 & 优先级排序"
+        actor Client as 客户
+        A[通过FreshService或其它应用接收程序请求] --> B[在FreshService/新应用中记录请求]
+        B --> C[优先级排序并分配程序请求]
+        C --> D[向销售发送确认通知]
+    end
+
+    subgraph "作业设计初始化"
+        D --> E[使用集成工具导入井身图 - 例如Relay,Airtable等]
+        E --> F[提取并填充井信息 - OH, 套管, 岩层等]
+        F --> G[自动生成井图并填充模板]
+    end
+
+    subgraph "模拟集成"
+        G --> H{先模拟还是先作业设计?}
+        H -- "从Cementics开始模拟" --> I[在Cementics中运行模拟]
+        I --> J[导出模拟输出用于作业设计工具]
+        H -- "从作业设计开始" --> K[构建初始作业设计]
+        K --> L[导出数据到Cementics进行模拟]
+        J --> M[将数据合并到最终作业设计模板]
+        L --> M
+        M --> N[确认数据往返完整性]
+    end
+
+    subgraph "设计开发"
+        N --> O[通过配方选择界面从实验室数据库提取配方]
+        O --> P{配方是否过时?}
+        P -- 是 --> Q[自动触发试拌测试请求]
+        P -- 否 --> R[使用现有配方]
+        Q --> S[通知实验室即将进行的工作]
+        R --> S
+        S --> T[自动填充性能&实验室配方ID到模板]
+        T --> U[自动运行体积&强度计算]
+        U --> V[添加井特定程序, 关键说明]
+        V --> W[应用区域特定或客户特定程序]
+    end
+
+    subgraph "审查 & 批准"
+        W --> X[根据CM评分确定审查级别]
+        X --> Y{CM评分颜色?}
+        Y -- 绿色 --> Z[同行评审]
+        Y -- 黄色 --> AA[经理评审]
+        Y -- 红色/黑色 --> AB[经理&SLT批准]
+        Z --> AC[在FreshService/Teams/新应用中批准程序]
+        AA --> AC
+        AB --> AC
+    end
+
+    subgraph "成本计算 & 客户输出"
+        AC --> AD[将程序推送到成本计算工具 - 可选集成]
+        AD --> AE[销售团队更新定价]
+        AE --> AF[自动生成面向客户的文档]
+        AF --> AG[选择文档类型: 产品摘要, 程序等]
+        AG --> AH[发送文档给客户]
+    end
+
+    subgraph "预测 & 报告"
+        AC --> AI[将程序链接到销售&运营预测]
+        AI --> AJ[启用单井, 多井或平台程序]
+        AJ --> AK[更新DRB页面&运营预测仪表板]
+    end
+
+```
+
+### Current Process (AS IS) Expanded 
+
+```
+
+> 中文翻译
+
+### 当前流程(现状)总结
+
+```mermaid
+flowchart TD
+
+    actor Client as 客户
+    A["接收销售邮件"] --> B["确认工作请求"]
+    B --> C["分析井身图获取所需信息"]
+    C --> D["打开工作设计模板"]
+    D --> E["将井身图信息输入模板"]
+    E --> F["搜索实验室数据库获取所需配方"]
+    F --> G{"是否需要更新试拌测试?"}
+    G -- 是 --> H["创建测试请求"]
+    G -- 否 --> I["跳过测试请求"]
+    H --> J["将配方和性能数据输入模板"]
+    I --> J
+    J --> K{"程序是否已更新?"}
+    K -- 是 --> L["更新程序"]
+    K -- 否 --> M["跳过程序更新"]
+    L --> N["根据销售指示更新定价"]
+    M --> N
+    N --> O["提交进行同行评审"]
+    O --> P["提交进行最终审批"]
+    P --> Q["已批准"]
+
+```
+
+### 当前流程(现状)扩展
+
+```mermaid
+flowchart TD
+
+    %% 接收
+    actor Client as 客户
+    A[开始] --> B[接收请求 - 通过邮件]
+    B --> C[确认已接收]
+    C --> D{信息是否充足?}
+    D -- 否 --> E[请求更多信息] --> C
+    D -- 是 --> F[打开模板]
+
+    %% 模板流程
+    F --> G{模板类型}
+    G -- 相似 --> H{是否足够相似?}
+    H -- 是 --> I[修改/更新井数据]
+    H -- 否 --> J[输入客户/井/联系人信息]
+    I--> K
+    G -- 新 --> J
+
+    J --> K{是否有区域历史数据?}
+    K -- 否 --> L[通过SME获取更多信息]
+    L --> M[根据井参数审查配方数据]
+    K -- 是 --> M
+
+    M --> N{是否有配方数据?}
+    N -- 否 --> O[测试请求]
+    O --> P{配方是否满足规格?}
+    P -- 否 --> O
+    P -- 是 --> Q[更新结果]
+    N -- 是 --> R{配方性能是否足够?}
+    R -- 否 --> O
+    R -- 是 --> Q
+
+    Q --> S[输入配方数据]
+    S --> T[更新程序]
+
+    %% 复杂度和模拟
+    T --> U[更新并确认复杂度矩阵评分]
+    U --> V{是否需要模拟?}
+    V -- 是 --> W[创建模拟]
+    W --> X[更新程序]
+    V -- 否 --> X
+
+    %% 成本计算
+    X --> Y{CS是否批准定价?}
+    Y -- 否 --> Z[执行成本分析]
+    Z --> AA[设置定价 - PC/PR/折扣]
+    AA --> AB[更新复杂度矩阵评分]
+    Y -- 是 --> AC[创建PDF]
+    AB --> AC
+
+    %% 审查
+    AC --> AD[审查作业设计和复杂度矩阵]
+    AD --> AE{作业设计是否正确?}
+    AE -- 否 --> AF[修改/修订程序] --> AC
+    AE -- 是 --> AG[创建导入文件]
+
+    %% 提交
+    AG --> AH[打开eProgram]
+    AH --> AI[导入程序]
+    AI --> AJ{导入是否就绪?}
+    AJ -- 否 --> AK[修改程序] --> AI
+    AJ -- 是 --> AL[在Ops文件夹中保存PDF]
+    AL --> AM[邮件发送给客户/CS]
+
+    %% CWOP / 更新
+    AM --> AN[创建CWOP文档]
+    AN --> AO{是否需要更新作业设计?}
+    AO -- 是 --> AF
+    AO -- 否 --> AP[结束]
+
+```
+
+### 未来流程(目标)
+
+```mermaid
+flowchart TD
+
+    subgraph "接收 & 优先级排序"
+        actor Client as 客户
+        A[通过FreshService或其它应用接收程序请求] --> B[在FreshService/新应用中记录请求]
+        B --> C[优先级排序并分配程序请求]
+        C --> D[向销售发送确认通知]
+    end
+
+    subgraph "作业设计初始化"
+        D --> E[使用集成工具导入井身图 - 例如Relay,Airtable等]
+        E --> F[提取并填充井信息 - OH, 套管, 岩层等]
+        F --> G[自动生成井图并填充模板]
+    end
+
+    subgraph "模拟集成"
+        G --> H{先模拟还是先作业设计?}
+        H -- "从Cementics开始模拟" --> I[在Cementics中运行模拟]
+        I --> J[导出模拟输出用于作业设计工具]
+        H -- "从作业设计开始" --> K[构建初始作业设计]
+        K --> L[导出数据到Cementics进行模拟]
+        J --> M[将数据合并到最终作业设计模板]
+        L --> M
+        M --> N[确认数据往返完整性]
+    end
+
+    subgraph "设计开发"
+        N --> O[通过配方选择界面从实验室数据库提取配方]
+        O --> P{配方是否过时?}
+        P -- 是 --> Q[自动触发试拌测试请求]
+        P -- 否 --> R[使用现有配方]
+        Q --> S[通知实验室即将进行的工作]
+        R --> S
+        S --> T[自动填充性能&实验室配方ID到模板]
+        T --> U[自动运行体积&强度计算]
+        U --> V[添加井特定程序, 关键说明]
+        V --> W[应用区域特定或客户特定程序]
+    end
+
+    subgraph "审查 & 批准"
+        W --> X[根据CM评分确定审查级别]
+        X --> Y{CM评分颜色?}
+        Y -- 绿色 --> Z[同行评审]
+        Y -- 黄色 --> AA[经理评审]
+        Y -- 红色/黑色 --> AB[经理&SLT批准]
+        Z --> AC[在FreshService/Teams/新应用中批准程序]
+        AA --> AC
+        AB --> AC
+    end
+
+    subgraph "成本计算 & 客户输出"
+        AC --> AD[将程序推送到成本计算工具 - 可选集成]
+        AD --> AE[销售团队更新定价]
+        AE --> AF[自动生成面向客户的文档]
+        AF --> AG[选择文档类型: 产品摘要, 程序等]
+        AG --> AH[发送文档给客户]
+    end
+
+    subgraph "预测 & 报告"
+        AC --> AI[将程序链接到销售&运营预测]
+        AI --> AJ[启用单井, 多井或平台程序]
+        AJ --> AK[更新DRB页面&运营预测仪表板]
+    end
+
+```
+mermaid 
+flowchart TD
+
+%% Intake
+A[Start] --> B[Receive Request - Via Email]
+B --> C[Acknowledge Received]
+C --> D{Enough Info?}
+D -- No --> E[Request More Info] --> C
+D -- Yes --> F[Open Template]
+
+%% Template Flow
+F --> G{Type of Template}
+G -- Similar --> H{Similar Enough?}
+H -- Yes --> I[Modify/Update Well Data]
+H -- No --> J[Input Client/Well/Contact Info]
 I--> K
 G -- New --> J
 
-J --> K{Area History Available?<br>历史数据可用?}
-K -- No --> L[Gather More Info via SMEs
-获取更多信息]
-L --> M[Review Blend Data Based on Well Parameters
-根据油井参数审核搅拌数据]
+J --> K{Area History Available?}
+K -- No --> L[Gather More Info via SMEs]
+L --> M[Review Blend Data Based on Well Parameters]
 K -- Yes --> M
 
-M --> N{Blend Data Available?
-搅拌数据可用?}
-N -- No --> O[Create Test Request<br>创建测试请求]
-O --> P{Does Blend Meet Specs<br>搅拌是否符合规格?}
+M --> N{Blend Data Available?}
+N -- No --> O[Test Request]
+O --> P{Does Blend Meet Specs?}
 P -- No --> O
-P -- Yes --> Q[Update Results<br>更新测试结果]
-N -- Yes --> R{Are Blend Properties Adequate<br>搅拌参数是否够用?}
+P -- Yes --> Q[Update Results]
+N -- Yes --> R{Are Blend Properties Adequate?}
 R -- No --> O
 R -- Yes --> Q
 
-Q --> S[Input Blend Data<br>输入搅拌数据]
-S --> T[Update Procedures<br>更新程序]
+Q --> S[Input Blend Data]
+S --> T[Update Procedures]
 
-%% Complexity and Simulation 复杂度和模拟
-T --> U[Update & Confirm Complexity Matrix Score<br>更新确认复杂度矩阵得分]
-U --> V{Simulation Required<br>是否需要模拟?}
-V -- Yes --> W[Create Simulation<br>创建模拟]
-W --> X[Update Procedures<br>更新程序]
+%% Complexity and Simulation
+T --> U[Update & Confirm Complexity Matrix Score]
+U --> V{Simulation Required?}
+V -- Yes --> W[Create Simulation]
+W --> X[Update Procedures]
 V -- No --> X
 
-%% Costing 定价
-X --> Y{CS Approves Pricing<br>CS是否批准定价?}
-Y -- No --> Z[Perform Cost Analysis<br>执行成本分析]
-Z --> AA[Set Pricing - PC/PR/Discount<br>设置定价 - PC/PR/折扣]
-AA --> AB[Update Complexity Matrix Score<br>更新复杂度矩阵得分]
-Y -- Yes --> AC[Create PDF<br>创建PDF]
+%% Costing
+X --> Y{CS Approves Pricing?}
+Y -- No --> Z[Perform Cost Analysis]
+Z --> AA[Set Pricing - PC/PR/Discount]
+AA --> AB[Update Complexity Matrix Score]
+Y -- Yes --> AC[Create PDF]
 AB --> AC
 
-%% Review 审核
-AC --> AD[Review Job Design and Complexity Matrix<br>审核作业设计和复杂度矩阵]
-AD --> AE{Job Design Correct<br>作业设计是否正确?}
-AE -- No --> AF[Modify/Revise Program<br>修改/修订程序] --> AC
-AE -- Yes --> AG[Create Import File<br>创建导入文件]
+%% Review
+AC --> AD[Review Job Design and Complexity Matrix]
+AD --> AE{Job Design Correct?}
+AE -- No --> AF[Modify/Revise Program] --> AC
+AE -- Yes --> AG[Create Import File]
 
-%% Submission 提交
-AG --> AH[Open eProgram<br>打开eProgram]
-AH --> AI[Import Program<br>导入设计]
-AI --> AJ{Import Ready<br>准备完成?}
-AJ -- No --> AK[Modify Program<br>修改设计] --> AI
-AJ -- Yes --> AL[Save PDF in Ops Folder<br>保存PDF到Ops文件夹]
-AL --> AM[Email Client/CS<br>发送邮件给客户/CS]
+%% Submission
+AG --> AH[Open eProgram]
+AH --> AI[Import Program]
+AI --> AJ{Import Ready?}
+AJ -- No --> AK[Modify Program] --> AI
+AJ -- Yes --> AL[Save PDF in Ops Folder]
+AL --> AM[Email Client/CS]
 
-%% CWOP / Updates CWOP/更新
-AM --> AN[Create CWOP Document<br>创建CWOP文档]
-AN --> AO{Job Design Update Required<br>需要更新作业设计?}
+%% CWOP / Updates
+AM --> AN[Create CWOP Document]
+AN --> AO{Job Design Update Required?}
 AO -- Yes --> AF
 AO -- No --> AP[End]
 
 ```
 
+> 中文翻译
 
-### Future Process (TO BE) 未来流程（待定）
+### 当前流程(现状)总结
 
-```mermaid 
+```mermaid
 flowchart TD
-subgraph "Intake & Prioritization 接单&优先级"
-	A[Receive Program Request FreshService or a different App<br>通过FreshService或其他APP接收作业请求]
-	B[Log Request in FreshService/New App<br>在FreshService/新APP中记录请求]
-	C[Prioritize and Assign Program Request<br>按优先级分配作业请求]
-	D[Send Acknowledgement Notification to Sales<br>发送确认通知给销售]
-	A --> B
-	B --> C
-	C --> D
-end
 
-subgraph "Job Design Initialization 作业设计初始化"
-	E[Import Stick Diagram using Integration Tool - e.g. Relay,Airtable e.t.c<br>使用集成工具导入Stick Diagram - 例如Relay,Airtable等]
-	F[Extract & Populate Well Info - OH, Casing, Formation, etc.<br>提取并填充井信息 - OH, Casing, Formation等]
-	G[Auto-generate Well Diagram & Populate Template<br>自动生成井图并填充模板]
-	D --> E
-	E --> F
-	F --> G
-end
+    actor Client as 客户
+    A["接收销售邮件"] --> B["确认工作请求"]
+    B --> C["分析井身图获取所需信息"]
+    C --> D["打开工作设计模板"]
+    D --> E["将井身图信息输入模板"]
+    E --> F["搜索实验室数据库获取所需配方"]
+    F --> G{"是否需要更新试拌测试?"}
+    G -- 是 --> H["创建测试请求"]
+    G -- 否 --> I["跳过测试请求"]
+    H --> J["将配方和性能数据输入模板"]
+    I --> J
+    J --> K{"程序是否已更新?"}
+    K -- 是 --> L["更新程序"]
+    K -- 否 --> M["跳过程序更新"]
+    L --> N["根据销售指示更新定价"]
+    M --> N
+    N --> O["提交进行同行评审"]
+    O --> P["提交进行最终审批"]
+    P --> Q["已批准"]
 
-subgraph "Simulation Integration"
-	G --> H{Simulation or Job Design First<br>先进行模拟还是作业设计?}
-	H -- "Start with Cementics Simulation<br>先模拟" --> I[Run Simulation in Cementics<br>在Cementics中运行模拟]
-	I --> J[Export Simulation Output for Job Design Tool<br>将模拟输出导出到作业设计工具]
-	H -- "Start with Job Design<br>先设计" --> K[Build Initial Job Design<br>构建初始作业设计]
-	K --> L[Export Data to Cementics for Simulation<br>将数据导出到Cementics进行模拟]
-	J --> M[Merge Data into Final Job Design Template<br>将数据合并到最终作业设计模板中]
-	L --> M
-	M --> N[Confirm Data Roundtrip Completeness<br>确认数据完整性]
-end
+```
 
-subgraph "Design Development"
-	N --> O[Pull Blends from Lab DB via Blend Selection Interface<br>在Lab DB中拉取搅拌数据]
-	O --> P{Is Blend Too Old<br>搅拌数据过于陈旧?}
-	P -- Yes --> Q[Auto-trigger Pilot Test Request<br>自动触发请求]
-	P -- No --> R[Use Existing Blend<br>使用已有搅拌数据]
-	Q --> S[Notify Lab of Upcoming Work<br>通知实验室即将进行的工作]
-	R --> S
-	S --> T[Auto-fill Performance & Lab Blend ID in Template<br>自动填充模板中的性能和实验室搅拌ID]
-	T --> U[Run Volume & XS Calculations Automatically<br>自动运行体积和XS计算]
-	U --> V[Add Well-specific Procedures, Key Instructions<br>添加井特定程序和关键指令]
-	V --> W[Apply Area-Specific or Client-Specific Procedures<br>应用区域特定或客户特定程序]
-end
+### 当前流程(现状)扩展
 
-subgraph "Review & Approval"
-	W --> X[Determine Review Level Based on CM Score<br>根据CM评分确定评审级别]
-	X --> Y{CM Score Color<br>判定CM评分颜色?}
-	Y -- Green --> Z[Peer Review<br>同事审核]
-	Y -- Yellow --> AA[Manager Review<br>经理审核]
-	Y -- Red/Black --> AB[Manager & SLT Approval<br>经理和SLT共同审批]
-	Z --> AC[Approve Program in FreshService or Teams or the New app<br>在FreshService或Teams或新应用中审批程序]
-	AA --> AC
-	AB --> AC
-end
+```mermaid
+flowchart TD
 
-subgraph "Costing & Client Output定价和客户输出"
-	AC --> AD[Push Program to Costing Tool - Optional Integration<br>将程序推送到定价工具 - 可选集成]
-	AD --> AE[Sales Team Updates Pricing<br>销售团队更新定价]
-	AE --> AF[Auto-generate Client Facing Document<br>自动生成面向客户的文档]
-	AF --> AG[Select Document Type: Product Summary, Procedure, etc.<br>选择文档类型：产品摘要、程序等]
-	AG --> AH[Send Document to Client<br>发送文档给客户]
-end
+    %% 接收
+    actor Client as 客户
+    A[开始] --> B[接收请求 - 通过邮件]
+    B --> C[确认已接收]
+    C --> D{信息是否充足?}
+    D -- 否 --> E[请求更多信息] --> C
+    D -- 是 --> F[打开模板]
 
-subgraph "Forecast & Reporting"
-	AC --> AI[Link Program to Sales & Ops Forecast<br>将程序链接到销售和运营预测]
-	AI --> AJ[Enable Program Per Well, Multiwell, or Pad<br>启用每个井、多井或平台程序]
-	AJ --> AK[Update DRB Page & Ops Forecast Dashboard<br>更新DRB页面和运营预测仪表板]
-end
+    %% 模板流程
+    F --> G{模板类型}
+    G -- 相似 --> H{是否足够相似?}
+    H -- 是 --> I[修改/更新井数据]
+    H -- 否 --> J[输入客户/井/联系人信息]
+    I--> K
+    G -- 新 --> J
+
+    J --> K{是否有区域历史数据?}
+    K -- 否 --> L[通过SME获取更多信息]
+    L --> M[根据井参数审查配方数据]
+    K -- 是 --> M
+
+    M --> N{是否有配方数据?}
+    N -- 否 --> O[测试请求]
+    O --> P{配方是否满足规格?}
+    P -- 否 --> O
+    P -- 是 --> Q[更新结果]
+    N -- 是 --> R{配方性能是否足够?}
+    R -- 否 --> O
+    R -- 是 --> Q
+
+    Q --> S[输入配方数据]
+    S --> T[更新程序]
+
+    %% 复杂度和模拟
+    T --> U[更新并确认复杂度矩阵评分]
+    U --> V{是否需要模拟?}
+    V -- 是 --> W[创建模拟]
+    W --> X[更新程序]
+    V -- 否 --> X
+
+    %% 成本计算
+    X --> Y{CS是否批准定价?}
+    Y -- 否 --> Z[执行成本分析]
+    Z --> AA[设置定价 - PC/PR/折扣]
+    AA --> AB[更新复杂度矩阵评分]
+    Y -- 是 --> AC[创建PDF]
+    AB --> AC
+
+    %% 审查
+    AC --> AD[审查作业设计和复杂度矩阵]
+    AD --> AE{作业设计是否正确?}
+    AE -- 否 --> AF[修改/修订程序] --> AC
+    AE -- 是 --> AG[创建导入文件]
+
+    %% 提交
+    AG --> AH[打开eProgram]
+    AH --> AI[导入程序]
+    AI --> AJ{导入是否就绪?}
+    AJ -- 否 --> AK[修改程序] --> AI
+    AJ -- 是 --> AL[在Ops文件夹中保存PDF]
+    AL --> AM[邮件发送给客户/CS]
+
+    %% CWOP / 更新
+    AM --> AN[创建CWOP文档]
+    AN --> AO{是否需要更新作业设计?}
+    AO -- 是 --> AF
+    AO -- 否 --> AP[结束]
+
+```
+
+### 未来流程(目标)
+
+```mermaid
+flowchart TD
+
+    subgraph "接收 & 优先级排序"
+        actor Client as 客户
+        A[通过FreshService或其它应用接收程序请求] --> B[在FreshService/新应用中记录请求]
+        B --> C[优先级排序并分配程序请求]
+        C --> D[向销售发送确认通知]
+    end
+
+    subgraph "作业设计初始化"
+        D --> E[使用集成工具导入井身图 - 例如Relay,Airtable等]
+        E --> F[提取并填充井信息 - OH, 套管, 岩层等]
+        F --> G[自动生成井图并填充模板]
+    end
+
+    subgraph "模拟集成"
+        G --> H{先模拟还是先作业设计?}
+        H -- "从Cementics开始模拟" --> I[在Cementics中运行模拟]
+        I --> J[导出模拟输出用于作业设计工具]
+        H -- "从作业设计开始" --> K[构建初始作业设计]
+        K --> L[导出数据到Cementics进行模拟]
+        J --> M[将数据合并到最终作业设计模板]
+        L --> M
+        M --> N[确认数据往返完整性]
+    end
+
+    subgraph "设计开发"
+        N --> O[通过配方选择界面从实验室数据库提取配方]
+        O --> P{配方是否过时?}
+        P -- 是 --> Q[自动触发试拌测试请求]
+        P -- 否 --> R[使用现有配方]
+        Q --> S[通知实验室即将进行的工作]
+        R --> S
+        S --> T[自动填充性能&实验室配方ID到模板]
+        T --> U[自动运行体积&强度计算]
+        U --> V[添加井特定程序, 关键说明]
+        V --> W[应用区域特定或客户特定程序]
+    end
+
+    subgraph "审查 & 批准"
+        W --> X[根据CM评分确定审查级别]
+        X --> Y{CM评分颜色?}
+        Y -- 绿色 --> Z[同行评审]
+        Y -- 黄色 --> AA[经理评审]
+        Y -- 红色/黑色 --> AB[经理&SLT批准]
+        Z --> AC[在FreshService/Teams/新应用中批准程序]
+        AA --> AC
+        AB --> AC
+    end
+
+    subgraph "成本计算 & 客户输出"
+        AC --> AD[将程序推送到成本计算工具 - 可选集成]
+        AD --> AE[销售团队更新定价]
+        AE --> AF[自动生成面向客户的文档]
+        AF --> AG[选择文档类型: 产品摘要, 程序等]
+        AG --> AH[发送文档给客户]
+    end
+
+    subgraph "预测 & 报告"
+        AC --> AI[将程序链接到销售&运营预测]
+        AI --> AJ[启用单井, 多井或平台程序]
+        AJ --> AK[更新DRB页面&运营预测仪表板]
+    end
+
+```
+
+
+
+### Future Process (TO BE)
+
+```
+
+> 中文翻译
+
+### 当前流程(现状)总结
+
+```mermaid
+flowchart TD
+
+    actor Client as 客户
+    A["接收销售邮件"] --> B["确认工作请求"]
+    B --> C["分析井身图获取所需信息"]
+    C --> D["打开工作设计模板"]
+    D --> E["将井身图信息输入模板"]
+    E --> F["搜索实验室数据库获取所需配方"]
+    F --> G{"是否需要更新试拌测试?"}
+    G -- 是 --> H["创建测试请求"]
+    G -- 否 --> I["跳过测试请求"]
+    H --> J["将配方和性能数据输入模板"]
+    I --> J
+    J --> K{"程序是否已更新?"}
+    K -- 是 --> L["更新程序"]
+    K -- 否 --> M["跳过程序更新"]
+    L --> N["根据销售指示更新定价"]
+    M --> N
+    N --> O["提交进行同行评审"]
+    O --> P["提交进行最终审批"]
+    P --> Q["已批准"]
+
+```
+
+### 当前流程(现状)扩展
+
+```mermaid
+flowchart TD
+
+    %% 接收
+    actor Client as 客户
+    A[开始] --> B[接收请求 - 通过邮件]
+    B --> C[确认已接收]
+    C --> D{信息是否充足?}
+    D -- 否 --> E[请求更多信息] --> C
+    D -- 是 --> F[打开模板]
+
+    %% 模板流程
+    F --> G{模板类型}
+    G -- 相似 --> H{是否足够相似?}
+    H -- 是 --> I[修改/更新井数据]
+    H -- 否 --> J[输入客户/井/联系人信息]
+    I--> K
+    G -- 新 --> J
+
+    J --> K{是否有区域历史数据?}
+    K -- 否 --> L[通过SME获取更多信息]
+    L --> M[根据井参数审查配方数据]
+    K -- 是 --> M
+
+    M --> N{是否有配方数据?}
+    N -- 否 --> O[测试请求]
+    O --> P{配方是否满足规格?}
+    P -- 否 --> O
+    P -- 是 --> Q[更新结果]
+    N -- 是 --> R{配方性能是否足够?}
+    R -- 否 --> O
+    R -- 是 --> Q
+
+    Q --> S[输入配方数据]
+    S --> T[更新程序]
+
+    %% 复杂度和模拟
+    T --> U[更新并确认复杂度矩阵评分]
+    U --> V{是否需要模拟?}
+    V -- 是 --> W[创建模拟]
+    W --> X[更新程序]
+    V -- 否 --> X
+
+    %% 成本计算
+    X --> Y{CS是否批准定价?}
+    Y -- 否 --> Z[执行成本分析]
+    Z --> AA[设置定价 - PC/PR/折扣]
+    AA --> AB[更新复杂度矩阵评分]
+    Y -- 是 --> AC[创建PDF]
+    AB --> AC
+
+    %% 审查
+    AC --> AD[审查作业设计和复杂度矩阵]
+    AD --> AE{作业设计是否正确?}
+    AE -- 否 --> AF[修改/修订程序] --> AC
+    AE -- 是 --> AG[创建导入文件]
+
+    %% 提交
+    AG --> AH[打开eProgram]
+    AH --> AI[导入程序]
+    AI --> AJ{导入是否就绪?}
+    AJ -- 否 --> AK[修改程序] --> AI
+    AJ -- 是 --> AL[在Ops文件夹中保存PDF]
+    AL --> AM[邮件发送给客户/CS]
+
+    %% CWOP / 更新
+    AM --> AN[创建CWOP文档]
+    AN --> AO{是否需要更新作业设计?}
+    AO -- 是 --> AF
+    AO -- 否 --> AP[结束]
+
+```
+
+### 未来流程(目标)
+
+```mermaid
+flowchart TD
+
+    subgraph "接收 & 优先级排序"
+        actor Client as 客户
+        A[通过FreshService或其它应用接收程序请求] --> B[在FreshService/新应用中记录请求]
+        B --> C[优先级排序并分配程序请求]
+        C --> D[向销售发送确认通知]
+    end
+
+    subgraph "作业设计初始化"
+        D --> E[使用集成工具导入井身图 - 例如Relay,Airtable等]
+        E --> F[提取并填充井信息 - OH, 套管, 岩层等]
+        F --> G[自动生成井图并填充模板]
+    end
+
+    subgraph "模拟集成"
+        G --> H{先模拟还是先作业设计?}
+        H -- "从Cementics开始模拟" --> I[在Cementics中运行模拟]
+        I --> J[导出模拟输出用于作业设计工具]
+        H -- "从作业设计开始" --> K[构建初始作业设计]
+        K --> L[导出数据到Cementics进行模拟]
+        J --> M[将数据合并到最终作业设计模板]
+        L --> M
+        M --> N[确认数据往返完整性]
+    end
+
+    subgraph "设计开发"
+        N --> O[通过配方选择界面从实验室数据库提取配方]
+        O --> P{配方是否过时?}
+        P -- 是 --> Q[自动触发试拌测试请求]
+        P -- 否 --> R[使用现有配方]
+        Q --> S[通知实验室即将进行的工作]
+        R --> S
+        S --> T[自动填充性能&实验室配方ID到模板]
+        T --> U[自动运行体积&强度计算]
+        U --> V[添加井特定程序, 关键说明]
+        V --> W[应用区域特定或客户特定程序]
+    end
+
+    subgraph "审查 & 批准"
+        W --> X[根据CM评分确定审查级别]
+        X --> Y{CM评分颜色?}
+        Y -- 绿色 --> Z[同行评审]
+        Y -- 黄色 --> AA[经理评审]
+        Y -- 红色/黑色 --> AB[经理&SLT批准]
+        Z --> AC[在FreshService/Teams/新应用中批准程序]
+        AA --> AC
+        AB --> AC
+    end
+
+    subgraph "成本计算 & 客户输出"
+        AC --> AD[将程序推送到成本计算工具 - 可选集成]
+        AD --> AE[销售团队更新定价]
+        AE --> AF[自动生成面向客户的文档]
+        AF --> AG[选择文档类型: 产品摘要, 程序等]
+        AG --> AH[发送文档给客户]
+    end
+
+    subgraph "预测 & 报告"
+        AC --> AI[将程序链接到销售&运营预测]
+        AI --> AJ[启用单井, 多井或平台程序]
+        AJ --> AK[更新DRB页面&运营预测仪表板]
+    end
 ```

@@ -8,9 +8,13 @@
 
 - **Sanjel Application Architecture**
 	- [Sanjel-Enterprise-Model Sanjel应用框架模型](./Sanjel-Enterprise-Model)
+	- [Sanjel-Application-Architecture Sanjel应用架构](../../eServiceMDM/wiki/Sanjel-Application-Architecture)
+	- [Sanjel-Application-Dependencies Sanjel应用依赖关系](../../eServiceMDM/wiki/Sanjel-Application-Dependencies)
 	- [Reference-Classes 引用类](./Reference-Classes)
 	- [Class-Diagram-for-ProductHaulLoad-ViewModels 产品运输视图模型的类图](./Class-Diagram-for-ProductHaulLoad-ViewModels)
 	- [Application-Status 应用状态](../../eServiceMDM/wiki/Application-Status)
+	- [Sanjel-Domain-Model Sanjel主模型](../../eServiceMDM/wiki/Sanjel-Domain-Model)
+	- [Sanjel-Security-Model Sanjel安全模型](../../eServiceMDM/wiki/Sanjel-Security-Model)
 
 - **Application Delivery Process**
 	- [Job Design Process 作业设计流程](./Job-Design-Process)
@@ -20,18 +24,25 @@
 	- [Shipping-Blend 搅拌运输](./Shipping-Blend)
 
 - **Sanjel Development Process**
+	- [项目开发流程](../../eServiceMDM/wiki/交付流程)
 	- [Azure-App-Service-Deployment-Guide 亚马逊应用服务开发指南](./Azure-App-Service-Deployment-Guide)
 	- [Azure-App-Registration-For-SanjelData-API--(auth) SanjelData-API在亚马逊应用注册](../../eServiceMDM/wiki/Azure-App-Registration-For-SanjelData-API--(auth))
 	- [Build-and-Push-LocalData-NuGet-Packages-Workflow 构建并推送Localdata NuGet包工作流程](../../eServiceMDM/wiki/Build-and-Push-LocalData-NuGet-Packages-Workflow)
 	- [Build-and-Push-SanjelData-NuGet-Packages-Workflow 构建并推送SanjelData NuGet包工作流程](../../eServiceMDM/wiki/Build-and-Push-SanjelData-NuGet-Packages-Workflow)
-	- [Deployment-Process 应用部署流程](../../eServiceMDM/wiki/Deployment-Process)
 	- [Customized-Test-Request-API 自定义单独测试接口](../../eServiceMDM/wiki/Customized-Test-Request-API)
 	- [GitHub-Task--Management-Flowchart Github任务管理流程图](./GitHub-Task--Management-Flowchart)
 	- [Windows-Application-Deployment-Guide Windows应用开发指南](./Windows-Application-Deployment-Guide)
-	- [实现模式](./实现模式)
+	- [Deployment-Process 应用部署流程](../../eServiceMDM/wiki/Deployment-Process)
+	- [Environments-Details 开发环境配置说明](../../eServiceMDM/wiki/Environments-Details)
+	- [How-to-Deploy-using-Tasks,-Pull-Requests-and-Github-actions 创建PR和发布](../../eServiceMDM/wiki/How-to-Deploy-using-Tasks,-Pull-Requests-and-Github-actions)
+	- [Model-Update-History 模型更新历史](../../eServiceMDM/wiki/Model-Update-History)
+	- [NuGet-package-source-on-Github NugGet在Github上的包源](../../eServiceMDM/wiki/NuGet-package-source-on-Github)
+	- [Release-sdapi1.1 发布sdapi1.1](../../eServiceMDM/wiki/Release-sdapi1.1)
+	- [Sanjel-Applications-Compilation-Instruction Sanjel应用编译说明](../../eServiceMDM/wiki/Sanjel-Applications-Compilation-Instruction)
 
 - **Technical Guidelines**
 	- [Test-Case-Template 测试用例模板](./Test-Case-Template)
 	- [Question-Answer 知识问答](./Question-Answer)
 	- [专有名词解释](./000-专有名词解释)
 	- [AI-Notes](./AI-Notes-‐-Julia-Xu)
+	- [实现模式](./实现模式)

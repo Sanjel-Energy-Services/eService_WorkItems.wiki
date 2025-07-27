@@ -10,21 +10,22 @@
 	- [Sanjel-Enterprise-Model Sanjel应用框架模型](./Sanjel-Enterprise-Model)
 	- [Reference-Classes 引用类](./Reference-Classes)
 	- [Class-Diagram-for-ProductHaulLoad-ViewModels 产品运输视图模型的类图](./Class-Diagram-for-ProductHaulLoad-ViewModels)
-	- [Application-Status 应用状态](../eServiceMDM.wiki/Application-Status)
+	- [Application-Status 应用状态](../../eServiceMDM/wiki/Application-Status)
 
 - **Application Delivery Process**
 	- [Job Design Process 作业设计流程](./Job-Design-Process)
 	- [Logistics-Process-‐-Sustainment](./Logistics-Process-‐-Sustainment)
 	- [Logistics-Process 物流流程](./Logistics-Process)
-	- [Delivery-Process 运输流程](../eServiceMDM.wiki/Delivery-Process)
+	- [Delivery-Process 运输流程](../../eServiceMDM/wiki/Delivery-Process)
 	- [Shipping-Blend 搅拌运输](./Shipping-Blend)
 
 - **Sanjel Development Process**
 	- [Azure-App-Service-Deployment-Guide 亚马逊应用服务开发指南](./Azure-App-Service-Deployment-Guide)
-	- [Azure-App-Registration-For-SanjelData-API--(auth) SanjelData-API在亚马逊应用注册](../eServiceMDM.wiki/Azure-App-Registration-For-SanjelData-API--(auth))
-	- [Build-and-Push-LocalData-NuGet-Packages-Workflow 构建并推送Localdata NuGet包工作流程](../eServiceMDM.wiki/Build-and-Push-LocalData-NuGet-Packages-Workflow)
-	- [Build-and-Push-SanjelData-NuGet-Packages-Workflow 构建并推送SanjelData NuGet包工作流程](../eServiceMDM.wiki/Build-and-Push-SanjelData-NuGet-Packages-Workflow)
-	- [Customized-Test-Request-API 自定义单独测试接口](../eServiceMDM.wiki/Customized-Test-Request-API)
+	- [Azure-App-Registration-For-SanjelData-API--(auth) SanjelData-API在亚马逊应用注册](../../eServiceMDM/wiki/Azure-App-Registration-For-SanjelData-API--(auth))
+	- [Build-and-Push-LocalData-NuGet-Packages-Workflow 构建并推送Localdata NuGet包工作流程](../../eServiceMDM/wiki/Build-and-Push-LocalData-NuGet-Packages-Workflow)
+	- [Build-and-Push-SanjelData-NuGet-Packages-Workflow 构建并推送SanjelData NuGet包工作流程](../../eServiceMDM/wiki/Build-and-Push-SanjelData-NuGet-Packages-Workflow)
+	- [Deployment-Process 应用部署流程](../../eServiceMDM/wiki/Deployment-Process)
+	- [Customized-Test-Request-API 自定义单独测试接口](../../eServiceMDM/wiki/Customized-Test-Request-API)
 	- [GitHub-Task--Management-Flowchart Github任务管理流程图](./GitHub-Task--Management-Flowchart)
 	- [Windows-Application-Deployment-Guide Windows应用开发指南](./Windows-Application-Deployment-Guide)
 	- [实现模式](./实现模式)

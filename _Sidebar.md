@@ -22,6 +22,7 @@
 	- [Logistics-Process 物流流程](./Logistics-Process)
 	- [Delivery-Process 运输流程](../../eServiceMDM/wiki/Delivery-Process)
 	- [Shipping-Blend 搅拌运输](./Shipping-Blend)
+	- [Batch-Request-Creation 创建批量搅拌请求](../../LabDatabase/wiki/Batch-Request-Creation)
 
 - **Sanjel Development Process**
 	- [项目开发流程](../../eServiceMDM/wiki/交付流程)

@@ -41,13 +41,19 @@
 ### **Test Case测试用例**
 
 - **LabDatabase实验室数据库**
-	- [Test Blend Approval Notification 测试搅拌审批提醒](../../LabDatabase/wiki/TC-Blend-Approval-Notifications)
-	- [Sample Login 样本录入](../../LabDatabase/wiki/Sample-Login-Process)
 	- [Lab Request 实验室请求](../../LabDatabase/wiki/Lab-Request)
+	- [Test 实验室请求](../../LabDatabase/wiki/TC-Lab-Request)
 	- [Import Lab Request 导入实验室请求](../../LabDatabase/wiki/Import-Lab-Request)
-	- [Test Iteration 测试迭代](../../LabDatabase/wiki/Test-Iteration)
+	- [Test Blend Approval Notification 测试搅拌审批提醒](../../LabDatabase/wiki/TC-Blend-Approval-Notifications)
+	- [Test Approval-Process 测试审批流程](../../LabDatabase/wiki/TC-Approval-Process)
+	- [Test Data Validatation 测试数据验证](../../LabDatabase/wiki/TC-Data-Validatation)
+	- [Sample Login 样本录入](../../LabDatabase/wiki/Sample-Login-Process)
+	- [Test Sample Login 测试样本录入](../../LabDatabase/wiki/TC-Sample-Login)
 	- [Execute Test 执行测试](../../LabDatabase/wiki/Execute-Test#new-process-by-ada)
 	- [Test Result 测试结果](../../LabDatabase/wiki/Test-Result)
+	- [Test Test Result 测试测试结果](../../LabDatabase/wiki/TC-Test-Result)
+	- [Test Test Iteration 测试测试结果](../../LabDatabase/wiki/TC-Test-Iteration)
+	- [Test Iteration 测试迭代](../../LabDatabase/wiki/Test-Iteration)
 	- [Data Migration 数据迁移](../../LabDatabase/wiki/TC-Historical-Data-Transformation)
 	- [Batch Request Creation 创建批量请求](../../LabDatabase/wiki/Batch-Request-Creation)
 
@@ -56,6 +62,7 @@
 - **LabDatabase实验室数据库**
 	- [Release 1.1](../../LabDatabase/wiki/Test-Plan-%E2%80%90-Release-1.1.0)
 	- [Release 1.2](../../LabDatabase/wiki/Test-Plan-%E2%80%90-Release-1.1.1)
+	- [Release 1.2](../../LabDatabase/wiki/Test-Plan-‐-Release-1.2)
 
 ## **Technical Documents 技术文档**
 

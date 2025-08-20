@@ -82,6 +82,7 @@
 - [Build and Push LocalData NuGet Packages Workflow 构建并推送Localdata NuGet包工作流程](../../eServiceMDM/wiki/Build-and-Push-LocalData-NuGet-Packages-Workflow)
 - [Build and Push SanjelData NuGet Packages Workflow 构建并推送SanjelData NuGet包工作流程](../../eServiceMDM/wiki/Build-and-Push-SanjelData-NuGet-Packages-Workflow)
 - [How to Deploy using Tasks, Pull Requests and Github actions 创建PR和发布](../../eServiceMDM/wiki/How-to-Deploy-using-Tasks,-Pull-Requests-and-Github-actions)
+- [Sanjel新账号使用方法](./account)
 
 ### **实现模式**
 

@@ -2,7 +2,7 @@
 
 ## **AI Coder**
 
-- [Assign Task To AI](./ai-assign-task)
+- [AI Assist Task Implementation](./ai-assist-task-implmentation)
 
 ## **Buniess Porcess 业务模型**
 

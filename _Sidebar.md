@@ -21,7 +21,7 @@
 	- [Overall Lab Process](../../LabDatabase/wiki/LabProcess-Process) [整体流程](../../LabDatabase/wiki/整体流程) 
 	- [Blend Approval Process](../../LabDatabase/wiki/Blend-Approval-Process) [搅拌审批流程](../../LabDatabase/wiki/搅拌审批流程)
 	- [Lab Conceptual Model](../../LabDatabase/wiki/Lab-Conceptual-Model) [Lab概念模型](../../LabDatabase/wiki/Lab概念模型)
-	- [Blend Approval Process 搅拌审批流程](../../LabDatabase/wiki/Blend-Approval-Process)
+	%%- [Blend Approval Process 搅拌审批流程](../../LabDatabase/wiki/Blend-Approval-Process)
 
 - **eServiceMDM eService主数据管理**
 	- [Delivery Process 运输流程](../../eServiceMDM/wiki/Delivery-Process)

@@ -11,7 +11,8 @@
 	- [Sanjel-Domain-Model Sanjel](./Sanjel-Domain-Model) [领域模型](https://github.com/Sanjel-Energy-Services/eService_WorkItems/wiki/%E9%A2%86%E5%9F%9F%E6%A8%A1%E5%9E%8B)
 	- [Blend-Request-Scenarios](./Blend-Request-Scenarios)
 	- [~~eService-Legacy-Model~~](./eService-Legacy-Model)
-	
+	- [Sanjel Domain Model Sanjel](../../eServiceMDM/wiki/Sanjel-Domain-Model) [主模型](../../eServiceMDM/wiki/主模型)
+	- [Sanjel Security Model Sanjel](../../eServiceMDM/wiki/Sanjel-Security-Model) [安全模型](../../eServiceMDM/wiki/安全模型)
 
 - **Lab Database 实验数据库**
 	- [Overall Lab Process](../../LabDatabase/wiki/LabProcess-Process) [整体流程](../../LabDatabase/wiki/整体流程) 
@@ -31,8 +32,7 @@
 	- [Reference Classes](./Reference-Classes) [引用类](./引用类)
 	- [Class Diagram for ProductHaulLoad ViewModels](./Class-Diagram-for-ProductHaulLoad-ViewModels) [产品运输视图模型的类图](./产品运输视图模型的类图)
 	- [Application Status](../../eServiceMDM/wiki/Application-Status) [应用状态](../../eServiceMDM/wiki/应用状态)
-	- [Sanjel Domain Model Sanjel](../../eServiceMDM/wiki/Sanjel-Domain-Model) [主模型](../../eServiceMDM/wiki/主模型)
-	- [Sanjel Security Model Sanjel](../../eServiceMDM/wiki/Sanjel-Security-Model) [安全模型](../../eServiceMDM/wiki/安全模型)
+	
 
 ## **Test测试驱动**
 

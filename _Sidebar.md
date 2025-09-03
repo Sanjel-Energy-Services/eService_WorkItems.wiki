@@ -7,7 +7,7 @@
 ## **Buniess Porcess 业务模型**
 
 - **Top Level Sanjel Business Model Sanjel顶层业务模型**
-	- [Sanjel-Business-Process-Model Sanjel业务流程模型](./Sanjel-Business-Process-Model)
+	- [Sanjel-Business-Process-Model Sanjel](./Sanjel-Business-Process-Model) [业务流程模型](https://github.com/Sanjel-Energy-Services/eService_WorkItems/wiki/Sanjel-Business-Process-Model-Cn)
 	- [Sanjel-Domain-Model Sanjel领域模型](./Sanjel-Domain-Model)
 	- [Blend-Request-Scenarios](./Blend-Request-Scenarios)
 	- [~~eService-Legacy-Model~~](./eService-Legacy-Model)

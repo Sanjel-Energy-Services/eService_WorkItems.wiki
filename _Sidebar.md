@@ -11,11 +11,7 @@
 	- [Sanjel-Domain-Model Sanjel](./Sanjel-Domain-Model) [领域模型](https://github.com/Sanjel-Energy-Services/eService_WorkItems/wiki/%E9%A2%86%E5%9F%9F%E6%A8%A1%E5%9E%8B)
 	- [Blend-Request-Scenarios](./Blend-Request-Scenarios)
 	- [~~eService-Legacy-Model~~](./eService-Legacy-Model)
-	- [Job Design Process](./Job-Design-Process) [作业设计流程](https://github.com/Sanjel-Energy-Services/eService_WorkItems/wiki/%E4%BD%9C%E4%B8%9A%E8%AE%BE%E8%AE%A1%E6%B5%81%E7%A8%8B)
-	- [Logistics Process Sustainment](./Logistics-Process-‐-Sustainment)
-	- [Logistics Process](./Logistics-Process) [物流流程](./物流流程)
-	- [Delivery Process](../../eServiceMDM/wiki/Delivery-Process) [运输流程](../../eServiceMDM/wiki/运输流程)
-	- [Shipping Blend](./Shipping-Blend) [搅拌运输](./搅拌运输)
+	
 
 - **Lab Database 实验数据库**
 	- [Overall Lab Process](../../LabDatabase/wiki/LabProcess-Process) [整体流程](../../LabDatabase/wiki/整体流程) 
@@ -26,16 +22,17 @@
 	- [Sanjel Application Architecture Sanjel](../../eServiceMDM/wiki/Sanjel-Application-Architecture) [应用架构](../../eServiceMDM/wiki/应用架构)
 
 - **Application Delivery Process**
-	- [Job Design Process](./Job-Design-Process) [作业设计流程](./作业设计流程)
+	- [Job Design Process](./Job-Design-Process) [作业设计流程](https://github.com/Sanjel-Energy-Services/eService_WorkItems/wiki/%E4%BD%9C%E4%B8%9A%E8%AE%BE%E8%AE%A1%E6%B5%81%E7%A8%8B)
 	- [Logistics Process Sustainment](./Logistics-Process-‐-Sustainment)
-	- [Logistics Process 物流流程](./Logistics-Process)
-	- [Shipping Blend 搅拌运输](./Shipping-Blend)
-	- [Sanjel Application Dependencies Sanjel应用依赖关系](../../eServiceMDM/wiki/Sanjel-Application-Dependencies)
-	- [Reference Classes 引用类](./Reference-Classes)
-	- [Class Diagram for ProductHaulLoad ViewModels 产品运输视图模型的类图](./Class-Diagram-for-ProductHaulLoad-ViewModels)
-	- [Application Status 应用状态](../../eServiceMDM/wiki/Application-Status)
-	- [Sanjel Domain Model Sanjel主模型](../../eServiceMDM/wiki/Sanjel-Domain-Model)
-	- [Sanjel Security Model Sanjel安全模型](../../eServiceMDM/wiki/Sanjel-Security-Model)
+	- [Logistics Process](./Logistics-Process) [物流流程](./物流流程)
+	- [Delivery Process](../../eServiceMDM/wiki/Delivery-Process) [运输流程](../../eServiceMDM/wiki/运输流程)
+	- [Shipping Blend](./Shipping-Blend) [搅拌运输](./搅拌运输)
+	- [Sanjel Application Dependencies Sanjel](../../eServiceMDM/wiki/Sanjel-Application-Dependencies) [应用依赖关系](../../eServiceMDM/wiki/应用依赖关系)
+	- [Reference Classes](./Reference-Classes) [引用类](./引用类)
+	- [Class Diagram for ProductHaulLoad ViewModels](./Class-Diagram-for-ProductHaulLoad-ViewModels) [产品运输视图模型的类图](./产品运输视图模型的类图)
+	- [Application Status](../../eServiceMDM/wiki/Application-Status) [应用状态](../../eServiceMDM/wiki/应用状态)
+	- [Sanjel Domain Model Sanjel](../../eServiceMDM/wiki/Sanjel-Domain-Model) [主模型](../../eServiceMDM/wiki/主模型)
+	- [Sanjel Security Model Sanjel](../../eServiceMDM/wiki/Sanjel-Security-Model) [安全模型](../../eServiceMDM/wiki/安全模型)
 
 ## **Test测试驱动**
 

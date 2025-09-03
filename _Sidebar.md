@@ -23,11 +23,10 @@
 	- [Lab Conceptual Model](../../LabDatabase/wiki/Lab-Conceptual-Model) [Lab概念模型](../../LabDatabase/wiki/Lab概念模型)
 
 - **eServiceMDM eService主数据管理**
-	- [Delivery Process 运输流程](../../eServiceMDM/wiki/Delivery-Process)
-	- [Sanjel Application Architecture Sanjel应用架构](../../eServiceMDM/wiki/Sanjel-Application-Architecture)
+	- [Sanjel Application Architecture Sanjel](../../eServiceMDM/wiki/Sanjel-Application-Architecture) [应用架构](../../eServiceMDM/wiki/应用架构)
 
 - **Application Delivery Process**
-	- [Job Design Process 作业设计流程](./Job-Design-Process)
+	- [Job Design Process](./Job-Design-Process) [作业设计流程](./作业设计流程)
 	- [Logistics Process Sustainment](./Logistics-Process-‐-Sustainment)
 	- [Logistics Process 物流流程](./Logistics-Process)
 	- [Shipping Blend 搅拌运输](./Shipping-Blend)

@@ -1,8 +1,6 @@
 ### Current Process (AS IS) Summary 
 
 
-```
-
 > 中文翻译
 
 ### 当前流程(现状)总结
@@ -10,7 +8,6 @@
 ```mermaid
 flowchart TD
 
-    actor Client as 客户
     A["接收销售邮件"] --> B["确认工作请求"]
     B --> C["分析井身图获取所需信息"]
     C --> D["打开工作设计模板"]
@@ -38,7 +35,6 @@ flowchart TD
 flowchart TD
 
     %% 接收
-    actor Client as 客户
     A[开始] --> B[接收请求 - 通过邮件]
     B --> C[确认已接收]
     C --> D{信息是否充足?}
@@ -113,7 +109,6 @@ flowchart TD
 flowchart TD
 
     subgraph "接收 & 优先级排序"
-        actor Client as 客户
         A[通过FreshService或其它应用接收程序请求] --> B[在FreshService/新应用中记录请求]
         B --> C[优先级排序并分配程序请求]
         C --> D[向销售发送确认通知]
@@ -207,7 +202,6 @@ flowchart TD
 ```mermaid
 flowchart TD
 
-    actor Client as 客户
     A["接收销售邮件"] --> B["确认工作请求"]
     B --> C["分析井身图获取所需信息"]
     C --> D["打开工作设计模板"]
@@ -235,7 +229,6 @@ flowchart TD
 flowchart TD
 
     %% 接收
-    actor Client as 客户
     A[开始] --> B[接收请求 - 通过邮件]
     B --> C[确认已接收]
     C --> D{信息是否充足?}
@@ -310,7 +303,6 @@ flowchart TD
 flowchart TD
 
     subgraph "接收 & 优先级排序"
-        actor Client as 客户
         A[通过FreshService或其它应用接收程序请求] --> B[在FreshService/新应用中记录请求]
         B --> C[优先级排序并分配程序请求]
         C --> D[向销售发送确认通知]
@@ -384,7 +376,6 @@ flowchart TD
 ```mermaid
 flowchart TD
 
-    actor Client as 客户
     A["接收销售邮件"] --> B["确认工作请求"]
     B --> C["分析井身图获取所需信息"]
     C --> D["打开工作设计模板"]
@@ -412,7 +403,6 @@ flowchart TD
 flowchart TD
 
     %% 接收
-    actor Client as 客户
     A[开始] --> B[接收请求 - 通过邮件]
     B --> C[确认已接收]
     C --> D{信息是否充足?}
@@ -487,7 +477,6 @@ flowchart TD
 flowchart TD
 
     subgraph "接收 & 优先级排序"
-        actor Client as 客户
         A[通过FreshService或其它应用接收程序请求] --> B[在FreshService/新应用中记录请求]
         B --> C[优先级排序并分配程序请求]
         C --> D[向销售发送确认通知]

@@ -8,14 +8,14 @@
 
 - **Top Level Sanjel Business Model Sanjel顶层业务模型**
 	- [Sanjel-Business-Process-Model Sanjel](./Sanjel-Business-Process-Model) [业务流程模型](./Sanjel-Business-Process-Model-Cn)
-	- [Sanjel-Domain-Model Sanjel领域模型](./Sanjel-Domain-Model)
+	- [Sanjel-Domain-Model Sanjel](./Sanjel-Domain-Model) [领域模型](./Sanjel-Domain-Model-Cn)
 	- [Blend-Request-Scenarios](./Blend-Request-Scenarios)
 	- [~~eService-Legacy-Model~~](./eService-Legacy-Model)
 	- [Job Design Process](./Job-Design-Process) [作业设计流程](https://github.com/Sanjel-Energy-Services/eService_WorkItems/wiki/%E4%BD%9C%E4%B8%9A%E8%AE%BE%E8%AE%A1%E6%B5%81%E7%A8%8B)
 	- [Logistics Process Sustainment](./Logistics-Process-‐-Sustainment)
-	- [Logistics Process 物流流程](./Logistics-Process)
-	- [Delivery Process 运输流程](../../eServiceMDM/wiki/Delivery-Process)
-	- [Shipping Blend 搅拌运输](./Shipping-Blend)
+	- [Logistics Process](./Logistics-Process) [物流流程](./Logistics-Process-Cn)
+	- [Delivery Process](../../eServiceMDM/wiki/Delivery-Process) [运输流程](../../eServiceMDM/wiki/Delivery-Process-Cn)
+	- [Shipping Blend](./Shipping-Blend) [搅拌运输](./Shipping-Blend-Cn)
 
 - **Lab Database 实验数据库**
 	- [Overall Lab Process 整体流程](../../LabDatabase/wiki/LabProcess-Process)

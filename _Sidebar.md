@@ -13,7 +13,7 @@
 	- [~~eService-Legacy-Model~~](./eService-Legacy-Model)
 	- [Job Design Process](./Job-Design-Process) [作业设计流程](https://github.com/Sanjel-Energy-Services/eService_WorkItems/wiki/%E4%BD%9C%E4%B8%9A%E8%AE%BE%E8%AE%A1%E6%B5%81%E7%A8%8B)
 	- [Logistics Process Sustainment](./Logistics-Process-‐-Sustainment)
-	- [Logistics Process](./Logistics-Process) [物流流程](./Logistics-Process-Cn)
+	- [Logistics Process](./Logistics-Process) [物流流程](./物流流程)
 	- [Delivery Process](../../eServiceMDM/wiki/Delivery-Process) [运输流程](../../eServiceMDM/wiki/Delivery-Process-Cn)
 	- [Shipping Blend](./Shipping-Blend) [搅拌运输](./Shipping-Blend-Cn)
 

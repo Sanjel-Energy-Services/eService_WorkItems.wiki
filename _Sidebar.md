@@ -1,4 +1,4 @@
-## [Guideline 文档指南](./Documentation-Guideline)
+## [Guideline](./Documentation-Guideline) [文档指南](https://github.com/Sanjel-Energy-Services/eService_WorkItems/wiki/%E6%96%87%E6%A1%A3%E6%8C%87%E5%8D%97)
 
 ## **AI Coder**
 

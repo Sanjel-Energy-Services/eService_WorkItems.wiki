@@ -105,7 +105,7 @@ AO -- No --> AP[End]
 ```mermaid 
 flowchart TD
     
-    subgraph "Intake & Prioritization"
+    subgraph "Program Request Management"
         A[Receive Program Request FreshService or a different App] --> B[Log Request in FreshService/New App]
         B --> C[Prioritize and Assign Program Request]
         C --> D[Send Acknowledgement Notification to Sales]

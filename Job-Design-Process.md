@@ -106,9 +106,10 @@ AO -- No --> AP[End]
 flowchart TD
     
     subgraph "Program Request Management"
-        A[Receive Program Request FreshService or a different App] --> B [Assign Program Request to Engineer]
+        A[Receive Program Request FreshService or a different App] --> B[Assign Program Request to Engineer]
         B --> C[Prioritize Program]
-        C --> D[Review & Approval and Send Acknowledgement Notification to Sales]
+        C --> D[Review & Approval]
+        D --> 1[Completion & Sales Notification]
     end
 
     subgraph "Job Design Initialization"
@@ -164,16 +165,15 @@ flowchart TD
         AC --> AI[Link Program to Sales & Ops Forecast]
         AI --> AJ[Enable Program Per Well, Multiwell, or Pad]
         AJ --> AK[Update DRB Page & Ops Forecast Dashboard]
-    end
 
-```
+
 click B "https://github.com/Sanjel-Energy-Services/eService_WorkItems/wiki/Program-Request-management#request-intake--assign-program-request-to-engineer"
 
 click C "https://github.com/Sanjel-Energy-Services/eService_WorkItems/wiki/Program-Request-management#prioritization"
 
-Click D "https://github.com/Sanjel-Energy-Services/eService_WorkItems/wiki/Program-Request-management#review--approval-color-matrix-driven"
+click D "https://github.com/Sanjel-Energy-Services/eService_WorkItems/wiki/Program-Request-management#review--approval-color-matrix-driven"
 
-Click "https://github.com/Sanjel-Energy-Services/eService_WorkItems/wiki/Program-Request-management#completion--sales-notification-per-clients-assigned-rep"
+click 1 "https://github.com/Sanjel-Energy-Services/eService_WorkItems/wiki/Program-Request-management#completion--sales-notification-per-clients-assigned-rep"
 
 end 
 

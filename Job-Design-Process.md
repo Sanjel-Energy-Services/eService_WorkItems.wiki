@@ -141,20 +141,9 @@ flowchart TD
         U --> V[Add Well-specific Procedures, Key Instructions]
         V --> W[Apply Area-Specific or Client-Specific Procedures]
     end
-
-    subgraph "Review & Approval"
-        W --> X[Determine Review Level Based on CM Score]
-        X --> Y{CM Score Color?}
-        Y -- Green --> Z[Peer Review]
-        Y -- Yellow --> AA[Manager Review]
-        Y -- Red/Black --> AB[Manager & SLT Approval]
-        Z --> AC[Approve Program in FreshService or Teams or the New app]
-        AA --> AC
-        AB --> AC
-    end
-
+  
     subgraph "Costing & Client Output"
-        AC --> AD[Push Program to Costing Tool - Optional Integration]
+        W --> AD[Push Program to Costing Tool - Optional Integration]
         AD --> AE[Sales Team Updates Pricing]
         AE --> AF[Auto-generate Client Facing Document]
         AF --> AG[Select Document Type: Product Summary, Procedure, etc.]
@@ -162,7 +151,7 @@ flowchart TD
     end
 
     subgraph "Forecast & Reporting"
-        AC --> AI[Link Program to Sales & Ops Forecast]
+        W --> AI[Link Program to Sales & Ops Forecast]
         AI --> AJ[Enable Program Per Well, Multiwell, or Pad]
         AJ --> AK[Update DRB Page & Ops Forecast Dashboard]
 

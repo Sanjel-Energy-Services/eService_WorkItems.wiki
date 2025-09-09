@@ -113,7 +113,7 @@ flowchart TD
     end
 
     subgraph "Job Design Initialization"
-        D --> E[Import Stick Diagram using Integration Tool - e.g. Relay,Airtable e.t.c]
+        1 --> E[Import Stick Diagram using Integration Tool - e.g. Relay,Airtable e.t.c]
         E --> F[Extract & Populate Well Info - OH, Casing, Formation, etc.]
         F --> G[Auto-generate Well Diagram & Populate Template]
     end

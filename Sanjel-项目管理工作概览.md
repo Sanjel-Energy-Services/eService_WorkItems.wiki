@@ -1,5 +1,5 @@
 # Sanjel 项目管理
-## # 1.Sanjel项目组织架构
+## 1.Sanjel项目组织架构
 ```mermaid
 graph TD
     A[Adam 项目总架构师] --> B[项目经理]

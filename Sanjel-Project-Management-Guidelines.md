@@ -1,4 +1,4 @@
-# Sanjel 项目管理
+# Sanjel 项目管理（中文）
 ## 1.Sanjel项目组织架构
 ```mermaid
 graph TD

@@ -160,4 +160,4 @@ graph LR
 - 环境配置问题影响测试
 ```
 ## 5. GitHub工作流程和任务管理 
-参考 [GitHub 任务管理流程图 ](url)
+参考 [GitHub 任务管理流程图 ](https://github.com/Sanjel-Energy-Services/eService_WorkItems/wiki/GitHub-Task--Management-Flowchart)

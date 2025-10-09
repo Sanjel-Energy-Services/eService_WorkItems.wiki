@@ -1,12 +1,12 @@
-# Test Case Name: 
+# Test Case Name: Update a Program
 
-Identifier : { Create unique identifier by following company naming rule  }
+Identifier : PRG-UP-001
 
-Version: { version, link} 
+Version: eProgram 7.2.1 
 
-Objective: {what's the purpose of the test}
+Objective: Validate a program can be updated properly
 
-## Environment
+## Context
 
 * { links to the system collaboration diagram }
 
@@ -19,6 +19,8 @@ Objective: {what's the purpose of the test}
 2. {any tests that need to be run first}
 
    #### Focus: Broader requirements that need to be fulfilled before proceeding to 
+   
+   3. Blend Category list is updated
 
 ## Pre-conditions
 
@@ -28,6 +30,12 @@ Objective: {what's the purpose of the test}
 
    #### **Focus**: Specific requirements directly related to the action or event that follows
 
+   
+   
+   1. A program is imported. PRG2501424.00
+      1. Import file attachment
+   2. Blend Section data is imported properly.
+   
    
 
 ## Direct URL(s)
@@ -46,10 +54,36 @@ Objective: {what's the purpose of the test}
 <tr><td>1.</td><td>{what a tester should do}</td><td>{Value used}</td><td>{what a tester should see when they do that}</td><td>{what a tester actually see}</td><td>{Pass/Fail}</td></tr>
 </table>
 
+| #     | Description                                                | Value | Expected Result                                              | Actual Result                                                | Test Result |
+| ----- | ---------------------------------------------------------- | ----- | ------------------------------------------------------------ | ------------------------------------------------------------ | ----------- |
+| 1     | Select the program and double click                        |       | The program is opened                                        |                                                              |             |
+| 2     | Find Production Casing node and click on "Product Section" |       | Product section display with 1 Stage                         |                                                              |             |
+| 2.1   | Click on the Event #1 blend                                |       | The record is highlighted                                    |                                                              |             |
+| 2.2   | Click Edit button                                          |       | An editing panel is opened with the details of Event #1 blend |                                                              |             |
+| 2.2.1 | Select "Preflush 1" in Category dropdownlist               |       | "Preflush 1" is selected                                     |                                                              |             |
+| 2.3   | Click Update button                                        |       | Event #1 column Category value shows as "Preflush 1"         |                                                              |             |
+| 3     | Click Finish button                                        |       | Success confirmation box pops up                             |                                                              |             |
+| 3.1   |                                                            |       | Then blends event numbers maintain same and display in order | Modified Event # 1 record's Event Number is changed to 5, other records are resorted |             |
+| 4     | Click OK button                                            |       | Return to program list window                                |                                                              |             |
+|       |                                                            |       |                                                              |                                                              |             |
+
+
 
 ## Notes
 
 * {any notes}
+
+
+
+## History
+
+| Iteration | Description                                            | Steps | Link to Task |
+| --------- | ------------------------------------------------------ | ----- | ------------ |
+| Oct 2025  | Fix update blend category caused event number resorted |       |              |
+|           |                                                        |       |              |
+|           |                                                        |       |              |
+
+
 
 > 中文翻译
 

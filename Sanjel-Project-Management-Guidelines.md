@@ -1,5 +1,5 @@
 # Sanjel 项目管理（中文）
-## 1.Sanjel项目组织架构
+## 1.Sanjel任务驱动的动态资源管理组织
 ```mermaid
 graph TD
     %% 样式定义
@@ -37,50 +37,9 @@ graph TD
     A --> G
 
 ```
-## 2.组织人员角色分工
-```mermaid
-graph LR
-    %% 定义节点样式
-    classDef chief fill:#f8d7da,stroke:#c9302c,stroke-width:2px,color:#000,font-weight:bold
-    classDef pm fill:#ffeeba,stroke:#ffdf7e,stroke-width:2px,color:#000,font-weight:bold
-    classDef leader fill:#cce5ff,stroke:#004085,stroke-width:2px,color:#000,font-weight:bold
-    classDef dev fill:#d4edda,stroke:#155724,stroke-width:2px,color:#000
-    classDef ba fill:#e2e3e5,stroke:#6c757d,stroke-width:2px,color:#000
-    classDef test fill:#f5c6cb,stroke:#721c24,stroke-width:2px,color:#000
 
-    %% 顶层
-    A[Adam <br>项目总架构师<br>任务发布 / 交付验收 / 技术总控]:::chief
-
-    %% 第二层
-    B[Alex （陈信利）、Baiwenjie1990（白文杰） <br>项目经理 📋<br>计划管理 / 沟通协调 / 资源调度等]:::pm
-    A --> B
-
-    %% 第三层 - 两个项目小组 Leader
-    C1[Bela（赵宝红） <br>01 项目组Leader 🧱<br>架构设计 / 代码审查 / CI/CD质量保障等]:::leader
-    C2[Taoqf（陶秋峰）<br>02 项目组Leader 🧱<br>架构设计 / 代码审查 / CI/CD质量保障等]:::leader
-    B --> C1
-    B --> C2
-
-    %% 第四层 - 组1成员
-    D1[Bela（赵宝红） 、Zhangyuan5（张院） 、ShwanHub（邵保卫） <br>开发工程师 👨‍💻 <br>模块开发 / 单元+集成测试]:::dev
-    D2[Sandyyangchen（杨晨） <br>（业务分析师）  📊<br>需求收集 / 用例设计 / 验证测试]:::ba
-    D3[客户验收测试 ✅<br>系统验收 / 反馈验证]:::test
-    C1 --> D1
-    C1 --> D2
-    C1 --> D3
-
-    %% 第四层 - 组2成员
-    E1[Taoqf（陶秋峰）、Julia（xyj-3） <br>开发工程师 👩‍💻<br>模块开发 / 单元+集成测试]:::dev
-    E2[Sandyyangchen（杨晨） <br> BA（业务分析师） 📈<br>需求收集 / 用例设计 / 验证测试]:::ba
-    E3[客户验收测试 ✅<br>系统验收 / 反馈验证]:::test
-    C2 --> E1
-    C2 --> E2
-    C2 --> E3
-
-```
-
-## 3. 角色职责详细说明
-### 3.1 Adam - 项目总架构师
+## 2. 角色职责详细说明
+### 2.1 Adam - 项目总架构师
 - 核心职责：技术决策最终审批、架构标准制定、项目交付验收
 
 - 具体工作：
@@ -95,7 +54,7 @@ graph LR
 
   - 技术风险评估和管理
 
-### 3.2 项目经理
+### 2.2 项目经理
 - 核心职责：项目整体管理、资源协调、进度跟踪
 
 - 具体工作：
@@ -110,7 +69,7 @@ graph LR
 
   - 风险管理和问题管理
 
-### 3.3 项目小组leader（架构师）
+### 2.3 项目小组leader（架构师）
 - 核心职责：技术架构设计、代码质量保障、团队技术指导
 
 - 具体工作：
@@ -125,7 +84,7 @@ graph LR
 
   - 技术问题解决指导
 
-### 3.4 开发工程师
+### 2.4 开发工程师
 - 核心职责：功能开发、单元测试、代码实现
 
 - 具体工作：
@@ -140,7 +99,7 @@ graph LR
 
   - 技术文档编写
 
-### 3.5 BA业务分析师
+### 2.5 BA业务分析师
 - 核心职责：需求分析、业务验证、测试用例设计
 
 - 具体工作：
@@ -156,8 +115,8 @@ graph LR
   - 客户需求沟通协调
 
  
-## 4. 每日工作流程
-### 4.1 每日站会（腾讯会议，30分钟）
+## 3. 每日工作流程
+### 3.1 每日站会（腾讯会议，30分钟）
 - 时间：工作日早上10:30-11:00
 
 - 参会人员：全体项目成员
@@ -169,7 +128,7 @@ graph LR
 10:55-11:00 问题协调和今日重点安排
 ```
 
-### 4.2 成员汇报模板：
+### 3.2 成员汇报模板：
 
 ```text
 ### 昨日完成
@@ -184,5 +143,5 @@ graph LR
 - 需要BA确认用户注册流程细节
 - 环境配置问题影响测试
 ```
-## 5. GitHub工作流程和任务管理 
+## 4. GitHub工作流程和任务管理 
 参考 [GitHub 任务管理流程图 ](https://github.com/Sanjel-Energy-Services/eService_WorkItems/wiki/GitHub-Task--Management-Flowchart)

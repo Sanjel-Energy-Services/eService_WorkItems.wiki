@@ -15,10 +15,10 @@ graph TD
 
     %% 核心角色
     B[Adam<br>总架构师 🧭<br>技术总控 / 任务发布 / 交付验收]:::chief
-    C[项目经理组👩‍💻<br>Alex(陈信利) / Baiwenjie1990(白文杰)<br>计划管理 · 资源调度 · 进度协调]:::pm
-    D[技术负责人组👨‍💻<br>Bela(赵宝红) / Taoqf(陶秋峰)<br>架构设计 · 代码审查 · CI/CD质量]:::leader
-    E[开发工程师组 👩‍💻<br>Zhangyuan5(张院) / ShwanHub(邵保卫) / Julia 等<br>模块开发 · 单元&集成测试]:::dev
-    F[业务分析师组（BA）📊<br>Sandyyangchen(杨晨)<br>需求收集 · 用例设计 · 业务验证测试]:::ba
+    C[项目经理👩‍💻<br>Alex_陈信利 / Baiwenjie1990_白文杰<br>计划管理 · 资源调度 · 进度协调]:::pm
+    D[技术负责人👨‍💻<br>Bela_赵宝红 / Taoqf_陶秋峰<br>架构设计 · 代码审查 · CI/CD质量]:::leader
+    E[开发工程师 👩‍💻<br>Bela_赵宝红 / Taoqf_陶秋峰/Zhangyuan5_张院 / ShwanHub_邵保卫 / Julia 等<br>模块开发 · 单元&集成测试]:::dev
+    F[业务分析师（BA）📊<br>Sandyyangchen_杨晨<br>需求收集 · 用例设计 · 业务验证测试]:::ba
     G[客户验收测试 ✅<br>反馈验证 · 持续改进]:::test
 
     %% 关系定义
@@ -30,10 +30,11 @@ graph TD
     A --> G
 
     %% 工作流方向
-    F --> A
     B --> A
+    C --> A
     D --> A
     E --> A
+    F --> A
     G --> A
 
 ```

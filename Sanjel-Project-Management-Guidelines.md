@@ -145,4 +145,4 @@ graph TD
 - 环境配置问题影响测试
 ```
 ## 4. GitHub任务管理和工作流程
-参考 [GitHub 任务管理规范 ](https://github.com/Sanjel-Energy-Services/eService_WorkItems/wiki/Sanjel-GitHub-Task--Management--Guidelines)
+参考 [GitHub 任务管理规范 ](https://github.com/Sanjel-Energy-Services/eService_WorkItems/wiki/Sanjel-GitHub-Issues--Management--Guidelines)

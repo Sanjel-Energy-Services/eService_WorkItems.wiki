@@ -77,7 +77,7 @@ If the parent becomes a “Summary Task”, move time logs to the first subtask 
 </blockquote>
 <hr data-start="1785" data-end="1788">
 <h2 data-start="1790" data-end="1837">二、开发与测试管理 | Development &amp; Testing Management</h2>
-<h3 data-start="1839" data-end="1855">4️⃣ 测试案例引用</h3>
+<h3 data-start="1839" data-end="1855">1️⃣ 测试案例引用</h3>
 <p data-start="1856" data-end="1877"><strong data-start="1856" data-end="1875">Test Case Links</strong></p>
 <ul data-start="1878" data-end="1926">
 <li data-start="1878" data-end="1926">
@@ -88,7 +88,7 @@ If the parent becomes a “Summary Task”, move time logs to the first subtask 
 <p data-start="1930" data-end="2036">✅ <em data-start="1932" data-end="2036">List all related test case links under the parent task for developers to understand and execute tests.</em></p>
 </blockquote>
 <hr data-start="2038" data-end="2041">
-<h3 data-start="2043" data-end="2059">5️⃣ 任务状态流转</h3>
+<h3 data-start="2043" data-end="2059">2️⃣ 任务状态流转</h3>
 <p data-start="2060" data-end="2084"><strong data-start="2060" data-end="2084">Task Status Workflow</strong></p>
 <div class="_tableContainer_1rjym_1"><div tabindex="-1" class="group _tableWrapper_1rjym_13 flex w-fit flex-col-reverse">
 
@@ -106,7 +106,7 @@ If the parent becomes a “Summary Task”, move time logs to the first subtask 
 <p data-start="2304" data-end="2380">✅ <em data-start="2306" data-end="2380">Update task status as you progress: To Do → In Progress → InReview → Test → Done.</em></p>
 </blockquote>
 <hr data-start="2382" data-end="2385">
-<h3 data-start="2387" data-end="2406">6️⃣ 测试执行与缺陷处理</h3>
+<h3 data-start="2387" data-end="2406">3️⃣ 测试执行与缺陷处理</h3>
 <p data-start="2407" data-end="2440"><strong data-start="2407" data-end="2440">Test Execution &amp; Bug Handling</strong></p>
 <ul data-start="2441" data-end="2541">
 <li data-start="2441" data-end="2490">
@@ -122,7 +122,7 @@ If a test fails,revert the parent task status to <code data-start="2689" data-en
 </blockquote>
 <hr data-start="2706" data-end="2709">
 <h2 data-start="2711" data-end="2762">三、工时与周期管理 | Time Tracking &amp; Iteration Management</h2>
-<h3 data-start="2764" data-end="2783">7️⃣ 跨月未完成任务处理</h3>
+<h3 data-start="2764" data-end="2783">1️⃣ 跨月未完成任务处理</h3>
 <p data-start="2784" data-end="2819"><strong data-start="2784" data-end="2819">Carry-Over Tasks Between Months</strong></p>
 <ul data-start="2820" data-end="2959">
 <li data-start="2820" data-end="2959">
@@ -148,7 +148,7 @@ If a test fails,revert the parent task status to <code data-start="2689" data-en
 </blockquote>
 <hr data-start="3119" data-end="3122">
 <h2 data-start="3124" data-end="3174">四、沟通与事务任务 | Communication &amp; Miscellaneous Tasks</h2>
-<h3 data-start="3176" data-end="3193">8️⃣ 沟通与反馈记录</h3>
+<h3 data-start="3176" data-end="3193">1️⃣ 沟通与反馈记录</h3>
 <p data-start="3194" data-end="3217"><strong data-start="3194" data-end="3217">Comments &amp; Feedback</strong></p>
 <ul data-start="3218" data-end="3288">
 <li data-start="3218" data-end="3262">
@@ -162,7 +162,7 @@ If a test fails,revert the parent task status to <code data-start="2689" data-en
 <p data-start="3292" data-end="3395">✅ <em data-start="3294" data-end="3395">All discussions and feedback should be documented in task comments with @mentions for stakeholders.</em></p>
 </blockquote>
 <hr data-start="3397" data-end="3400">
-<h3 data-start="3402" data-end="3423">9️⃣ 事务性任务（Misc）</h3>
+<h3 data-start="3402" data-end="3423">2️⃣ 事务性任务（Misc）</h3>
 <p data-start="3424" data-end="3447"><strong data-start="3424" data-end="3447">Miscellaneous Tasks</strong></p>
 <ul data-start="3448" data-end="3514">
 <li data-start="3448" data-end="3514">
@@ -173,7 +173,7 @@ If a test fails,revert the parent task status to <code data-start="2689" data-en
 <p data-start="3518" data-end="3607">✅ <em data-start="3520" data-end="3607">For non-code-related administrative work, create a “Misc” task in the Overhead board.</em></p>
 </blockquote>
 <hr data-start="3609" data-end="3612">
-<h3 data-start="3614" data-end="3633">🔟 模型与代码库发布管理</h3>
+<h3 data-start="3614" data-end="3633">3️⃣ 模型与代码库发布管理</h3>
 <p data-start="3634" data-end="3662"><strong data-start="3634" data-end="3662">Model &amp; Codebase Updates</strong></p>
 <ul data-start="3663" data-end="3709">
 <li data-start="3663" data-end="3709">
@@ -223,6 +223,7 @@ If a test fails,revert the parent task status to <code data-start="2689" data-en
 <!--EndFragment-->
 </body>
 </html>
+
 # GitHub Monthly Daily Standup Task Management Flowchart
 ```mermaid
 graph TD

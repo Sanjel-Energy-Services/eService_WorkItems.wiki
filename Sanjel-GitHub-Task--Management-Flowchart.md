@@ -1,5 +1,3 @@
-`GitHub 使用的几点注意事项`
-
 <html>
 <body>
 <!--StartFragment--><h1 data-start="147" data-end="167">🧭 GitHub 任务管理规范</h1>
@@ -8,19 +6,19 @@
 <h2 data-start="212" data-end="240">📘 目录 | Table of Contents</h2>
 <ol data-start="241" data-end="783">
 <li data-start="241" data-end="331">
-<p data-start="244" data-end="331"><a data-start="244" data-end="329" class="decorated-link" rel="noopener" href="#%E4%B8%80-%E4%BB%BB%E5%8A%A1%E5%88%9B%E5%BB%BA%E4%B8%8E%E5%88%86%E7%B1%BB--task-creation--classification">任务创建与分类 | Task Creation &amp; Classification<span aria-hidden="true" class="ms-0.5 inline-block align-middle leading-none"><svg width="20" height="20" viewBox="0 0 20 20" fill="currentColor" xmlns="http://www.w3.org/2000/svg" data-rtl-flip="" class="block h-[0.75em] w-[0.75em] stroke-current stroke-[0.75]"><path d="M14.3349 13.3301V6.60645L5.47065 15.4707C5.21095 15.7304 4.78895 15.7304 4.52925 15.4707C4.26955 15.211 4.26955 14.789 4.52925 14.5293L13.3935 5.66504H6.66011C6.29284 5.66504 5.99507 5.36727 5.99507 5C5.99507 4.63273 6.29284 4.33496 6.66011 4.33496H14.9999L15.1337 4.34863C15.4369 4.41057 15.665 4.67857 15.665 5V13.3301C15.6649 13.6973 15.3672 13.9951 14.9999 13.9951C14.6327 13.9951 14.335 13.6973 14.3349 13.3301Z"></path></svg></span></a></p>
+<p data-start="244" data-end="331"> 任务创建与分类 | Task Creation &amp; Classification</p>
 </li>
 <li data-start="332" data-end="426">
-<p data-start="335" data-end="426"><a data-start="335" data-end="424" class="decorated-link" rel="noopener" href="#%E4%BA%8C-%E5%BC%80%E5%8F%91%E4%B8%8E%E6%B5%8B%E8%AF%95%E7%AE%A1%E7%90%86--development--testing-management">开发与测试管理 | Development &amp; Testing Management<span aria-hidden="true" class="ms-0.5 inline-block align-middle leading-none"><svg width="20" height="20" viewBox="0 0 20 20" fill="currentColor" xmlns="http://www.w3.org/2000/svg" data-rtl-flip="" class="block h-[0.75em] w-[0.75em] stroke-current stroke-[0.75]"><path d="M14.3349 13.3301V6.60645L5.47065 15.4707C5.21095 15.7304 4.78895 15.7304 4.52925 15.4707C4.26955 15.211 4.26955 14.789 4.52925 14.5293L13.3935 5.66504H6.66011C6.29284 5.66504 5.99507 5.36727 5.99507 5C5.99507 4.63273 6.29284 4.33496 6.66011 4.33496H14.9999L15.1337 4.34863C15.4369 4.41057 15.665 4.67857 15.665 5V13.3301C15.6649 13.6973 15.3672 13.9951 14.9999 13.9951C14.6327 13.9951 14.335 13.6973 14.3349 13.3301Z"></path></svg></span></a></p>
+<p data-start="335" data-end="426"> 开发与测试管理 | Development &amp; Testing Management</p>
 </li>
 <li data-start="427" data-end="529">
-<p data-start="430" data-end="529"><a data-start="430" data-end="527" class="decorated-link" rel="noopener" href="#%E4%B8%89-%E5%B7%A5%E6%97%B6%E4%B8%8E%E5%91%A8%E6%9C%9F%E7%AE%A1%E7%90%86--time-tracking--iteration-management">工时与周期管理 | Time Tracking &amp; Iteration Management<span aria-hidden="true" class="ms-0.5 inline-block align-middle leading-none"><svg width="20" height="20" viewBox="0 0 20 20" fill="currentColor" xmlns="http://www.w3.org/2000/svg" data-rtl-flip="" class="block h-[0.75em] w-[0.75em] stroke-current stroke-[0.75]"><path d="M14.3349 13.3301V6.60645L5.47065 15.4707C5.21095 15.7304 4.78895 15.7304 4.52925 15.4707C4.26955 15.211 4.26955 14.789 4.52925 14.5293L13.3935 5.66504H6.66011C6.29284 5.66504 5.99507 5.36727 5.99507 5C5.99507 4.63273 6.29284 4.33496 6.66011 4.33496H14.9999L15.1337 4.34863C15.4369 4.41057 15.665 4.67857 15.665 5V13.3301C15.6649 13.6973 15.3672 13.9951 14.9999 13.9951C14.6327 13.9951 14.335 13.6973 14.3349 13.3301Z"></path></svg></span></a></p>
+<p data-start="430" data-end="529"> 工时与周期管理 | Time Tracking &amp; Iteration Management</p>
 </li>
 <li data-start="530" data-end="630">
-<p data-start="533" data-end="630"><a data-start="533" data-end="628" class="decorated-link" rel="noopener" href="#%E5%9B%9B-%E6%B2%9F%E9%80%9A%E4%B8%8E%E4%BA%8B%E5%8A%A1%E4%BB%BB%E5%8A%A1--communication--miscellaneous-tasks">沟通与事务任务 | Communication &amp; Miscellaneous Tasks<span aria-hidden="true" class="ms-0.5 inline-block align-middle leading-none"><svg width="20" height="20" viewBox="0 0 20 20" fill="currentColor" xmlns="http://www.w3.org/2000/svg" data-rtl-flip="" class="block h-[0.75em] w-[0.75em] stroke-current stroke-[0.75]"><path d="M14.3349 13.3301V6.60645L5.47065 15.4707C5.21095 15.7304 4.78895 15.7304 4.52925 15.4707C4.26955 15.211 4.26955 14.789 4.52925 14.5293L13.3935 5.66504H6.66011C6.29284 5.66504 5.99507 5.36727 5.99507 5C5.99507 4.63273 6.29284 4.33496 6.66011 4.33496H14.9999L15.1337 4.34863C15.4369 4.41057 15.665 4.67857 15.665 5V13.3301C15.6649 13.6973 15.3672 13.9951 14.9999 13.9951C14.6327 13.9951 14.335 13.6973 14.3349 13.3301Z"></path></svg></span></a></p>
+<p data-start="533" data-end="630"> 沟通与事务任务 | Communication &amp; Miscellaneous Tasks</p>
 </li>
 <li data-start="631" data-end="694">
-<p data-start="634" data-end="694"><a data-start="634" data-end="692" class="decorated-link" rel="noopener" href="#%E4%BA%94-%E4%BB%BB%E5%8A%A1%E6%B5%81%E8%BD%AC%E6%B5%81%E7%A8%8B%E5%9B%BE--workflow-diagram">任务流转流程图 | Workflow Diagram<span aria-hidden="true" class="ms-0.5 inline-block align-middle leading-none"><svg width="20" height="20" viewBox="0 0 20 20" fill="currentColor" xmlns="http://www.w3.org/2000/svg" data-rtl-flip="" class="block h-[0.75em] w-[0.75em] stroke-current stroke-[0.75]"><path d="M14.3349 13.3301V6.60645L5.47065 15.4707C5.21095 15.7304 4.78895 15.7304 4.52925 15.4707C4.26955 15.211 4.26955 14.789 4.52925 14.5293L13.3935 5.66504H6.66011C6.29284 5.66504 5.99507 5.36727 5.99507 5C5.99507 4.63273 6.29284 4.33496 6.66011 4.33496H14.9999L15.1337 4.34863C15.4369 4.41057 15.665 4.67857 15.665 5V13.3301C15.6649 13.6973 15.3672 13.9951 14.9999 13.9951C14.6327 13.9951 14.335 13.6973 14.3349 13.3301Z"></path></svg></span></a></p>
+<p data-start="634" data-end="694"> 任务流转流程图 | Workflow Diagram</p>
 </li>
 
 </ol>
@@ -93,8 +91,8 @@ If the parent becomes a “Summary Task”, move time logs to the first subtask 
 <h3 data-start="2043" data-end="2059">5️⃣ 任务状态流转</h3>
 <p data-start="2060" data-end="2084"><strong data-start="2060" data-end="2084">Task Status Workflow</strong></p>
 <div class="_tableContainer_1rjym_1"><div tabindex="-1" class="group _tableWrapper_1rjym_13 flex w-fit flex-col-reverse">
-<!--StartFragment-->
- <html><head></head><body>
+
+<!--StartFragment--><html><head></head><body>
 阶段 | 状态 | 说明
 -- | -- | --
 📊待领取 |  Plan /To Do / Backlog | ⏩任务已创建，待执行
@@ -102,12 +100,10 @@ If the parent becomes a “Summary Task”, move time logs to the first subtask 
 🧩审核中 | InReview| ⏩提交 PR 后进入待审核阶段
 🧪提交测试 | Test | ⏩ PR 审核通过后进入测试阶段
 ✅完成验收 | Done| 🚀测试通过，任务完成
-</body></html>
-<!--EndFragment-->
-
+</body></html><!--EndFragment-->
 </div></div>
 <blockquote data-start="2302" data-end="2380">
-<p data-start="2304" data-end="2380">✅ <em data-start="2306" data-end="2380">Update task status as you progress: To Do → In Progress → Test → Closed.</em></p>
+<p data-start="2304" data-end="2380">✅ <em data-start="2306" data-end="2380">Update task status as you progress: To Do → In Progress → InReview → Test → Done.</em></p>
 </blockquote>
 <hr data-start="2382" data-end="2385">
 <h3 data-start="2387" data-end="2406">6️⃣ 测试执行与缺陷处理</h3>

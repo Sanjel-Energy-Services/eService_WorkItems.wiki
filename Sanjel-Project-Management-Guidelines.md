@@ -2,15 +2,40 @@
 ## 1.Sanjel项目组织架构
 ```mermaid
 graph TD
-    A[Adam 项目总架构师] --> B[项目经理]
-    B --> C[01项目小组leader（架构师）]
-    B --> D[02项目小组leader（架构师）]
-    C --> E[开发工程师]
-    C --> F[BA业务分析师]
-    C --> G[客户（验收测试反馈）]
-    D --> H[开发工程师]
-    D --> I[BA业务分析师]
-    D --> J[客户（验收测试反馈）]
+    %% 样式定义
+    classDef chief fill:#f8d7da,stroke:#c9302c,stroke-width:2px,color:#000,font-weight:bold
+    classDef pm fill:#ffeeba,stroke:#ffdf7e,stroke-width:2px,color:#000,font-weight:bold
+    classDef leader fill:#cce5ff,stroke:#004085,stroke-width:2px,color:#000,font-weight:bold
+    classDef dev fill:#d4edda,stroke:#155724,stroke-width:2px,color:#000
+    classDef ba fill:#e2e3e5,stroke:#6c757d,stroke-width:2px,color:#000
+    classDef test fill:#f5c6cb,stroke:#721c24,stroke-width:2px,color:#000
+
+    %% 中心节点 - 动态任务中心
+    A[🔄 动态任务中心<br> Issue Board / 项目看板 <br>任务分配 · 状态跟踪 · 协作驱动]
+
+    %% 核心角色
+    B[Adam<br>总架构师 🧭<br>技术总控 / 任务发布 / 交付验收]:::chief
+    C[项目经理组<br>Alex / Baiwenjie1990<br>计划管理 · 资源调度 · 进度协调]:::pm
+    D[技术负责人组<br>Bela / Taoqf<br>架构设计 · 代码审查 · CI/CD质量]:::leader
+    E[开发工程师池 👩‍💻👨‍💻<br>Zhangyuan5 / ShwanHub / Julia 等<br>模块开发 · 单元&集成测试]:::dev
+    F[业务分析师（BA）📊<br>Sandyyangchen<br>需求收集 · 用例设计 · 业务验证]:::ba
+    G[客户验收测试 ✅<br>反馈验证 · 持续改进]:::test
+
+    %% 关系定义
+    A --> B
+    A --> C
+    A --> D
+    A --> E
+    A --> F
+    A --> G
+
+    %% 工作流方向
+    F --> A
+    B --> A
+    D --> A
+    E --> A
+    A --> G
+
 ```
 ## 2.组织人员角色分工
 ```mermaid

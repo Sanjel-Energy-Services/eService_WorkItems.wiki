@@ -144,5 +144,5 @@ graph TD
 - 需要BA确认用户注册流程细节
 - 环境配置问题影响测试
 ```
-## 4. GitHub工作流程和任务管理 
-参考 [GitHub 任务管理流程图 ](https://github.com/Sanjel-Energy-Services/eService_WorkItems/wiki/GitHub-Task--Management-Flowchart)
+## 4. GitHub任务管理和工作流程
+参考 [GitHub 任务管理规范 ](https://github.com/Sanjel-Energy-Services/eService_WorkItems/wiki/Sanjel-GitHub-Task--Management--Guidelines)

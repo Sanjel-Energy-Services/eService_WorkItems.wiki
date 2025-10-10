@@ -223,8 +223,6 @@ If a test fails,revert the parent task status to <code data-start="2689" data-en
 <!--EndFragment-->
 </body>
 </html>
-
-
 # GitHub Monthly Daily Standup Task Management Flowchart
 ```mermaid
 graph TD

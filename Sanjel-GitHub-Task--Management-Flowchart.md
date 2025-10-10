@@ -93,15 +93,18 @@ If the parent becomes a “Summary Task”, move time logs to the first subtask 
 <h3 data-start="2043" data-end="2059">5️⃣ 任务状态流转</h3>
 <p data-start="2060" data-end="2084"><strong data-start="2060" data-end="2084">Task Status Workflow</strong></p>
 <div class="_tableContainer_1rjym_1"><div tabindex="-1" class="group _tableWrapper_1rjym_13 flex w-fit flex-col-reverse">
-```text
+<!--StartFragment-->
+ <html><head></head><body>
 阶段 | 状态 | 说明
 -- | -- | --
-待领取 |  Plan /To Do / Backlog | 任务已创建，待执行
-进行中 | In Progress | 开始执行开发或分析
-审核中 | InReview| 提交 PR 后进入待审核阶段
-提交测试 | Test | 提交 PR 审核通过后进入测试阶段
-完成验收 | Done| 测试通过，任务完成
-```
+📊待领取 |  Plan /To Do / Backlog | ⏩任务已创建，待执行
+🔁进行中 | In Progress | ⏩开始执行开发或分析
+🧩审核中 | InReview| ⏩提交 PR 后进入待审核阶段
+🧪提交测试 | Test | ⏩ PR 审核通过后进入测试阶段
+✅完成验收 | Done| 🚀测试通过，任务完成
+</body></html>
+<!--EndFragment-->
+
 </div></div>
 <blockquote data-start="2302" data-end="2380">
 <p data-start="2304" data-end="2380">✅ <em data-start="2306" data-end="2380">Update task status as you progress: To Do → In Progress → Test → Closed.</em></p>
@@ -119,7 +122,7 @@ If the parent becomes a “Summary Task”, move time logs to the first subtask 
 </ul>
 <blockquote data-start="2543" data-end="2704">
 <p data-start="2545" data-end="2704">✅ <em data-start="2547" data-end="2704">Create a “Test Execution” subtask to log test time and notes.<br data-start="2609" data-end="2612">
-If a test fails, create a “Bug” subtask and revert the parent task status to <code data-start="2689" data-end="2702">In Progress</code>.</em></p>
+If a test fails,revert the parent task status to <code data-start="2689" data-end="2702">In Progress</code>.</em></p>
 </blockquote>
 <hr data-start="2706" data-end="2709">
 <h2 data-start="2711" data-end="2762">三、工时与周期管理 | Time Tracking &amp; Iteration Management</h2>

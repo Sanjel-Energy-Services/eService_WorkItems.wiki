@@ -144,7 +144,7 @@ If a test fails,revert the parent task status to <code data-start="2689" data-en
 <p data-start="2822" data-end="2834">若任务未在当月完成：</p>
 <ol data-start="2837" data-end="2959">
 <li data-start="2837" data-end="2869">
-<p data-start="2840" data-end="2869">创建工时记录子任务（如 <code data-start="2852" data-end="2865">Such as: #168 September Work Hours Record</code>）。</p>
+<p data-start="2840" data-end="2869">创建工时记录子任务（ <code data-start="2852" data-end="2865">Such as: #168 September Work Hours Record</code>）。</p>
 </li>
 <li data-start="2872" data-end="2893">
 <p data-start="2875" data-end="2893">将当月的实际工时迁移至该子任务。</p>

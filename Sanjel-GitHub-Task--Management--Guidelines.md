@@ -122,7 +122,22 @@ If a test fails,revert the parent task status to <code data-start="2689" data-en
 </blockquote>
 <hr data-start="2706" data-end="2709">
 <h2 data-start="2711" data-end="2762">三、工时与周期管理 | Time Tracking &amp; Iteration Management</h2>
-<h3 data-start="2764" data-end="2783">1️⃣ 跨月未完成任务处理</h3>
+
+<h3 data-start="2764" data-end="2783">1️⃣ 每日工时更新要求</h3>
+<p data-start="2784" data-end="2819"><strong data-start="2784" data-end="2819">Daily working hours update requirements</strong></p>
+<ul data-start="2820" data-end="2959">
+<li data-start="2820" data-end="2959">
+<p data-start="2822" data-end="2834">每日任务工作后，责任人须在 Issue 中更新实际投入时间（Actual Hours）和预估剩余时间（Estimate Hours）。</p>
+</li>
+<li data-start="2820" data-end="2959">
+<p data-start="2822" data-end="2834">如果该任务完成，需把任务状态修改为下一阶段状态，并@相关人员。</p>
+</li>
+</ul>
+<blockquote data-start="2961" data-end="3117">
+<p data-start="2963" data-end="3117">✅ <em data-start="2965" data-end="3117">After completing the daily task work, the responsible person must update the actual time spent (Actual Hours) and the estimated remaining time (Estimate Hours) in the Issue. If the task is completed, the task status should be changed to the next stage status and the relevant personnel should be @mentioned..</em></p>
+</blockquote>
+
+<h3 data-start="2764" data-end="2783">2️⃣ 跨月未完成任务处理</h3>
 <p data-start="2784" data-end="2819"><strong data-start="2784" data-end="2819">Carry-Over Tasks Between Months</strong></p>
 <ul data-start="2820" data-end="2959">
 <li data-start="2820" data-end="2959">
@@ -146,6 +161,7 @@ If a test fails,revert the parent task status to <code data-start="2689" data-en
 <blockquote data-start="2961" data-end="3117">
 <p data-start="2963" data-end="3117">✅ <em data-start="2965" data-end="3117">For unfinished monthly tasks, create a time record subtask, move logged hours there, set it to “Overhead”, and reset the iteration for the next month.</em></p>
 </blockquote>
+
 <hr data-start="3119" data-end="3122">
 <h2 data-start="3124" data-end="3174">四、沟通与事务任务 | Communication &amp; Miscellaneous Tasks</h2>
 <h3 data-start="3176" data-end="3193">1️⃣ 沟通与反馈记录</h3>

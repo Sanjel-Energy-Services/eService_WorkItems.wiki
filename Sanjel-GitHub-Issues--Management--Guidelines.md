@@ -215,18 +215,18 @@ If a test fails,revert the parent task status to <code data-start="2689" data-en
     B[🧩 创建主任务Task<br>仅当需创建新分支时]:::task
     C[🔧 需求分析<br>不用创建子任务记录工时]:::task
     D[🚧 开发中<br>状态: In Progress]:::dev
-    E[💾 提交PR<br>状态改为 InReview 并 @Reviewer]:::dev
-    L[💾 审查通过<br>状态改为 Test 并 @Tester]:::dev
+    E[💾 提交PR<br>状态改为 Test 并 @Tester]:::dev
     F[🧪 测试执行子任务<br>记录工时/结果]:::test
+    L[💾 测试通过<br>状态改为 InReview 并 @Reviewer]:::dev
     G[🐞 测试失败→<br>退回 In Progress]:::test
-    H[✅ 测试通过→态改为Done 关闭任务或客户验收]:::test
+    H[✅ 审核通过→状态改为Done 关闭任务或验收完成]:::test
     I[📊 跨月工时迁移<br>创建Overhead子任务]:::misc
     J[💬 沟通反馈<br>Comment @相关人]:::misc
     K[🧱 模型/代码库更新<br>在主任务下建立子任务]:::misc
 
-    A --> B --> C --> D --> E --> L --> F
+    A --> B --> C --> D --> E --> F --> L
     F --> G
-    F --> H
+    L --> H
     D --> I
     D --> J
     G --> D

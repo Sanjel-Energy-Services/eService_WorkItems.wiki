@@ -96,24 +96,24 @@ If the parent becomes a “Summary Task”, move time logs to the first subtask 
 阶段 | 状态 | 说明
 -- | -- | --
 📊待领取 |  Plan /To Do / Backlog | ⏩任务已创建，待执行
-🔁进行中 | In Progress | ⏩开始执行开发或分析
-🧩审核中 | InReview| ⏩提交 PR 后进入待审核阶段
-🧪提交测试 | Test | ⏩ PR 审核通过后进入测试阶段
-✅完成验收 | Done| 🚀测试通过，任务完成
+🔁进行中 | In Progress | ⏩开始执行分析和开发
+🧪提交测试 | Test | ⏩ 开发完成提交PR进入测试阶段
+🧩审核中 | InReview| ⏩测试通过进入审核阶段
+✅完成验收 | Done| 🚀审核通过，任务完成
 </body></html><!--EndFragment-->
 </div></div>
 <blockquote data-start="2302" data-end="2380">
-<p data-start="2304" data-end="2380">✅ <em data-start="2306" data-end="2380">Update task status as you progress: To Do → In Progress → InReview → Test → Done.</em></p>
+<p data-start="2304" data-end="2380">✅ <em data-start="2306" data-end="2380">Update task status as you progress: To Do → In Progress → Test → InReview → Done.</em></p>
 </blockquote>
 <hr data-start="2382" data-end="2385">
 <h3 data-start="2387" data-end="2406">3️⃣ 测试执行与缺陷处理</h3>
 <p data-start="2407" data-end="2440"><strong data-start="2407" data-end="2440">Test Execution &amp; Bug Handling</strong></p>
 <ul data-start="2441" data-end="2541">
 <li data-start="2441" data-end="2490">
-<p data-start="2443" data-end="2490">每个主任务下可建立 <strong data-start="2453" data-end="2475">Test Execution 子任务</strong>，用于记录测试工时与结果。</p>
+<p data-start="2443" data-end="2490">关于测试的工时记录：将测试工时统一记录到按月创建的“Overhead”任务中，无需再为主任务建立<strong data-start="2453" data-end="2475">“Test Execution”</strong>子任务。</p>
 </li>
 <li data-start="2491" data-end="2541">
-<p data-start="2493" data-end="2541">若测试失败，需将主任务状态改回 <code data-start="2525" data-end="2538">In Progress</code>。</p>
+<p data-start="2493" data-end="2541">若测试失败，需将主任务状态改回 <code data-start="2525" data-end="2538">In Progress</code>，并记录测试问题和@相关人员。</p>
 </li>
 </ul>
 <blockquote data-start="2543" data-end="2704">

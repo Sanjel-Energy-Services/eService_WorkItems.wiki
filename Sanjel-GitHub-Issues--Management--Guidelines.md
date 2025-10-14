@@ -193,7 +193,7 @@ If a test fails,revert the parent task status to <code data-start="2689" data-en
 <p data-start="3634" data-end="3662"><strong data-start="3634" data-end="3662">Model &amp; Codebase Updates</strong></p>
 <ul data-start="3663" data-end="3709">
 <li data-start="3663" data-end="3709">
-<p data-start="3665" data-end="3709">模型变动或代码库版本发布，应在所属主任务下创建子任务，并在主任务中回贴通知相关人员。</p>
+<p data-start="3665" data-end="3709">模型变动或代码库版本发布，应在所属主任务下创建子任务，并在主任务中回贴 @相关人员。</p>
 </li>
 </ul>
 <blockquote data-start="3711" data-end="3836">

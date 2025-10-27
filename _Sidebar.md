@@ -3,12 +3,12 @@
 ## **AI Coder**
 
 - [AI Assist Task Implementation](./ai-assist-task-implmentation)
-- [Prompt For Create Blazor List Component](./ai-instructions/001create_blazor_list_component)
-- [Prompt For Loading Data](./ai-instructions/002load_behavior_of_a_component)
-- [Prompt For Including Data Model](./ai-instructions/003including_data_model)
-- [Prompt For Create Form Elemenmts](./ai-instructions/004create_form_elements)
-- [Prompt for Create Multiple Editing](./ai-instructions/005multi_templates)
-- [Best Practice For Using Copilot' Agent](./ai-instructions/006best_practice)
+- [Prompt For Create Blazor List Component](./ai-instructions_001create_blazor_list_component)
+- [Prompt For Loading Data](./ai-instructions_002load_behavior_of_a_component)
+- [Prompt For Including Data Model](./ai-instructions_003including_data_model)
+- [Prompt For Create Form Elemenmts](./ai-instructions_004create_form_elements)
+- [Prompt for Create Multiple Editing](./ai-instructions_005multi_templates)
+- [Best Practice For Using Copilot' Agent](./ai-instructions_006best_practice)
 
 ## **Buniess Porcess 业务模型**
 

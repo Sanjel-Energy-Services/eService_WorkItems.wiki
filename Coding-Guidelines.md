@@ -168,23 +168,23 @@ Minimal PR gates:
 
 ## 16. Database Naming & Operational Standards
 
-| Item                  | Standard                                                 | Example / Notes                          |
-| --------------------- | -------------------------------------------------------- | ---------------------------------------- | ------ | --------- |
-| Table/column style    | Lowercase + digits, snake_case                           | `search_data`, `bin_load_history`        |
-| Semantic clarity      | Avoid obscure abbreviations; maintain glossary if needed | `qty` only with glossary entry           |
-| Primary key           | `<entity>_id` or unified `id` consistently               | `bin_information_id` / `id`              |
-| Foreign key           | `<related_entity>_id`                                    | `product_haul_id`                        |
-| Time columns          | Use `_utc` suffix for timezone clarity                   | `modified_utc`, `created_utc`            |
-| Soft delete           | `is_deleted` (bit) instead of physical delete            | Default queries filter `is_deleted = 0`  |
-| Status column         | Enum-like restricted domain                              | `status` = `active                       | locked | archived` |
-| Index naming          | `ix_<table>_<column>`                                    | `ix_bin_load_history_bin_information_id` |
-| Unique constraint     | `uq_<table>_<column>`                                    | `uq_bin_information_code`                |
-| Composite index order | Filter columns first, sort columns later                 | `(bin_information_id, created_utc)`      |
-| Default values        | Use DB time function for timestamps                      | `created_utc DEFAULT getutcdate()`       |
-| Numeric precision     | Explicit DECIMAL precision                               | `DECIMAL(18,4)` for rates                |
-| NULL constraints      | Mark required columns `NOT NULL`                         | Data integrity                           |
-| Comments              | Add table/column comments for key entities               | Data asset management                    |
-| Migration files       | Atomic, one responsibility per migration                 | Easier rollback/review                   |
+| Item                  | Standard                                                 | Example / Notes                           |
+| --------------------- | -------------------------------------------------------- | ----------------------------------------- |
+| Table/column style    | Lowercase + digits, snake_case                           | `search_data`, `bin_load_history`         |
+| Semantic clarity      | Avoid obscure abbreviations; maintain glossary if needed | `qty` only with glossary entry            |
+| Primary key           | `<entity>_id` or unified `id` consistently               | `bin_information_id` / `id`               |
+| Foreign key           | `<related_entity>_id`                                    | `product_haul_id`                         |
+| Time columns          | Use `_utc` suffix for timezone clarity                   | `modified_utc`, `created_utc`             |
+| Soft delete           | `is_deleted` (bit) instead of physical delete            | Default queries filter `is_deleted = 0`   |
+| Status column         | Enum-like restricted domain                              | `status` = `active \| locked \| archived` |
+| Index naming          | `ix_<table>_<column>`                                    | `ix_bin_load_history_bin_information_id`  |
+| Unique constraint     | `uq_<table>_<column>`                                    | `uq_bin_information_code`                 |
+| Composite index order | Filter columns first, sort columns later                 | `(bin_information_id, created_utc)`       |
+| Default values        | Use DB time function for timestamps                      | `created_utc DEFAULT getutcdate()`        |
+| Numeric precision     | Explicit DECIMAL precision                               | `DECIMAL(18,4)` for rates                 |
+| NULL constraints      | Mark required columns `NOT NULL`                         | Data integrity                            |
+| Comments              | Add table/column comments for key entities               | Data asset management                     |
+| Migration files       | Atomic, one responsibility per migration                 | Easier rollback/review                    |
 
 Minimal DB practices:
 
@@ -371,23 +371,23 @@ Minimal DB practices:
 
 ## 16. 数据库命名与操作规范
 
-| 项            | 规范                                             | 示例 / 说明                              |
-| ------------- | ------------------------------------------------ | ---------------------------------------- | ------ | --------- |
-| 表/列命名风格 | 全小写英文+数字，单词用 `_` 分隔                 | `search_data`, `bin_load_history`        |
-| 语义清晰      | 避免生僻缩写，必要时在文档列出缩写表             | `qty` -> 若必须使用需在术语表说明        |
-| 主键命名      | 统一使用 `<实体>_id` 或单列 `id`（保持一致性）   | `bin_information_id` / `id`              |
-| 外键命名      | `<关联实体>_id`                                  | `product_haul_id`                        |
-| 时间列命名    | 使用 `_utc` 标识时区                             | `modified_utc`, `created_utc`            |
-| 逻辑删除      | 列 `is_deleted` (bit) 代替物理删除（如业务需要） | 查询默认过滤 `is_deleted = 0`            |
-| 状态列        | 枚举使用 `status` + 受限值域（参考文档）         | `status` = `active                       | locked | archived` |
-| 索引命名      | `ix_<表名>_<列>`                                 | `ix_bin_load_history_bin_information_id` |
-| 唯一约束      | `uq_<表名>_<列>`                                 | `uq_bin_information_code`                |
-| 复合索引顺序  | 频繁过滤列在前，排序列后                         | `(bin_information_id, created_utc)`      |
-| 默认值        | 使用数据库默认时间函数统一时间来源               | `created_utc DEFAULT getutcdate()`       |
-| 空间/数值精度 | 定义明确 DECIMAL 精度，避免隐式转换              | `DECIMAL(18,4)` for rates                |
-| NULL 约束     | 能明确必填的列设为 `NOT NULL`                    | 提升数据完整性                           |
-| 注释          | 关键表/列添加注释（元数据）                      | 便于数据资产管理                         |
-| 迁移文件      | 原子化，每次迁移一个责任变更                     | 便于回滚与审查                           |
+| 项            | 规范                                             | 示例 / 说明                               |
+| ------------- | ------------------------------------------------ | ----------------------------------------- |
+| 表/列命名风格 | 全小写英文+数字，单词用 `_` 分隔                 | `search_data`, `bin_load_history`         |
+| 语义清晰      | 避免生僻缩写，必要时在文档列出缩写表             | `qty` -> 若必须使用需在术语表说明         |
+| 主键命名      | 统一使用 `<实体>_id` 或单列 `id`（保持一致性）   | `bin_information_id` / `id`               |
+| 外键命名      | `<关联实体>_id`                                  | `product_haul_id`                         |
+| 时间列命名    | 使用 `_utc` 标识时区                             | `modified_utc`, `created_utc`             |
+| 逻辑删除      | 列 `is_deleted` (bit) 代替物理删除（如业务需要） | 查询默认过滤 `is_deleted = 0`             |
+| 状态列        | 枚举使用 `status` + 受限值域（参考文档）         | `status` = `active \| locked \| archived` |
+| 索引命名      | `ix_<表名>_<列>`                                 | `ix_bin_load_history_bin_information_id`  |
+| 唯一约束      | `uq_<表名>_<列>`                                 | `uq_bin_information_code`                 |
+| 复合索引顺序  | 频繁过滤列在前，排序列后                         | `(bin_information_id, created_utc)`       |
+| 默认值        | 使用数据库默认时间函数统一时间来源               | `created_utc DEFAULT getutcdate()`        |
+| 空间/数值精度 | 定义明确 DECIMAL 精度，避免隐式转换              | `DECIMAL(18,4)` for rates                 |
+| NULL 约束     | 能明确必填的列设为 `NOT NULL`                    | 提升数据完整性                            |
+| 注释          | 关键表/列添加注释（元数据）                      | 便于数据资产管理                          |
+| 迁移文件      | 原子化，每次迁移一个责任变更                     | 便于回滚与审查                            |
 
 最小数据库实践：
 

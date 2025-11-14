@@ -371,32 +371,33 @@ Minimal DB practices:
 
 ## 16. 数据库命名与操作规范
 
-| 项            | 规范                                             | 示例 / 说明                               |
-| ------------- | ------------------------------------------------ | ----------------------------------------- |
-| 表/列命名风格 | 全小写英文+数字，单词用 `_` 分隔                 | `search_data`, `bin_load_history`         |
-| 语义清晰      | 避免生僻缩写，必要时在文档列出缩写表             | `qty` -> 若必须使用需在术语表说明         |
-| 主键命名      | 统一使用 `<实体>_id` 或单列 `id`（保持一致性）   | `bin_information_id` / `id`               |
-| 外键命名      | `<关联实体>_id`                                  | `product_haul_id`                         |
-| 时间列命名    | 使用 `_utc` 标识时区                             | `modified_utc`, `created_utc`             |
-| 逻辑删除      | 列 `is_deleted` (bit) 代替物理删除（如业务需要） | 查询默认过滤 `is_deleted = 0`             |
-| 状态列        | 枚举使用 `status` + 受限值域（参考文档）         | `status` = `active \| locked \| archived` |
-| 索引命名      | `ix_<表名>_<列>`                                 | `ix_bin_load_history_bin_information_id`  |
-| 唯一约束      | `uq_<表名>_<列>`                                 | `uq_bin_information_code`                 |
-| 复合索引顺序  | 频繁过滤列在前，排序列后                         | `(bin_information_id, created_utc)`       |
-| 默认值        | 使用数据库默认时间函数统一时间来源               | `created_utc DEFAULT getutcdate()`        |
-| 空间/数值精度 | 定义明确 DECIMAL 精度，避免隐式转换              | `DECIMAL(18,4)` for rates                 |
-| NULL 约束     | 能明确必填的列设为 `NOT NULL`                    | 提升数据完整性                            |
-| 注释          | 关键表/列添加注释（元数据）                      | 便于数据资产管理                          |
-| 迁移文件      | 原子化，每次迁移一个责任变更                     | 便于回滚与审查                            |
+| 项               | 规范                                           | 示例 / 说明                               |
+| ---------------- | ---------------------------------------------- | ----------------------------------------- |
+| 表命名风格       | 大驼峰命名法(英文单词首字母大写+数字)          | `SearchData`, `BinLoadHistory`            |
+| 系统字段命名风格 | 蛇形命名法(全小写英文+数字，单词用 `_` 分隔)   | `search_data`, `bin_load_history`         |
+| 业务字段命名风格 | 大驼峰命名法                                   | `search_data`, `bin_load_history`         |
+| 语义清晰         | 避免生僻缩写，必要时在文档列出缩写表           | `qty` -> 若必须使用需在术语表说明         |
+| 主键命名         | 统一使用 `<实体>_id` 或单列 `id`（保持一致性） | `bin_information_id` / `id`               |
+| 外键命名         | `<关联实体>_id`                                | `product_haul_id`                         |
+| 时间列命名       | 使用 `_utc` 标识时区                           | `modified_utc`, `created_utc`             |
+| 状态列           | 枚举使用 `status` + 受限值域（参考文档）       | `status` = `active \| locked \| archived` |
+| 索引命名         | `ix_<表名>_<列>`                               | `ix_bin_load_history_bin_information_id`  |
+| 唯一约束         | `uq_<表名>_<列>`                               | `uq_bin_information_code`                 |
+| 复合索引顺序     | 频繁过滤列在前，排序列后                       | `(bin_information_id, created_utc)`       |
+| 默认值           | 使用数据库默认时间函数统一时间来源             | `created_utc DEFAULT getutcdate()`        |
+| 空间/数值精度    | 定义明确 DECIMAL 精度，避免隐式转换            | `DECIMAL(18,4)` for rates                 |
+| NULL 约束        | 能明确必填的列设为 `NOT NULL`                  | 提升数据完整性                            |
+| 注释             | 关键表/列添加注释（元数据）                    | 便于数据资产管理                          |
+| 迁移文件         | 原子化，每次迁移一个责任变更                   | 便于回滚与审查                            |
 
 最小数据库实践：
 
-1. 表与列命名遵循下划线与小写规则。
+1. 表与列命名遵循大驼峰命令规则(系统字段除外，如 `id`, `created_utc`, `updated_utc`)。
 2. 所有外键列必须建立索引。
 3. 复合索引建立前提供执行计划或基准数据分析。
 4. 禁止在应用层构造拼接 SQL（使用参数化 / 仓储接口）。
 5. 大批量写入需分批（批次大小可配置）并考虑事务边界。
-6. 涉及历史记录表（如 `bin_load_history`）只允许追加，不做更新；更改通过更高层逻辑补偿记录。
+6. 涉及历史记录表（如 `BinLoadHistory`）只允许追加，不做更新；更改通过更高层逻辑补偿记录。
 
 ---
 

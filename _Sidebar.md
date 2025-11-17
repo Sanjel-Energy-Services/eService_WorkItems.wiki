@@ -17,8 +17,8 @@
   - [Sanjel-Domain-Model Sanjel](./Sanjel-Domain-Model) [领域模型](https://github.com/Sanjel-Energy-Services/eService_WorkItems/wiki/%E9%A2%86%E5%9F%9F%E6%A8%A1%E5%9E%8B)
   - [Blend-Request-Scenarios](./Blend-Request-Scenarios)
   - [~~eService-Legacy-Model~~](./eService-Legacy-Model)
-  - [Sanjel Domain Model Sanjel](../../eServiceMDM/wiki/Sanjel-Domain-Model) [主模型](../../eServiceMDM/wiki/主模型)
-  - [Sanjel Security Model Sanjel](../../eServiceMDM/wiki/Sanjel-Security-Model) [安全模型](../../eServiceMDM/wiki/安全模型)
+  - [Sanjel Domain Model Sanjel](../../eServiceMDM/wiki/Sanjel-Domain-Model)
+  - [Sanjel Security Model Sanjel](../../eServiceMDM/wiki/Sanjel-Security-Model)
 
 - **Lab Database 实验数据库**
   - [Overall Lab Process](../../LabDatabase/wiki/LabProcess-Process) [整体流程](../../LabDatabase/wiki/整体流程)
@@ -26,7 +26,7 @@
   - [Lab Conceptual Model](../../LabDatabase/wiki/Lab-Conceptual-Model) [Lab概念模型](../../LabDatabase/wiki/Lab概念模型)
 
 - **eServiceMDM eService主数据管理**
-  - [Sanjel Application Architecture Sanjel](../../eServiceMDM/wiki/Sanjel-Application-Architecture) [应用架构](../../eServiceMDM/wiki/应用架构)
+  - [Sanjel Application Architecture Sanjel](../../eServiceMDM/wiki/Sanjel-Application-Architecture)
 
 - **Application Delivery Process**
   - [Job Design Process](./Job-Design-Process) [作业设计流程](https://github.com/Sanjel-Energy-Services/eService_WorkItems/wiki/%E4%BD%9C%E4%B8%9A%E8%AE%BE%E8%AE%A1%E6%B5%81%E7%A8%8B) - [[Program Request management · Sanjel-Energy-Services/eService_WorkItems Wiki](https://github.com/Sanjel-Energy-Services/eService_WorkItems/wiki/Program-Request-management)]
@@ -34,10 +34,10 @@
   - [Logistics Process](./Logistics-Process) [物流流程](./物流流程)
   - [Delivery Process](../../eServiceMDM/wiki/Delivery-Process) [运输流程](../../eServiceMDM/wiki/运输流程)
   - [Shipping Blend](./Shipping-Blend) [搅拌运输](./搅拌运输)
-  - [Sanjel Application Dependencies Sanjel](../../eServiceMDM/wiki/Sanjel-Application-Dependencies) [应用依赖关系](../../eServiceMDM/wiki/应用依赖关系)
-  - [Reference Classes](./Reference-Classes) [引用类](./引用类)
-  - [Class Diagram for ProductHaulLoad ViewModels](./Class-Diagram-for-ProductHaulLoad-ViewModels) [产品运输视图模型的类图](./产品运输视图模型的类图)
-  - [Application Status](../../eServiceMDM/wiki/Application-Status) [应用状态](../../eServiceMDM/wiki/应用状态)
+  - [Sanjel Application Dependencies Sanjel](../../eServiceMDM/wiki/Sanjel-Application-Dependencies)
+  - [Reference Classes](./Reference-Classes)
+  - [Class Diagram for ProductHaulLoad ViewModels](./Class-Diagram-for-ProductHaulLoad-ViewModels)
+  - [Application Status](../../eServiceMDM/wiki/Application-Status)
 
 ## **Test测试驱动**
 
@@ -64,7 +64,6 @@
 
 - **LabDatabase实验室数据库**
   - [Release 1.1](../../LabDatabase/wiki/Test-Plan-%E2%80%90-Release-1.1.0)
-  - [Release 1.2](../../LabDatabase/wiki/Test-Plan-%E2%80%90-Release-1.1.1)
   - [Release 1.2](../../LabDatabase/wiki/Test-Plan-‐-Release-1.2)
 
 ## **Technical Documents 技术文档**
@@ -78,7 +77,7 @@
 - [Question Answer 常见问题](./Question-Answer)
 - [Azure App RegiRegistrationstration For SanjelData API (auth) SanjelData API在亚马逊应用注册](<../../eServiceMDM/wiki/Azure-App-Registration-For-SanjelData-API--(auth)>)
 - [Azure App Service Deployment Guide 亚马逊应用服务开发指南](./Azure-App-Service-Deployment-Guide)
-- [GitHub Task Management Flowchart Github任务管理流程图](./GitHub-Task--Management-Flowchart)
+- [Sanjel GitHub Issues Management Guidelines任务管理流程图](./Sanjel-GitHub-Issues--Management--Guidelines)
 - [Windows Application Deployment Guide Windows应用开发指南](./Windows-Application-Deployment-Guide)
 - [专有名词解释](./000-专有名词解释)
 - [Test Case Template 测试用例模板](./Test-Case-Template)

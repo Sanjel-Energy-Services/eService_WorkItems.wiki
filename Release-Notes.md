@@ -1,12 +1,32 @@
-## Nov 25
+## Jan 12, 2026
 
-### eServiceOnline
+### Mini project 2
 
 
 ```sql
   
---Add Table Laboratory
-CREATE TABLE [dbo].[Laboratory] (
+Use SanjelDataUAT
+Go
+
+
+CREATE TABLE [sld_TestRequestBatchRequest] (
+    [id] [int] IDENTITY(1,1) NOT NULL PRIMARY KEY ,
+    [entity_status] [int] NULL,
+    [owner_id] [int] NULL,
+    [name] [nvarchar](100) NULL,
+    [description] [nvarchar](500) NULL,
+    [BatchRequestId] [int] NULL,
+    [Ratio] [float] NULL,
+    [TestRequestid] [int] NULL,
+    [TestRequestName] [nvarchar](100) NULL,
+    [TestRequestDescription] [nvarchar](500) NULL,
+    [TestRequestSystemId] [int] NOT NULL
+);
+GO
+
+ 
+--Add Table StickDiagramTemplate
+CREATE TABLE [dbo].[StickDiagramTemplate] (
 [id] int NOT NULL ,
 [system_id] int NOT NULL IDENTITY(1,1) PRIMARY KEY ,
 [version] int NULL ,
@@ -19,67 +39,57 @@ CREATE TABLE [dbo].[Laboratory] (
 [modified_datetime] datetime2(7) NULL ,
 [operation_type] int NULL ,
 [effective_start_datetime] datetime2(7) NULL ,
-[effective_end_datetime] datetime2(7) NULL 
+[effective_end_datetime] datetime2(7) NULL ,
+[TypeName] varchar(100) NULL ,
+[TypeNamespace] nvarchar(200) NULL ,
+[Json] NVARCHAR(MAX) NULL 
 )
 GO
 
--- ALTER TABLE ProductHaulLoad,BlendSample,LabSample,TestRequest
-
-ALTER TABLE [ProductHaulLoad] ADD [LaboratoryId] INT;
-ALTER TABLE [ProductHaulLoad] ADD [LaboratorySystemId] INT;
-ALTER TABLE [ProductHaulLoad] ADD [LaboratoryName] NVARCHAR(255);
-ALTER TABLE [ProductHaulLoad] ADD [LaboratoryDescription] NVARCHAR(500);
-
-ALTER TABLE [BlendSample] ADD [LaboratoryId] INT;
-ALTER TABLE [BlendSample] ADD [LaboratorySystemId] INT;
-ALTER TABLE [BlendSample] ADD [LaboratoryName] NVARCHAR(255);
-ALTER TABLE [BlendSample] ADD [LaboratoryDescription] NVARCHAR(500);
-
-ALTER TABLE [sld_LabSample] ADD [LaboratoryId] INT;
-ALTER TABLE [sld_LabSample] ADD [LaboratorySystemId] INT;
-ALTER TABLE [sld_LabSample] ADD [LaboratoryName] NVARCHAR(255);
-ALTER TABLE [sld_LabSample] ADD [LaboratoryDescription] NVARCHAR(500);
-
-ALTER TABLE [sld_TestRequest] ADD [LaboratoryId] INT;
-ALTER TABLE [sld_TestRequest] ADD [LaboratorySystemId] INT;
-ALTER TABLE [sld_TestRequest] ADD [LaboratoryName] NVARCHAR(255);
-ALTER TABLE [sld_TestRequest] ADD [LaboratoryDescription] NVARCHAR(500);
-
+IF EXISTS (SELECT 1 FROM sys.objects WHERE object_id = OBJECT_ID(N'dbo.JobDesignSDTemplate') AND type = 'U')
+BEGIN
+    DROP TABLE dbo.TableName;
+END
 GO
 
 
--- Init Table Laboratory data
-
--- Enable identity insert
-SET IDENTITY_INSERT [dbo].[Laboratory] ON;
--- Insert Laboratory records
-INSERT INTO [dbo].[Laboratory] (
-    [id],
-    [system_id],
-    [version],
-    [name],
-    [description],
-    [entity_status],
-    [owner_id],
-    [modified_user_id],
-    [modified_user_name],
-    [modified_datetime],
-    [operation_type],
-    [effective_start_datetime],
-    [effective_end_datetime]
-)
-VALUES
--- Calgary Laboratory
-(1, 1, 1, 'Calgary', 'CGY', 0, 0, 0, NULL, GETDATE(), 1, GETDATE(), '9999-12-31 23:59:59.0000000'),
-
--- Grande Prairie Laboratory  
-(2, 2, 1, 'Grande Prairie', 'GP', 0, 0, 0, NULL, GETDATE(), 1, GETDATE(), '9999-12-31 23:59:59.0000000'),
-
--- Edmonton Laboratory
-(3, 3, 1, 'Edmonton', 'EDM', 0, 0, 0, NULL, GETDATE(), 1, GETDATE(), '9999-12-31 23:59:59.0000000');
-
--- Disable identity insert
-SET IDENTITY_INSERT [dbo].[Laboratory] OFF;
+CREATE TABLE [ProgramRequest] (
+    [id] [int] IDENTITY(1,1) NOT NULL PRIMARY KEY ,
+    [entity_status] [int] NULL,
+    [owner_id] [int] NULL,
+    [name] [nvarchar](255) NULL,
+    [description] [nvarchar](500) NULL,
+    [AssignToid] [int] NULL,
+    [AssignToName] [nvarchar](200) NULL,
+    [AssignToDescription] [nvarchar](500) NULL,
+    [AssignToSystemId] [int] NOT NULL,
+    [ClientCompanyid] [int] NULL,
+    [ClientCompanyName] [nvarchar](200) NULL,
+    [ClientCompanyDescription] [nvarchar](500) NULL,
+    [ClientCompanySystemId] [int] NOT NULL,
+    [Requesterid] [int] NULL,
+    [RequesterName] [nvarchar](200) NULL,
+    [RequesterDescription] [nvarchar](500) NULL,
+    [RequesterSystemId] [int] NOT NULL,
+    [DueDate] [datetime] NULL,
+    [ProgramId] [nvarchar](255) NULL,
+    [Subject] [nvarchar](255) NULL,
+    [Priority] [int] NULL,
+    [Status] [int] NULL,
+    [StickDiagramPath] [nvarchar](255) NULL
+);
 GO
+
+
+ALTER TABLE [StickDiagramTemplate] ADD [StickDiagramTemplatePath] NVARCHAR(255);
+
+ALTER TABLE [ProgramRequest] ADD [ServicePointId] INT;
+ALTER TABLE [ProgramRequest] ADD [ServicePointSystemId] INT;
+ALTER TABLE [ProgramRequest] ADD [ServicePointName] NVARCHAR(255);
+ALTER TABLE [ProgramRequest] ADD [ServicePointDescription] NVARCHAR(500);
+GO
+
+
+
 
 ```

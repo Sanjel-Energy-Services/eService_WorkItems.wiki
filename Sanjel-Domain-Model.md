@@ -194,6 +194,7 @@ RigJob"1..*"-->"1"Rig
 BulkPlant --|> Rig
 BinInformation"*"-->Rig
 BinInformation-->Bin
+SanjelCrewSchedule-->RigJobSanjelCrewSection
 
 ```
 ## BinInformation Oriented Domain Model

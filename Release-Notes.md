@@ -4,7 +4,7 @@
 
 <details><summary>Application Changes</summary> 
 
-- **Create a Composite Test Request by right-clicking on the bin**
+- **Create a Composite Test Request by right-clicking on the bin** #561
   - Schedule Composite Test UI - Menu #567
   - Add Composite Test Request Page: UI and UI Validation Interaction #568
   - Composite Test Request: Add Submission Logic #569

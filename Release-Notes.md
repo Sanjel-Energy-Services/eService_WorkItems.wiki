@@ -2,6 +2,25 @@
 
 ### Mini project 2
 
+<details><summary>Application Changes</summary> 
+
+- **Create a Composite Test Request by right-clicking on the bin**
+  - Schedule Composite Test UI - Menu #567
+  - Add Composite Test Request Page: UI and UI Validation Interaction #568
+  - Composite Test Request: Add Submission Logic #569
+  - Test request page: update for composite test request LabDatabase #548
+  - Test iteration page: Add samples to the iteration LabDatabase #560
+  - Add Entities for Composite Test Request eServiceMD #512
+- Testing - Red & Black jobs #591
+- Blend status is not correct if call sheet is update from new program revisio #556
+- Add a water droplet & Hazard icon to the job status board to show which batches need pre-hydration/PRG update #454
+- Add Batch Request # and Rig to Lab Request #547
+- District Doc Update on Job Status Page #441
+- Engineering and Dispatch Document Updates on Job Status Page #581
+
+
+
+</details>
 
 ```sql
   

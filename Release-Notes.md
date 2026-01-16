@@ -17,7 +17,7 @@
 - Add Batch Request # and Rig to Lab Request #547
 - District Doc Update on Job Status Page #441
 - Engineering and Dispatch Document Updates on Job Status Page #581
-
+- Fix Issue of Missing Pod Capacity Value when Assign Bin #593
 
 
 </details>

@@ -62,7 +62,6 @@
 
 ### **Test Plan 测试计划**
 
-- **LabDatabase实验室数据库**
   - [Release miniproject2](../../LabDatabase/wiki/Test-Plan-%E2%80%90-miniproject2)
   - [Release miniproject1](../../LabDatabase/wiki/Test-Plan-%E2%80%90-miniproject1)
   - [Release 1.1](../../LabDatabase/wiki/Test-Plan-%E2%80%90-Release-1.1.0)

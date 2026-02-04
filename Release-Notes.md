@@ -24,25 +24,6 @@
 
 ```sql
   
-Use SanjelDataUAT
-Go
-
-
-CREATE TABLE [sld_TestRequestBatchRequest] (
-    [id] [int] IDENTITY(1,1) NOT NULL PRIMARY KEY ,
-    [entity_status] [int] NULL,
-    [owner_id] [int] NULL,
-    [name] [nvarchar](100) NULL,
-    [description] [nvarchar](500) NULL,
-    [BatchRequestId] [int] NULL,
-    [Ratio] [float] NULL,
-    [TestRequestid] [int] NULL,
-    [TestRequestName] [nvarchar](100) NULL,
-    [TestRequestDescription] [nvarchar](500) NULL,
-    [TestRequestSystemId] [int] NOT NULL
-);
-GO
-
  
 --Add Table StickDiagramTemplate
 CREATE TABLE [dbo].[StickDiagramTemplate] (
@@ -69,6 +50,22 @@ IF EXISTS (SELECT 1 FROM sys.objects WHERE object_id = OBJECT_ID(N'dbo.JobDesign
 BEGIN
     DROP TABLE dbo.TableName;
 END
+GO
+
+
+CREATE TABLE [sld_TestRequestBatchRequest] (
+    [id] [int] IDENTITY(1,1) NOT NULL PRIMARY KEY ,
+    [entity_status] [int] NULL,
+    [owner_id] [int] NULL,
+    [name] [nvarchar](100) NULL,
+    [description] [nvarchar](500) NULL,
+    [BatchRequestId] [int] NULL,
+    [Ratio] [float] NULL,
+    [TestRequestid] [int] NULL,
+    [TestRequestName] [nvarchar](100) NULL,
+    [TestRequestDescription] [nvarchar](500) NULL,
+    [TestRequestSystemId] [int] NOT NULL
+);
 GO
 
 
@@ -109,6 +106,19 @@ ALTER TABLE [ProgramRequest] ADD [ServicePointDescription] NVARCHAR(500);
 GO
 
 
+
+CREATE TABLE [AdditiveFunction] (
+    [id] [int] IDENTITY(1,1) NOT NULL PRIMARY KEY ,
+    [entity_status] [int] NULL,
+    [owner_id] [int] NULL,
+    [name] [nvarchar](255) NULL,
+    [description] [nvarchar](500) NULL
+);
+
+ALTER TABLE [BlendChemical] ADD [AdditiveFunctionId] INT;
+ALTER TABLE [BlendChemical] ADD [AdditiveFunctionName] NVARCHAR(255);
+ALTER TABLE [BlendChemical] ADD [AdditiveFunctionDescription] NVARCHAR(500);
+GO
 
 
 ```

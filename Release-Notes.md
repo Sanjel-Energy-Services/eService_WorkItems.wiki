@@ -11,12 +11,10 @@
   - Update Enforce Field Blend Test Logic Based on Latest Rules #660
   - Job Approval Button enable logic update #685
 - Add CallSheet update log in RigJob #129
-- Blend status is not correct if call sheet is update from new program revisio #556
-- Add a water droplet & Hazard icon to the job status board to show which batches need pre-hydration/PRG update #454
-- Add Batch Request # and Rig to Lab Request #547
-- District Doc Update on Job Status Page #441
-- Engineering and Dispatch Document Updates on Job Status Page #581
-- Fix Issue of Missing Pod Capacity Value when Assign Bin #593
+- Move JobDesign and JobDesignPumpingJobSection code out of DependentDataRepository #2362
+- BUG - DRB Bulker assignments order should use EstimatedLoadTime #2359
+- Add time validation to call sheet #101
+- eService Job Date/time - update to be accurate #125
 
 
 </details>

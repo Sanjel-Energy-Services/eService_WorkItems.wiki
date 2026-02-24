@@ -61,7 +61,7 @@
   - [Batch Request Creation 创建批量请求](../../LabDatabase/wiki/Batch-Request-Creation)
 
 ### **Test Plan 测试计划**
-
+  - [Release miniproject3](../../LabDatabase/wiki/Test-Plan-%E2%80%90-miniproject3)
   - [Release miniproject2](../../LabDatabase/wiki/Test-Plan-%E2%80%90-miniproject2)
   - [Release miniproject1](../../LabDatabase/wiki/Test-Plan-%E2%80%90-miniproject1)
   - [Release 1.1](../../LabDatabase/wiki/Test-Plan-%E2%80%90-Release-1.1.0)

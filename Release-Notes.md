@@ -1,4 +1,30 @@
+## Feb 24, 2026
+### Mini project 3
+
+<details><summary>Application Changes</summary> 
+
+- **Job Status Page Enhancement** #636
+  - Enhancement: Search by Batch Request ID + Display Blending Bulk Plant per Batch Request #656
+  - Job Status: Show All Blends Regardless of Blending/Schedule Status #657
+  - Display Test Tube Icon Based on Defined Rules on Rig Board #597
+  - Display Test Tube Icon Based on Defined Rules on Job Status #659
+  - Update Enforce Field Blend Test Logic Based on Latest Rules #660
+  - Job Approval Button enable logic update #685
+- Testing - Red & Black jobs #591
+- Blend status is not correct if call sheet is update from new program revisio #556
+- Add a water droplet & Hazard icon to the job status board to show which batches need pre-hydration/PRG update #454
+- Add Batch Request # and Rig to Lab Request #547
+- District Doc Update on Job Status Page #441
+- Engineering and Dispatch Document Updates on Job Status Page #581
+- Fix Issue of Missing Pod Capacity Value when Assign Bin #593
+
+
+</details>
+
+
+
 ## Jan 12, 2026
+
 
 ### Mini project 2
 

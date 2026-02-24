@@ -10,7 +10,7 @@
   - Display Test Tube Icon Based on Defined Rules on Job Status #659
   - Update Enforce Field Blend Test Logic Based on Latest Rules #660
   - Job Approval Button enable logic update #685
-- Testing - Red & Black jobs #591
+- Add CallSheet update log in RigJob #129
 - Blend status is not correct if call sheet is update from new program revisio #556
 - Add a water droplet & Hazard icon to the job status board to show which batches need pre-hydration/PRG update #454
 - Add Batch Request # and Rig to Lab Request #547

@@ -9,8 +9,7 @@
   - Display Test Tube Icon Based on Defined Rules on Job Status #659
   - Update Enforce Field Blend Test Logic Based on Latest Rules #660
   - Job Approval Button enable logic update #685
-
-
+- **Engineering would like to know which bin a specific batch was in.** #500
 
 </details>
 

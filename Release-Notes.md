@@ -16,7 +16,7 @@
   - Add ProgramUpdate and CallSheetUpdate flag to RigJob #136
 </details>
 
-## Feb 24, 2026
+## Mar. 03, 2026
 ### Mini project 3
 
 <details><summary>Application Changes</summary> 

@@ -1,15 +1,26 @@
-## Feb 24, 2026
-### Mini project 3
+## , 2026
+### Mini project 5
 
 <details><summary>Application Changes</summary> 
 
 - **Job Status Page Enhancement** #636
   - Enhancement: Search by Batch Request ID + Display Blending Bulk Plant per Batch Request #656
   - Job Status: Show All Blends Regardless of Blending/Schedule Status #657
-  - Display Test Tube Icon Based on Defined Rules on Rig Board #597
   - Display Test Tube Icon Based on Defined Rules on Job Status #659
   - Update Enforce Field Blend Test Logic Based on Latest Rules #660
   - Job Approval Button enable logic update #685
+
+
+
+</details>
+
+## Feb 24, 2026
+### Mini project 3
+
+<details><summary>Application Changes</summary> 
+
+- **Job Status Page Enhancement** #636
+  - Display Test Tube Icon Based on Defined Rules on Rig Board #597
 - Add CallSheet update log in RigJob #129
 - Move JobDesign and JobDesignPumpingJobSection code out of DependentDataRepository #2362
 - BUG - DRB Bulker assignments order should use EstimatedLoadTime #2359

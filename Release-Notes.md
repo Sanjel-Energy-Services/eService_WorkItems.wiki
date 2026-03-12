@@ -22,8 +22,7 @@
   - Bug: Batch Request Test Tube Icon Disappears After call sheet update #785
   - Bug: ENG PRG Update & Dispatch Doc Update are Not Correct After Approved Batch Request Change Under Updated Program & Call Sheet #786
   - Add ProgramUpdate and CallSheetUpdate flag to RigJob #136
-- **RigJob update logic migration
- ** #135
+- **RigJob update logic migration #135
   - Update RigJob PreJobTesting and Rig Locations sqlscript migration
  #139
   - Set RigJob Listed db logic migration #140
@@ -32,11 +31,13 @@
   - Show RigJob.ChangeLog in RigBoard #601
   - Show Callsheet update log in Job Status page #792
   - Update rigjob alert sign on RigBoard #602
+- Fix Rig is not populate correctly #
+796
+- Program Revisions and Pricing updates required #133
 </details>
 
 ## Mar. 03, 2026
-### Mini project 3
-
+### Mini project 3 
 <details><summary>Application Changes</summary> 
 
 - **Job Status Page Enhancement** #636

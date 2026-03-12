@@ -9,6 +9,14 @@
   - Display Test Tube Icon Based on Defined Rules on Job Status #659
   - Update Enforce Field Blend Test Logic Based on Latest Rules #660
   - Job Approval Button enable logic update #685
+  - bug: DM IS / DM still not working properly #790
+  - Job Status and Program update issue
+ #779
+     - Bug: Batch Request Test Tube Icon Disappears After call sheet update #785
+     - Bug: ENG PRG Update & Dispatch Doc Update are Not Correct After Approved Batch Request Change Under Updated Program & Call Sheet #786
+     - Bug: Job Approval Button Not Displayed When Batch Requests Created Under Updated Program Are Approved #787
+     - Add ProgramUpdate and CallSheetUpdate flag to RigJob eServiceMDM#148
+     - Set ProgramUpdate and CallSheetUpdate status for RigJob eService_WorkItems#428
 - **Engineering would like to know which bin a specific batch was in.** #500
 - **Job Status and Program update issue**
   - Bug: Batch Request Test Tube Icon Disappears After call sheet update #785

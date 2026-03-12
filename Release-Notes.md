@@ -10,8 +10,7 @@
   - Update Enforce Field Blend Test Logic Based on Latest Rules #660
   - Job Approval Button enable logic update #685
   - bug: DM IS / DM still not working properly #790
-  - Job Status and Program update issue
- #779
+  - Job Status and Program update issue #779
      - Bug: Batch Request Test Tube Icon Disappears After call sheet update #785
      - Bug: ENG PRG Update & Dispatch Doc Update are Not Correct After Approved Batch Request Change Under Updated Program & Call Sheet #786
      - Bug: Job Approval Button Not Displayed When Batch Requests Created Under Updated Program Are Approved #787

@@ -335,4 +335,285 @@ EXEC dbo.usp_FixProductHaulLoadDuplicateEffectiveRecords @DryRun = 1;
 ```
 
 
+# Product Haul
+## Business Rule 1: If a job is completed, its related product hauls must be set as Completed . The linkage between the product haul and rig job is through shipping load sheet. 
 
+- If a ProductHaul has only one ShippingLoadSheet, if RigJob is completed, the ShippingLoadSheet should be set as Completed (4) and ProductHaul should be set as Completed (8).
+- If a ProductHaul has multiple ShippingLoadSheet, if RigJob is completed, the ShippingSheetSheets linked to this RigJob  should be set as Completed (4). 
+- If a  ProductHaul has multiple ShippingLoadSheet, if all ShippingSheetSheets under it are Completed (4), the ProductHaul should be set as Completed (8). 
+
+
+```sql
+
+CREATE OR ALTER PROCEDURE [dbo].[usp_CompleteProductHaulsByCompletedJobs]
+    @DryRun                BIT           = 1,
+    @RigJobCompletedStatus INT           = NULL,   -- REQUIRED: confirm JobLifeStatus value for a Completed RigJob
+    @ModifiedUserName      NVARCHAR(255) = N'SYSTEM',
+    @ModifiedUserId        INT           = 0
+AS
+BEGIN
+    SET NOCOUNT ON;
+
+    -- -------------------------------------------------------------------------
+    -- Guard: caller must supply the completed status value for RigJob
+    -- -------------------------------------------------------------------------
+    IF @RigJobCompletedStatus IS NULL
+    BEGIN
+        RAISERROR('@RigJobCompletedStatus must be specified (e.g. the integer value for JobLifeStatus = Completed).', 16, 1);
+        RETURN;
+    END;
+
+    DECLARE @Now                  DATETIME2 = GetDate();
+    DECLARE @MaxEndDt             DATETIME2 = '9999-12-31 23:59:59.0000000';
+    DECLARE @OpTypeUpdate         INT       = 2;
+    DECLARE @ActiveStatus         INT       = 0;
+    DECLARE @ShippingCompleted    INT       = 4;
+    DECLARE @ProductHaulCompleted INT       = 8;
+
+    IF OBJECT_ID('tempdb..#SLS_ToComplete') IS NOT NULL DROP TABLE #SLS_ToComplete;
+    IF OBJECT_ID('tempdb..#PH_ToComplete')  IS NOT NULL DROP TABLE #PH_ToComplete;
+
+    -- =========================================================================
+    -- STEP 1: ShippingLoadSheets to be set Completed
+    --   - Linked to a completed, effective RigJob via shared CallSheetId
+    --   - Currently effective and not already Completed (ShippingStatus <> 4)
+    -- =========================================================================
+    SELECT
+        sls.system_id,
+        sls.id,
+        sls.version,
+        sls.ProductHaulid,
+        sls.CallSheetId,
+        rj.id AS RigJobId
+    INTO #SLS_ToComplete
+    FROM      dbo.ShippingLoadSheet sls
+    INNER JOIN dbo.RigJob            rj
+           ON  rj.CallSheetId            = sls.CallSheetId
+          AND  rj.entity_status          = @ActiveStatus
+          AND  rj.effective_end_datetime = @MaxEndDt
+          AND  rj.JobLifeStatus          = @RigJobCompletedStatus
+    WHERE sls.entity_status          = @ActiveStatus
+      AND sls.effective_end_datetime = @MaxEndDt
+      AND sls.ShippingStatus        <> @ShippingCompleted
+	  AND rj.callsheetid <>0 ;
+
+    -- =========================================================================
+    -- STEP 2: ProductHauls to be set Completed
+    --   A ProductHaul qualifies when:
+    --     (a) It is effective and not already Completed
+    --     (b) ALL its effective ShippingLoadSheets will be Completed after this
+    --         run (either already completed, or being completed in Step 1)
+    --     (c) At least one of its SLS is being updated in this run
+    -- =========================================================================
+    ;WITH SLS_FinalStatus AS (
+        SELECT
+            sls.ProductHaulid,
+            CASE
+                WHEN sls.ShippingStatus = @ShippingCompleted THEN 1
+                WHEN fix.system_id      IS NOT NULL          THEN 1   -- being completed now
+                ELSE 0
+            END AS will_be_completed
+        FROM      dbo.ShippingLoadSheet sls
+        LEFT JOIN #SLS_ToComplete       fix ON fix.system_id = sls.system_id
+        WHERE sls.entity_status          = @ActiveStatus
+          AND sls.effective_end_datetime = @MaxEndDt
+    ),
+    PH_Summary AS (
+        SELECT
+            ProductHaulid,
+            COUNT(*)               AS total_sls,
+            SUM(will_be_completed) AS completed_count
+        FROM SLS_FinalStatus
+        GROUP BY ProductHaulid
+    )
+    SELECT ph.system_id, ph.id, ph.version
+    INTO #PH_ToComplete
+    FROM      PH_Summary     ps
+    INNER JOIN dbo.ProductHaul ph
+           ON  ph.id                    = ps.ProductHaulid
+          AND  ph.entity_status          = @ActiveStatus
+          AND  ph.effective_end_datetime = @MaxEndDt
+          AND  ph.ProductHaulLifeStatus <> @ProductHaulCompleted
+    WHERE ps.total_sls      = ps.completed_count                        -- (b) all SLS will be completed
+      AND ps.ProductHaulid IN (SELECT DISTINCT ProductHaulid FROM #SLS_ToComplete); -- (c) at least one SLS updated now
+
+    -- =========================================================================
+    -- DRY RUN: preview only, no changes
+    -- =========================================================================
+    IF @DryRun = 1
+    BEGIN
+        -- Summary
+        SELECT
+            (SELECT COUNT(*)           FROM #SLS_ToComplete) AS sls_to_complete,
+            (SELECT COUNT(DISTINCT id) FROM #SLS_ToComplete) AS distinct_sls_count,
+            (SELECT COUNT(*)           FROM #PH_ToComplete)  AS product_hauls_to_complete;
+
+        -- ShippingLoadSheet detail
+        SELECT
+            'ShippingLoadSheet'  AS entity,
+            s.id,
+            s.system_id,
+            s.version            AS current_version,
+            s.version + 1        AS new_version,
+            s.CallSheetId,
+            s.RigJobId,
+            s.ProductHaulid,
+            @ShippingCompleted   AS new_ShippingStatus
+        FROM #SLS_ToComplete s
+        ORDER BY s.ProductHaulid, s.id;
+
+        -- ProductHaul detail
+        SELECT
+            'ProductHaul'          AS entity,
+            p.id,
+            p.system_id,
+            p.version              AS current_version,
+            p.version + 1          AS new_version,
+            @ProductHaulCompleted  AS new_ProductHaulLifeStatus
+        FROM #PH_ToComplete p
+        ORDER BY p.id;
+
+        DROP TABLE #SLS_ToComplete;
+        DROP TABLE #PH_ToComplete;
+        RETURN;
+    END;
+
+    -- =========================================================================
+    -- APPLY: all changes in a single transaction
+    -- =========================================================================
+    BEGIN TRANSACTION;
+    BEGIN TRY
+
+        -- ---------------------------------------------------------------------
+        -- 3a. Expire current effective ShippingLoadSheet rows
+        -- ---------------------------------------------------------------------
+        UPDATE dbo.ShippingLoadSheet
+        SET    effective_end_datetime = @Now
+        WHERE  system_id IN (SELECT system_id FROM #SLS_ToComplete);
+
+        -- ---------------------------------------------------------------------
+        -- 3b. Insert new ShippingLoadSheet versions with ShippingStatus = 4
+        -- ---------------------------------------------------------------------
+        INSERT INTO dbo.ShippingLoadSheet (
+            id, entity_status, owner_id, name, description,
+            version, modified_user_id, modified_user_name, modified_datetime, operation_type,
+            effective_start_datetime, effective_end_datetime,
+            BaseAmountUnitid,  BaseAmountUnitName,  BaseAmountUnitDescription,  BaseAmountUnitSystemId,
+            BulkPlantid,       BulkPlantName,       BulkPlantDescription,       BulkPlantSystemId,
+            Crewid,            CrewName,             CrewDescription,             CrewSystemId,
+            LoadAmountUnitid,  LoadAmountUnitName,  LoadAmountUnitDescription,  LoadAmountUnitSystemId,
+            ProductHaulid,     ProductHaulName,     ProductHaulDescription,     ProductHaulSystemId,
+            ProductHaulLoadid, ProductHaulLoadName, ProductHaulLoadDescription, ProductHaulLoadSystemId,
+            Rigid,             RigName,             RigDescription,             RigSystemId,
+            ServicePointid,    ServicePointName,    ServicePointDescription,    ServicePointSystemId,
+            SourceStorageid,   SourceStorageName,   SourceStorageDescription,   SourceStorageSystemId,
+            BlendDescription,  BlendTestStatus,
+            CallSheetId,       CallSheetNumber,
+            ClientName,        ClientRepresentative, Destination, ExpectedOnLocationTime,
+            IsGoWithCrew,      LoadAmount,           OnLocationTime, ProgramId,
+            ShippingStatus,                          -- < updated field
+            EstimatedLoadTime, BlendSectionId,       BaseAmount, IsAirborneHazard,
+            Location,          IsThirdPartyCrew
+        )
+        SELECT
+            cur.id, cur.entity_status, cur.owner_id, cur.name, cur.description,
+            cur.version + 1, @ModifiedUserId, @ModifiedUserName, @Now, @OpTypeUpdate,
+            @Now, @MaxEndDt,
+            cur.BaseAmountUnitid,  cur.BaseAmountUnitName,  cur.BaseAmountUnitDescription,  cur.BaseAmountUnitSystemId,
+            cur.BulkPlantid,       cur.BulkPlantName,       cur.BulkPlantDescription,       cur.BulkPlantSystemId,
+            cur.Crewid,            cur.CrewName,             cur.CrewDescription,             cur.CrewSystemId,
+            cur.LoadAmountUnitid,  cur.LoadAmountUnitName,  cur.LoadAmountUnitDescription,  cur.LoadAmountUnitSystemId,
+            cur.ProductHaulid,     cur.ProductHaulName,     cur.ProductHaulDescription,     cur.ProductHaulSystemId,
+            cur.ProductHaulLoadid, cur.ProductHaulLoadName, cur.ProductHaulLoadDescription, cur.ProductHaulLoadSystemId,
+            cur.Rigid,             cur.RigName,             cur.RigDescription,             cur.RigSystemId,
+            cur.ServicePointid,    cur.ServicePointName,    cur.ServicePointDescription,    cur.ServicePointSystemId,
+            cur.SourceStorageid,   cur.SourceStorageName,   cur.SourceStorageDescription,   cur.SourceStorageSystemId,
+            cur.BlendDescription,  cur.BlendTestStatus,
+            cur.CallSheetId,       cur.CallSheetNumber,
+            cur.ClientName,        cur.ClientRepresentative, cur.Destination, cur.ExpectedOnLocationTime,
+            cur.IsGoWithCrew,      cur.LoadAmount,           cur.OnLocationTime, cur.ProgramId,
+            @ShippingCompleted,
+            cur.EstimatedLoadTime, cur.BlendSectionId,       cur.BaseAmount, cur.IsAirborneHazard,
+            cur.Location,          cur.IsThirdPartyCrew
+        FROM      #SLS_ToComplete         fix
+        INNER JOIN dbo.ShippingLoadSheet  cur ON cur.system_id = fix.system_id;
+
+        -- ---------------------------------------------------------------------
+        -- 4a. Expire current effective ProductHaul rows
+        -- ---------------------------------------------------------------------
+        UPDATE dbo.ProductHaul
+        SET    effective_end_datetime = @Now
+        WHERE  system_id IN (SELECT system_id FROM #PH_ToComplete);
+
+        -- ---------------------------------------------------------------------
+        -- 4b. Insert new ProductHaul versions with ProductHaulLifeStatus = 8
+        -- ---------------------------------------------------------------------
+        INSERT INTO dbo.ProductHaul (
+            id, entity_status, owner_id, name, description,
+            version, modified_user_id, modified_user_name, modified_datetime, operation_type,
+            effective_start_datetime, effective_end_datetime,
+            BulkPlantid,         BulkPlantName,         BulkPlantDescription,         BulkPlantSystemId,
+            BulkUnitid,          BulkUnitName,          BulkUnitDescription,          BulkUnitSystemId,
+            ContractorCompanyid, ContractorCompanyName, ContractorCompanyDescription, ContractorCompanySystemId,
+            Crewid,              CrewName,              CrewDescription,              CrewSystemId,
+            Driver2id,           Driver2Name,           Driver2Description,           Driver2SystemId,
+            Driverid,            DriverName,            DriverDescription,            DriverSystemId,
+            Scheduleid,          ScheduleName,          ScheduleDescription,          ScheduleSystemId,
+            TractorUnitid,       TractorUnitName,       TractorUnitDescription,       TractorUnitSystemId,
+            Comments,            EstimatedLoadTime,     EstimatedTravelTime,          ExpectedOnLocationTime,
+            IsGoWithCrew,        IsThirdParty,          ProductHaulLifeStatus,        -- < updated field
+            SupplierContactName, SupplierContactNumber, ThirdPartyUnitNumber,         IsAirborneHazard
+        )
+        SELECT
+            cur.id, cur.entity_status, cur.owner_id, cur.name, cur.description,
+            cur.version + 1, @ModifiedUserId, @ModifiedUserName, @Now, @OpTypeUpdate,
+            @Now, @MaxEndDt,
+            cur.BulkPlantid,         cur.BulkPlantName,         cur.BulkPlantDescription,         cur.BulkPlantSystemId,
+            cur.BulkUnitid,          cur.BulkUnitName,          cur.BulkUnitDescription,          cur.BulkUnitSystemId,
+            cur.ContractorCompanyid, cur.ContractorCompanyName, cur.ContractorCompanyDescription, cur.ContractorCompanySystemId,
+            cur.Crewid,              cur.CrewName,              cur.CrewDescription,              cur.CrewSystemId,
+            cur.Driver2id,           cur.Driver2Name,           cur.Driver2Description,           cur.Driver2SystemId,
+            cur.Driverid,            cur.DriverName,            cur.DriverDescription,            cur.DriverSystemId,
+            cur.Scheduleid,          cur.ScheduleName,          cur.ScheduleDescription,          cur.ScheduleSystemId,
+            cur.TractorUnitid,       cur.TractorUnitName,       cur.TractorUnitDescription,       cur.TractorUnitSystemId,
+            cur.Comments,            cur.EstimatedLoadTime,     cur.EstimatedTravelTime,          cur.ExpectedOnLocationTime,
+            cur.IsGoWithCrew,        cur.IsThirdParty,          @ProductHaulCompleted,
+            cur.SupplierContactName, cur.SupplierContactNumber, cur.ThirdPartyUnitNumber,         cur.IsAirborneHazard
+        FROM      #PH_ToComplete          fix
+        INNER JOIN dbo.ProductHaul        cur ON cur.system_id = fix.system_id;
+
+        COMMIT TRANSACTION;
+
+        -- Result summary
+        SELECT
+            (SELECT COUNT(*) FROM #SLS_ToComplete) AS sls_set_completed,
+            (SELECT COUNT(*) FROM #PH_ToComplete)  AS product_hauls_set_completed;
+
+    END TRY
+    BEGIN CATCH
+        IF @@TRANCOUNT > 0 ROLLBACK TRANSACTION;
+        THROW;
+    END CATCH;
+
+    DROP TABLE #SLS_ToComplete;
+    DROP TABLE #PH_ToComplete;
+END;
+GO
+
+-- =============================================================================
+-- Usage
+-- =============================================================================
+
+-- Dry run (confirm @RigJobCompletedStatus value before running):
+EXEC dbo.usp_CompleteProductHaulsByCompletedJobs
+    @DryRun                = 1,
+    @RigJobCompletedStatus = 8;     -- <-- replace 5 with the actual Completed status value
+
+-- Apply:
+ EXEC dbo.usp_CompleteProductHaulsByCompletedJobs
+     @DryRun                = 0,
+     @RigJobCompletedStatus = 8,   -- <-- replace 5 with the actual Completed status value
+     @ModifiedUserName      = N'Data Clean up 260401',
+     @ModifiedUserId        = 0;
+	 
+```

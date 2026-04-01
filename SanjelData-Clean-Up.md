@@ -236,5 +236,103 @@ EXEC dbo.Fix_ProductHaulLoadLifeStatus_ForCompletedRigJobs
 ```
 
 
+## Rule 2 - Effective record should not be more than ONE
+
+```sql
+CREATE OR ALTER PROCEDURE [dbo].[usp_FixProductHaulLoadDuplicateEffectiveRecords]
+    @DryRun BIT = 1   -- 1 = preview only, 0 = apply fix
+AS
+BEGIN
+    SET NOCOUNT ON;
+
+    -- -------------------------------------------------------------------------
+    -- Identify defect records:
+    --   For every id that has more than one row with effective_end_datetime in
+    --   the future, all rows except the highest version are defective.
+    --   Each defective row's effective_end_datetime should be the
+    --   effective_start_datetime of the immediately following version.
+    -- -------------------------------------------------------------------------
+
+    IF OBJECT_ID('tempdb..#DefectRecords') IS NOT NULL
+        DROP TABLE #DefectRecords;
+
+    ;WITH EffectiveRows AS (
+        SELECT
+            system_id,
+            id,
+            version,
+            effective_start_datetime,
+            effective_end_datetime,
+            -- The start of the next version becomes the corrected end of this one
+            LEAD(effective_start_datetime) OVER (
+                PARTITION BY id
+                ORDER BY version ASC
+            )                                        AS new_effective_end_datetime,
+            COUNT(*) OVER (PARTITION BY id)          AS effective_count
+        FROM dbo.ProductHaulLoad
+        WHERE effective_end_datetime > GETDATE()
+    )
+    SELECT
+        system_id,
+        id,
+        version,
+        effective_start_datetime,
+        effective_end_datetime          AS current_effective_end_datetime,
+        new_effective_end_datetime
+    INTO #DefectRecords
+    FROM EffectiveRows
+    WHERE effective_count > 1           -- id has duplicate effective rows
+      AND new_effective_end_datetime IS NOT NULL;  -- exclude the last (kept) version
+
+    -- -------------------------------------------------------------------------
+    -- Report / Apply
+    -- -------------------------------------------------------------------------
+
+    IF @DryRun = 1
+    BEGIN
+        -- Summary
+        SELECT
+            COUNT(DISTINCT id)  AS affected_id_count,
+            COUNT(*)            AS defect_row_count
+        FROM #DefectRecords;
+
+        -- Detail
+        SELECT
+            dr.id,
+            dr.system_id,
+            dr.version,
+            dr.effective_start_datetime,
+            dr.current_effective_end_datetime,
+            dr.new_effective_end_datetime,
+            'effective_end_datetime will be set to new_effective_end_datetime' AS proposed_fix
+        FROM #DefectRecords dr
+        ORDER BY dr.id, dr.version;
+    END
+    ELSE
+    BEGIN
+        UPDATE phl
+        SET    phl.effective_end_datetime = dr.new_effective_end_datetime
+        FROM   dbo.ProductHaulLoad          phl
+        INNER JOIN #DefectRecords           dr  ON phl.system_id = dr.system_id;
+
+        DECLARE @Fixed INT = @@ROWCOUNT;
+        PRINT CAST(@Fixed AS VARCHAR(10)) + ' defect record(s) fixed.';
+    END
+
+    DROP TABLE #DefectRecords;
+END;
+GO
+
+-- -------------------------------------------------------------------------
+-- Usage
+-- -------------------------------------------------------------------------
+-- Preview (default):
+EXEC dbo.usp_FixProductHaulLoadDuplicateEffectiveRecords @DryRun = 1;
+
+-- Apply fix:
+-- EXEC dbo.usp_FixProductHaulLoadDuplicateEffectiveRecords @DryRun = 0;
+
+```
+
 
 

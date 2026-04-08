@@ -1,4 +1,27 @@
 ## , 2026
+
+### Mini project 6
+
+<details><summary>Application Changes</summary>
+
+- **CPU/Memory Performance Optimization**
+  - Fix: Dispose timer to avoid memory leaking [#2395](https://github.com/Sanjel-Energy-Services/DigitalResourceBoard/issues/2395).
+  - Fix: Unregister event handlers to avoid memory leaking [#2396](https://github.com/Sanjel-Energy-Services/DigitalResourceBoard/issues/2396).
+  - Feat: Cache main data as list to reduce CPU/Memory usage [#2391](https://github.com/Sanjel-Energy-Services/DigitalResourceBoard/issues/2391).
+  - Feat: Lazy load data on page `Job Board` to reduce CPU/Memory usage [#2406](https://github.com/Sanjel-Energy-Services/DigitalResourceBoard/issues/2406).
+  - Feat: Improve Data Query in `SanjelCrewScheduleService` [#153](https://github.com/Sanjel-Energy-Services/eServiceMDM/issues/153).
+  - Fix: Save `WorkingServicePoint` in `UnitSchedule`,`WorkerSchedule` and `SheepingLoadSheet` when (Re)Schedule a ProductHaul whenever there is a real `ServicePoint` or not [#835](https://github.com/Sanjel-Energy-Services/eServiceCloud/issues/835) [#611](https://github.com/Sanjel-Energy-Services/eServiceOnline/issues/611).
+- **Test request Page Enhancement**
+  - Fix: Show readable message when TestRequest is outdated [#576](https://github.com/Sanjel-Energy-Services/LabDatabase/issues/576).
+- **Rig Board Page Enhancement**
+  - Fix: Validate Bin Must Be Empty Before Release on Rig Board [#606](https://github.com/Sanjel-Energy-Services/eServiceOnline/issues/606).
+  - Fix: Hide tool tip when context menu show up in Rig Board [#610](https://github.com/Sanjel-Energy-Services/eServiceOnline/issues/610).
+- **New Bulk Plant Board Page Enhancement**
+  - Feat: Add Blend Classification Menu item in Bin Context menu [#814](https://github.com/Sanjel-Energy-Services/eServiceCloud/issues/814).
+  - Fix: Validate Bin Must Be Empty Before Release [#825](https://github.com/Sanjel-Energy-Services/eServiceCloud/issues/825).
+  - Feat: Set BinInformation blend classification as None when `Empty Bin` [#819](https://github.com/Sanjel-Energy-Services/eServiceCloud/issues/819).
+</details>
+
 ### Mini project 5
 
 <details><summary>Application Changes</summary> 

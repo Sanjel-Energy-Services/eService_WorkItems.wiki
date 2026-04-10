@@ -6,20 +6,37 @@
 
 - **CPU/Memory Performance Optimization**
   - Fix: Dispose timer to avoid memory leaking [#2395](https://github.com/Sanjel-Energy-Services/DigitalResourceBoard/issues/2395).
-  - Fix: Unregister event handlers to avoid memory leaking [#2396](https://github.com/Sanjel-Energy-Services/DigitalResourceBoard/issues/2396).
+    - `Bulker Assignment`.
+  - Fix: Unregister event handlers to avoid memory leaking in DRB. [#2396](https://github.com/Sanjel-Energy-Services/DigitalResourceBoard/issues/2396).
+    - `Bulker Assignment`.
+    - `Pumper Assignment`.
+    - `Bulker Schedule`.
+    - `Pumper Schedule`.
+    - `Sales Forecast`.
   - Feat: Cache main data as list to reduce CPU/Memory usage [#2391](https://github.com/Sanjel-Energy-Services/DigitalResourceBoard/issues/2391).
   - Feat: Lazy load data on page `Job Board` to reduce CPU/Memory usage [#2406](https://github.com/Sanjel-Energy-Services/DigitalResourceBoard/issues/2406).
   - Feat: Improve Data Query in `SanjelCrewScheduleService` [#153](https://github.com/Sanjel-Energy-Services/eServiceMDM/issues/153).
-  - Fix: Save `WorkingServicePoint` in `UnitSchedule`,`WorkerSchedule` and `SheepingLoadSheet` when (Re)Schedule a ProductHaul whenever there is a real `ServicePoint` or not [#835](https://github.com/Sanjel-Energy-Services/eServiceCloud/issues/835) [#611](https://github.com/Sanjel-Energy-Services/eServiceOnline/issues/611).
 - **Test request Page Enhancement**
   - Fix: Show readable message when TestRequest is outdated [#576](https://github.com/Sanjel-Energy-Services/LabDatabase/issues/576).
 - **Rig Board Page Enhancement**
   - Fix: Validate Bin Must Be Empty Before Release on Rig Board [#606](https://github.com/Sanjel-Energy-Services/eServiceOnline/issues/606).
   - Fix: Hide tool tip when context menu show up in Rig Board [#610](https://github.com/Sanjel-Energy-Services/eServiceOnline/issues/610).
+- **Bulk Plant Board Page Enhancement**
+  - Fix: Save `WorkingServicePoint` in `UnitSchedule`,`WorkerSchedule` and `SheepingLoadSheet` when (Re)Schedule a ProductHaul whenever there is a real `ServicePoint` or not [#611](https://github.com/Sanjel-Energy-Services/eServiceOnline/issues/611).
 - **New Bulk Plant Board Page Enhancement**
+  - Feat!: New Bulk Plant Board Page released, TopMenu `Bulk Plant` of eServiceCloud, eServiceOnline and DRB will navigate to New Bulk Plant Board Page and `Old BP` will keep to the Old Bulk Plant Board Page. [#833](https://github.com/Sanjel-Energy-Services/eServiceCloud/issues/833).
   - Feat: Add Blend Classification Menu item in Bin Context menu [#814](https://github.com/Sanjel-Energy-Services/eServiceCloud/issues/814).
   - Fix: Validate Bin Must Be Empty Before Release [#825](https://github.com/Sanjel-Energy-Services/eServiceCloud/issues/825).
   - Feat: Set BinInformation blend classification as None when `Empty Bin` [#819](https://github.com/Sanjel-Energy-Services/eServiceCloud/issues/819).
+  - Feat: Schedule blend request-Standardize Decimal Precision to 3 Digits in Alert Message [#853](https://github.com/Sanjel-Energy-Services/eServiceCloud/issues/853).
+  - Feat: Optimize submenu text display when Reschedule/Cancel Product Haul [#854](https://github.com/Sanjel-Energy-Services/eServiceCloud/issues/854).
+  - Fix: Show Rig when Haul Blend and there is a CallSheetNumber [#850](https://github.com/Sanjel-Energy-Services/eServiceCloud/issues/850).
+  - Fix: Save `WorkingServicePoint` in `UnitSchedule`,`WorkerSchedule` and `SheepingLoadSheet` when (Re)Schedule a ProductHaul whenever there is a real `ServicePoint` or not [#835](https://github.com/Sanjel-Energy-Services/eServiceCloud/issues/835).
+  - Feat: Show Full Blend Description and Weight with Unit in Tooltip of Bin. [#812](https://github.com/Sanjel-Energy-Services/eServiceCloud/issues/812).
+  - Fix: Crew list should show only available crews when `Expected On Location Time` changes when Haul Blend in Bin[#837](https://github.com/Sanjel-Energy-Services/eServiceCloud/issues/837).
+- **Sales Forcase Page Enhancement**
+  - Fix: Projects should be created correctly when Clients/Rigs/Programs are added [#409](https://github.com/Sanjel-Energy-Services/eService_WorkItems/issues/409).
+- **Product Haul Data Migration [#346](https://github.com/Sanjel-Energy-Services/eService_WorkItems/issues/346)**
 </details>
 
 ### Mini project 5

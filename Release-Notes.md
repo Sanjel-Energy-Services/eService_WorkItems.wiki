@@ -42,6 +42,246 @@
 
 - **Product Haul Data Migration [#346](https://github.com/Sanjel-Energy-Services/eService_WorkItems/issues/346)**
     - `DRB: Performance Optimization`.
+
+- **Move UnitCount from view to table [#2371](https://github.com/Sanjel-Energy-Services/DigitalResourceBoard/issues/2371)**
+    - `DRB: Performance Optimization`.
+
+```sql
+USE [SanjelDataUAT];
+GO
+
+
+drop view unitcount;
+Go
+
+CREATE TABLE [UnitCount] ([id] [int] IDENTITY(1,1) NOT NULL,[entity_status] [int] NULL,owner_id int NULL,name [nvarchar](100) NULL,description [nvarchar](500) NULL,[ScmsCount] int,[ScmtCount] int,[UnitStatus] int,[WorkDate] datetime,[ServicePointid] int,[ServicePointName] [nvarchar](100) NULL,[ServicePointDescription] [nvarchar](500) NULL,[ServicePointSystemId] [int] Not NULL);
+Go
+
+-- Refresh data daily @2am 
+
+SET ANSI_NULLS ON;
+GO
+SET QUOTED_IDENTIFIER ON;
+GO
+
+;WITH 
+service_points AS
+(
+    SELECT
+        id,
+        name
+    FROM
+        dbo.ServicePoint
+    WHERE
+        id NOT IN (62)
+        AND effective_end_datetime > GETDATE()
+),
+all_units AS
+(
+    SELECT * 
+    FROM
+    (
+        SELECT
+            id,
+            UnitNumber,
+            ServicePointid,
+            CASE
+                WHEN UnitSubTypeid IN (276) AND UnitNumber LIKE '745___' THEN 'Pumper Tractor'
+                WHEN UnitSubTypeid IN (276) AND UnitNumber LIKE '746___' THEN 'Bulker Tractor'
+                WHEN UnitSubTypeid IN (205) THEN 'Pumper Trailer'
+                WHEN UnitSubTypeid IN (15, 280) THEN 'B-train'
+                WHEN UnitSubTypeid IN (101, 61, 27) THEN 'Bulker Trailer'
+                WHEN UnitSubTypeid IN (62, 238, 71, 288, 291) THEN 'Pumper'
+                WHEN UnitSubTypeid IN (93, 94, 95) THEN 'Pickup'
+                ELSE 'NA'
+            END AS Category,
+            CASE
+                WHEN UnitSubTypeid IN (205) THEN 'SCMT'
+                WHEN UnitSubTypeid IN (238) THEN 'SCMS'
+                ELSE 'NA'
+            END AS Scmt_Scms,
+            effective_end_datetime
+        FROM
+        (
+            SELECT
+                id,
+                UnitNumber,
+                effective_end_datetime,
+                ServicePointid,
+                UnitSubTypeid,
+                ROW_NUMBER() OVER (PARTITION BY id ORDER BY version DESC) rn
+            FROM
+                dbo.TruckUnit
+            WHERE
+                UnitMainTypeid IN (1, 2, 3, 4, 5)
+                AND UnitNumber IS NOT NULL
+        ) u
+        WHERE
+            rn = 1
+    ) a
+    WHERE
+        Scmt_Scms IN ('SCMT', 'SCMS')
+),
+scheduled_crews AS
+(
+    SELECT
+        a.*
+    FROM
+    (
+        SELECT
+            id,
+            SanjelCrewid,
+            StartTime,
+            EndTime,
+            WorkingServicePointid,
+            ROW_NUMBER() OVER (PARTITION BY SanjelCrewName, StartTime, EndTime ORDER BY id DESC, version DESC) rn
+        FROM
+            dbo.SanjelCrewSchedule
+        WHERE
+            [Type] IN (1)
+            AND effective_end_datetime > GETDATE()
+    ) a
+    WHERE
+        rn = 1
+),
+scheduled_pumpers AS
+(
+    SELECT
+        s.id,
+        s.TruckUnitid,
+        s.TruckUnitName,
+        s.SanjelCrewid,
+        c.StartTime,
+        c.EndTime,
+        c.WorkingServicePointid,
+        c.id AS CrewScheduleId,
+        p.Scmt_Scms,
+        p.ServicePointid
+    FROM
+        scheduled_crews c
+        INNER JOIN dbo.SanjelCrewTruckUnitSection s ON s.SanjelCrewid = c.SanjelCrewid
+        INNER JOIN all_units p ON p.id = s.TruckUnitid AND p.Scmt_Scms IN ('SCMT', 'SCMS')
+    WHERE
+        s.effective_end_datetime > GETDATE()
+),
+inactive_units AS
+(
+    SELECT
+        SearchName COLLATE Latin1_General_CI_AS AS UnitNumber,
+        Condition,
+        ValidFromDateTime,
+        IIF(ValidToDateTime = CAST(GETDATE() AS date), '2099-12-31', ValidToDateTime) AS ValidToDateTime
+    FROM
+        SYN_DW_AX_AssetsHistoricalConditions
+    WHERE
+        Condition <> 'Active'
+),
+Dates AS
+(
+    SELECT *
+    FROM
+    (
+        SELECT TOP (DATEDIFF(day, '2022-10-01', '2029-12-31') + 1)
+               CAST(DATEADD(day, ROW_NUMBER() OVER (ORDER BY a.object_id) - 1, '2022-10-01') AS date) AS [Date]
+        FROM
+            sys.all_objects a
+            CROSS JOIN sys.all_objects b
+    ) a
+    WHERE
+        [Date] < (SELECT MAX(EndTime) FROM scheduled_pumpers)
+)
+
+INSERT INTO dbo.UnitCount
+(
+    entity_status,
+    owner_id,
+    name,
+    description,
+    ScmsCount,
+    ScmtCount,
+    UnitStatus,
+    WorkDate,
+    ServicePointid,
+    ServicePointName,
+    ServicePointDescription,
+    ServicePointSystemId
+)
+SELECT
+    -- entity_status
+    CAST(0 AS int) AS entity_status,
+    -- owner_id
+    CAST(0 AS int) AS owner_id,
+    -- name
+    CAST(NULL AS nvarchar(100)) AS name,
+    -- description
+    CAST(NULL AS nvarchar(500)) AS description,
+    -- ScmsCount (note: table has ScmsCount then ScmtCount)
+    CAST(ScmsCount AS int) AS ScmsCount,
+    -- ScmtCount
+    CAST(ScmtCount AS int) AS ScmtCount,
+    -- UnitStatus
+    CAST(UnitStatus AS int) AS UnitStatus,
+    -- WorkDate
+    CAST(WorkDate AS datetime) AS WorkDate,
+    -- ServicePointid
+    CAST(ServicePointId AS int) AS ServicePointid,
+    -- ServicePointName
+    CAST(ServicePointName AS nvarchar(100)) AS ServicePointName,
+    -- ServicePointDescription
+    CAST(NULL AS nvarchar(500)) AS ServicePointDescription,
+    -- ServicePointSystemId
+    CAST(0 AS int) AS ServicePointSystemId
+FROM
+(
+    SELECT
+        d.[Date] AS WorkDate,
+        dd.id AS ServicePointId,
+        dd.name AS ServicePointName,
+        SUM(IIF(au.Scmt_Scms = 'SCMT', 1, 0)) AS ScmtCount,
+        SUM(IIF(au.Scmt_Scms = 'SCMS', 1, 0)) AS ScmsCount,
+        1 AS UnitStatus
+    FROM
+        Dates d
+        JOIN service_points dd ON 1 = 1
+        LEFT JOIN all_units au 
+            ON au.ServicePointid = dd.id 
+           AND d.[Date] < au.effective_end_datetime
+        LEFT JOIN inactive_units ip 
+            ON ip.UnitNumber = au.UnitNumber 
+           AND d.[Date] >= ip.ValidFromDateTime 
+           AND d.[Date] <= ip.ValidToDateTime
+    WHERE
+        ip.UnitNumber IS NULL
+    GROUP BY
+        d.[Date],
+        dd.id,
+        dd.name
+
+    UNION
+
+    SELECT
+        d.[Date] AS WorkDate,
+        dd.id AS ServicePointId,
+        dd.name AS ServicePointName,
+        SUM(IIF(sp.Scmt_Scms = 'SCMT', 1, 0)) AS ScmtCount,
+        SUM(IIF(sp.Scmt_Scms = 'SCMS', 1, 0)) AS ScmsCount,
+        2 AS UnitStatus
+    FROM
+        Dates d
+        JOIN service_points dd ON 1 = 1
+        LEFT JOIN scheduled_pumpers sp 
+            ON sp.WorkingServicePointid = dd.id 
+           AND d.[Date] >= sp.StartTime 
+           AND d.[Date] <  sp.EndTime
+    GROUP BY
+        d.[Date],
+        dd.id,
+        dd.name
+) a;
+GO
+
+```
+
 </details>
 
 ### Mini project 5
@@ -68,7 +308,7 @@
   - Add ProgramUpdate and CallSheetUpdate flag to RigJob #136
 - **RigJob update logic migration** #135
   - Update RigJob PreJobTesting and Rig Locations sqlscript migration
- #139
+   #139
   - Set RigJob Listed db logic migration #140
 - **Add CallSheet update log in RigJob** #129
   - Save RigJob.ChangeLog when update Call Sheet to New Program Revision#137

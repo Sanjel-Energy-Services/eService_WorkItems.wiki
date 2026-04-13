@@ -41,6 +41,7 @@
   - Fix: Crew list should show only available crews when `Expected On Location Time` changes when Haul Blend in Bin[#837](https://github.com/Sanjel-Energy-Services/eServiceCloud/issues/837).
 
 - **Product Haul Data Migration [#346](https://github.com/Sanjel-Energy-Services/eService_WorkItems/issues/346)**
+    - `DRB: Performance Optimization`.
 </details>
 
 ### Mini project 5

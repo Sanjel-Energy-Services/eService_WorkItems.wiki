@@ -2,6 +2,12 @@
 ### Mini project 7
 
 <details><summary>Application Changes</summary>
+- Put mosquitto log in application logging folder
+ #19
+- Add IsNewAdded in BlendSection #46
+- Set and Sort CallSheet/Job BlendSection by EventNumber #148
+- Split hauls are not loaded to post job report properly #143
+- Call Sheet Update revision 4 times may set wrong IsActive flag #144
 
 </details>
 

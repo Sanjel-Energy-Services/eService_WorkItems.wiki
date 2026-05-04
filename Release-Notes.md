@@ -12,6 +12,13 @@
 
 - Call Sheet Update revision 4 times may set wrong IsActive flag #144
 
+```sql
+ALTER TABLE [PRG_BLEND_SCTNS] ADD [IS_NEW_ADDED] BIT DEFAULT 0;
+
+ALTER TABLE [PUMP_BLEND_SCTNS] ADD [IS_NEW_ADDED] BIT DEFAULT 0;
+
+ALTER TABLE [PSPT_BLEND_SCTNS] ADD [IS_NEW_ADDED] BIT DEFAULT 0;
+```
 
 </details>
 

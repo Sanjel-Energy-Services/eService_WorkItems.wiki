@@ -1,4 +1,4 @@
-## , 2026
+## 2026
 ### Mini project 7
 
 <details><summary>Application Changes</summary>

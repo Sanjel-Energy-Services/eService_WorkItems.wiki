@@ -1,4 +1,214 @@
 ## 2026
+
+### Mini project 8
+
+<details><summary>Application Changes</summary>
+- 
+
+```sql
+ALTER TABLE dbo.fld_JobTag
+ADD EstimatedRevenue FLOAT NULL,
+    CallSheetNumber INT NULL,
+    ProgramId NVARCHAR(255) NULL,
+    ProgramRevision INT NULL;
+
+ALTER TABLE dbo.fld_PostJobReport
+ADD AdditionalProducts NVARCHAR(1000) NULL,
+    HasAdditionalInformation INT NULL,
+    HasAdditionalProducts INT NULL,
+    HasMaintenanceNote INT NULL,
+    HasDirectionRevised INT NULL;
+
+UPDATE dbo.fld_PostJobReport
+SET HasDirectionRevised =
+    CASE IsDirectionRevised
+        WHEN 0 THEN 5
+        WHEN 1 THEN 4
+        ELSE NULL
+    END;
+
+UPDATE dbo.fld_PostJobReport
+SET CallSheetNumber = NULL
+WHERE LTRIM(RTRIM(CallSheetNumber)) = '';
+
+ALTER TABLE dbo.fld_PostJobReport
+ALTER COLUMN CallSheetNumber INT NULL;
+
+--ALTER TABLE dbo.fld_PostJobReport
+--DROP COLUMN IsDirectionRevised;
+GO
+```
+
+```sql
+CREATE TABLE [dbo].[fld_FluidReturnSection] (
+[id] int NOT NULL ,
+[system_id] int NOT NULL IDENTITY(1,1) PRIMARY KEY ,
+[version] int NULL ,
+[name] nvarchar(100) NULL ,
+[description] nvarchar(500) NULL ,
+[entity_status] int NULL ,
+[owner_id] int NULL ,
+[modified_user_id] int NULL ,
+[modified_user_name] nvarchar(255) NULL ,
+[modified_datetime] datetime2(7) NULL ,
+[operation_type] int NULL ,
+[effective_start_datetime] datetime2(7) NULL ,
+[effective_end_datetime] datetime2(7) NULL ,
+[FluidReturnTypeid] int NULL ,
+[FluidReturnTypeName] nvarchar(100) NULL ,
+[FluidReturnTypeDescription] nvarchar(500) NULL ,
+[FluidReturnTypeSystemId] int NOT NULL ,
+[ServiceReportid] int NULL ,
+[ServiceReportName] nvarchar(100) NULL ,
+[ServiceReportDescription] nvarchar(500) NULL ,
+[ServiceReportSystemId] int NOT NULL ,
+[IntervalNumber] int NULL ,
+[IntervalName] nvarchar(255) NULL ,
+[IsFluidReturn] int NULL ,
+[FluidReturnVolume] float NULL ,
+[FluidReturnTemperature] float NULL ,
+[FluidReturnDensity] float NULL
+)
+GO
+
+CREATE TABLE [dbo].[fld_HSEInformation] (
+[id] int NOT NULL ,
+[system_id] int NOT NULL IDENTITY(1,1) PRIMARY KEY ,
+[version] int NULL ,
+[name] nvarchar(100) NULL ,
+[description] nvarchar(500) NULL ,
+[entity_status] int NULL ,
+[owner_id] int NULL ,
+[modified_user_id] int NULL ,
+[modified_user_name] nvarchar(255) NULL ,
+[modified_datetime] datetime2(7) NULL ,
+[operation_type] int NULL ,
+[effective_start_datetime] datetime2(7) NULL ,
+[effective_end_datetime] datetime2(7) NULL ,
+[QualityObservationTypeid] int NULL ,
+[QualityObservationTypeName] nvarchar(100) NULL ,
+[QualityObservationTypeDescription] nvarchar(500) NULL ,
+[QualityObservationTypeSystemId] int NOT NULL ,
+[ServiceReportid] int NULL ,
+[ServiceReportName] nvarchar(100) NULL ,
+[ServiceReportDescription] nvarchar(500) NULL ,
+[ServiceReportSystemId] int NOT NULL ,
+[IncidentsOnThisJob] int NULL ,
+[WasJobDelayByCustomer] int NULL ,
+[WasThereAnyQualityObservations] int NULL ,
+[NumbersOfDelayHoursByCustomer] float NULL ,
+[CommentForDelayByCustomer] nvarchar(255) NULL ,
+[CommentForIncidentOnThisJob] nvarchar(255) NULL ,
+[QualityObservationDetails] nvarchar(255) NULL
+)
+GO
+
+CREATE TABLE [dbo].[fld_ServiceReport] (
+[id] int NOT NULL ,
+[system_id] int NOT NULL IDENTITY(1,1) PRIMARY KEY ,
+[version] int NULL ,
+[name] nvarchar(100) NULL ,
+[description] nvarchar(500) NULL ,
+[entity_status] int NULL ,
+[owner_id] int NULL ,
+[modified_user_id] int NULL ,
+[modified_user_name] nvarchar(255) NULL ,
+[modified_datetime] datetime2(7) NULL ,
+[operation_type] int NULL ,
+[effective_start_datetime] datetime2(7) NULL ,
+[effective_end_datetime] datetime2(7) NULL ,
+[JobNumber] nvarchar(255) NULL ,
+[JobUniqueId] nvarchar(255) NULL ,
+[DidFloatHold] int NULL ,
+[IsFDASFunction] int NULL ,
+[FDASFailReason] nvarchar(255) NULL
+)
+GO
+
+CREATE TABLE [dbo].[fld_UnitSection] (
+[id] int NOT NULL ,
+[system_id] int NOT NULL IDENTITY(1,1) PRIMARY KEY ,
+[version] int NULL ,
+[name] nvarchar(100) NULL ,
+[description] nvarchar(500) NULL ,
+[entity_status] int NULL ,
+[owner_id] int NULL ,
+[modified_user_id] int NULL ,
+[modified_user_name] nvarchar(255) NULL ,
+[modified_datetime] datetime2(7) NULL ,
+[operation_type] int NULL ,
+[effective_start_datetime] datetime2(7) NULL ,
+[effective_end_datetime] datetime2(7) NULL ,
+[ServiceReportid] int NULL ,
+[ServiceReportName] nvarchar(100) NULL ,
+[ServiceReportDescription] nvarchar(500) NULL ,
+[ServiceReportSystemId] int NOT NULL ,
+[TractorUnitid] int NULL ,
+[TractorUnitName] nvarchar(100) NULL ,
+[TractorUnitDescription] nvarchar(500) NULL ,
+[TractorUnitSystemId] int NOT NULL ,
+[TruckUnitid] int NULL ,
+[TruckUnitName] nvarchar(100) NULL ,
+[TruckUnitDescription] nvarchar(500) NULL ,
+[TruckUnitSystemId] int NOT NULL
+)
+GO
+
+CREATE TABLE [dbo].[fld_HSEIncidentDetailsServiceSection] (
+[id] int NOT NULL ,
+[system_id] int NOT NULL IDENTITY(1,1) PRIMARY KEY ,
+[version] int NULL ,
+[name] nvarchar(100) NULL ,
+[description] nvarchar(500) NULL ,
+[entity_status] int NULL ,
+[owner_id] int NULL ,
+[modified_user_id] int NULL ,
+[modified_user_name] nvarchar(255) NULL ,
+[modified_datetime] datetime2(7) NULL ,
+[operation_type] int NULL ,
+[effective_start_datetime] datetime2(7) NULL ,
+[effective_end_datetime] datetime2(7) NULL ,
+[HSEInformationid] int NULL ,
+[HSEInformationName] nvarchar(100) NULL ,
+[HSEInformationDescription] nvarchar(500) NULL ,
+[HSEInformationSystemId] int NOT NULL ,
+[IncidentTypeid] int NULL ,
+[IncidentTypeName] nvarchar(100) NULL ,
+[IncidentTypeDescription] nvarchar(500) NULL ,
+[IncidentTypeSystemId] int NOT NULL ,
+[PerformanceMetricid] int NULL ,
+[PerformanceMetricName] nvarchar(100) NULL ,
+[PerformanceMetricDescription] nvarchar(500) NULL ,
+[PerformanceMetricSystemId] int NOT NULL ,
+[PotentialSeverityid] int NULL ,
+[PotentialSeverityName] nvarchar(100) NULL ,
+[PotentialSeverityDescription] nvarchar(500) NULL ,
+[PotentialSeveritySystemId] int NOT NULL ,
+[PrimaryIncidentid] int NULL ,
+[PrimaryIncidentName] nvarchar(100) NULL ,
+[PrimaryIncidentDescription] nvarchar(500) NULL ,
+[PrimaryIncidentSystemId] int NOT NULL ,
+[PrimaryUnitNumberid] int NULL ,
+[PrimaryUnitNumberName] nvarchar(100) NULL ,
+[PrimaryUnitNumberDescription] nvarchar(500) NULL ,
+[PrimaryUnitNumberSystemId] int NOT NULL ,
+[SeverityMatrixTypeid] int NULL ,
+[SeverityMatrixTypeName] nvarchar(100) NULL ,
+[SeverityMatrixTypeDescription] nvarchar(500) NULL ,
+[SeverityMatrixTypeSystemId] int NOT NULL ,
+[ClientReactionAdviceNotification] nvarchar(255) NULL ,
+[NonProductiveTime] int NULL ,
+[EventsLeadingUpToIncident] nvarchar(255) NULL ,
+[ImmediateActionsTaken] nvarchar(255) NULL ,
+[DetailedIncidentDescription] nvarchar(255) NULL ,
+[BriefIncidentDescription] nvarchar(255) NULL ,
+[TimeOfOccurrence] datetime2(7) NULL
+)
+GO
+```
+
+</details>
+
 ### Mini project 7
 
 <details><summary>Application Changes</summary>

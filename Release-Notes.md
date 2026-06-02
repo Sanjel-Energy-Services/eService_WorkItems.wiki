@@ -46,7 +46,7 @@ ADD EstimatedRevenue FLOAT NULL,
     ProgramId NVARCHAR(255) NULL,
     ProgramRevision INT NULL;
 
-ALTER TABLE dbo.fld_PostJobReport
+ALTER TABLE dbo.PostJobReport
 ADD AdditionalProducts NVARCHAR(1000) NULL,
     HasAdditionalInformation INT NULL,
     HasAdditionalProducts INT NULL,
@@ -54,7 +54,7 @@ ADD AdditionalProducts NVARCHAR(1000) NULL,
     HasDirectionRevised INT NULL,
     Status INT NULL;
 
-UPDATE dbo.fld_PostJobReport
+UPDATE dbo.PostJobReport
 SET HasDirectionRevised =
     CASE IsDirectionRevised
         WHEN 0 THEN 5
@@ -62,14 +62,13 @@ SET HasDirectionRevised =
         ELSE NULL
     END;
 
-UPDATE dbo.fld_PostJobReport
+UPDATE dbo.PostJobReport
 SET CallSheetNumber = NULL
 WHERE LTRIM(RTRIM(CallSheetNumber)) = '';
-
-ALTER TABLE dbo.fld_PostJobReport
+ALTER TABLE dbo.PostJobReport
 ALTER COLUMN CallSheetNumber INT NULL;
 
---ALTER TABLE dbo.fld_PostJobReport
+--ALTER TABLE dbo.PostJobReport
 --DROP COLUMN IsDirectionRevised;
 GO
 ```

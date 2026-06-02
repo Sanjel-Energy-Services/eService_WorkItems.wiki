@@ -3,7 +3,30 @@
 ### Mini project 8
 
 <details><summary>Application Changes</summary>
-- 
+
+### Post Job - Enhancements
+
+ - **eServiceExpress:** Add Benchmark JobTag [#151](https://github.com/Sanjel-Energy-Services/eServiceExpress/issues/151)
+
+
+ - Add Post Job Report attachment
+    - **eServiceExpress:** Add Post Job Report Printing [#461](https://github.com/Sanjel-Energy-Services/eService_WorkItems/issues/461)
+    - **SanjelEService:** Auto attach PostJobReport PDF on Job Send [#156](https://github.com/Sanjel-Energy-Services/SanjelEService/issues/156)
+    - **SanjelEService:** Combining Job Post Job Reports and Charts [#158](https://github.com/Sanjel-Energy-Services/eServiceExpress/issues/158)
+   
+   
+ - Add validations in Post Job
+   - **SanjelEService:** Add validation of Post Job report for job complete and ready on Job Save. [#155](https://github.com/Sanjel-Energy-Services/SanjelEService/issues/155)
+    - **SanjelEService:** Set PostJobReport status(InProgress/Ready) on Save Job [#473](https://github.com/Sanjel-Energy-Services/eService_WorkItems/issues/473)
+    - **eServiceExpress:** Update PostJob page for Notes/Comments and validation [#156](https://github.com/Sanjel-Energy-Services/eServiceExpress/issues/156)
+
+ - PostJobReport Data sync to Server(Update SanjelMessaging)
+    - **SanjelMessaging:** Update SanjelData SanjelLibrary version(Only ExpressMessaging_Server need to deploy).
+
+### Architect Enhancement
+ - **eServiceMDM:** Create SanjelData Model for Service Report [#459](https://github.com/Sanjel-Energy-Services/eService_WorkItems/issues/459)
+ - **eServiceExpress:** Build up the SanjelData and eService mapping layer to allow eServiceExpress to access eService data. for migirating eService Model to SanjelData [#146](https://github.com/Sanjel-Energy-Services/eServiceExpress/issues/146)
+
 
 > Database change
 ```sql

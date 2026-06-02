@@ -51,7 +51,8 @@ ADD AdditionalProducts NVARCHAR(1000) NULL,
     HasAdditionalInformation INT NULL,
     HasAdditionalProducts INT NULL,
     HasMaintenanceNote INT NULL,
-    HasDirectionRevised INT NULL;
+    HasDirectionRevised INT NULL,
+    Status INT NULL;
 
 UPDATE dbo.fld_PostJobReport
 SET HasDirectionRevised =

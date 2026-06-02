@@ -5,7 +5,18 @@
 <details><summary>Application Changes</summary>
 - 
 
+> Database change
 ```sql
+--eService6
+INSERT INTO [dbo].[TYPE_VALUES_ConvertedToView] ([ID], [TYPE_INDEX], [TYPE_ID], [DESCRIPTION], [STATUS], [VERSION], [LAST_MODIFIED_USER_ID], [LAST_MODIFIED_USER_NAME], [LAST_MODIFIED_DATE_TIME], [LAST_OPERATION_TYPE], [EFFECTIVE_START_DATE_TIME], [EFFECTIVE_END_DATE_TIME]) 
+VALUES (
+    (SELECT ISNULL(MAX([ID]), 0) + 1 FROM [dbo].[TYPE_VALUES]),
+    '10', '10', N'PostJobReport', NULL, '1', '1002348', N'bela', GETDATE(), '1', GETDATE(), '9999-12-31 23:59:59.0000000'
+);
+```
+
+```sql
+--SanjelData
 ALTER TABLE dbo.fld_JobTag
 ADD EstimatedRevenue FLOAT NULL,
     CallSheetNumber INT NULL,
@@ -40,6 +51,7 @@ GO
 ```
 
 ```sql
+--SanjelData
 CREATE TABLE [dbo].[fld_FluidReturnSection] (
 [id] int NOT NULL ,
 [system_id] int NOT NULL IDENTITY(1,1) PRIMARY KEY ,

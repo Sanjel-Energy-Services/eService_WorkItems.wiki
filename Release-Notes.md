@@ -80,66 +80,6 @@ GO
 
 ```sql
 --SanjelData
-CREATE TABLE [dbo].[fld_FluidReturnSection] (
-[id] int NOT NULL ,
-[system_id] int NOT NULL IDENTITY(1,1) PRIMARY KEY ,
-[version] int NULL ,
-[name] nvarchar(100) NULL ,
-[description] nvarchar(500) NULL ,
-[entity_status] int NULL ,
-[owner_id] int NULL ,
-[modified_user_id] int NULL ,
-[modified_user_name] nvarchar(255) NULL ,
-[modified_datetime] datetime2(7) NULL ,
-[operation_type] int NULL ,
-[effective_start_datetime] datetime2(7) NULL ,
-[effective_end_datetime] datetime2(7) NULL ,
-[FluidReturnType] int NULL ,
-[ServiceReportid] int NULL ,
-[ServiceReportName] nvarchar(100) NULL ,
-[ServiceReportDescription] nvarchar(500) NULL ,
-[ServiceReportSystemId] int NOT NULL ,
-[IntervalNumber] int NULL ,
-[IntervalName] nvarchar(255) NULL ,
-[IsFluidReturn] int NULL ,
-[FluidReturnVolume] float NULL ,
-[FluidReturnTemperature] float NULL ,
-[FluidReturnDensity] float NULL
-)
-GO
-
-CREATE TABLE [dbo].[fld_HSEInformation] (
-[id] int NOT NULL ,
-[system_id] int NOT NULL IDENTITY(1,1) PRIMARY KEY ,
-[version] int NULL ,
-[name] nvarchar(100) NULL ,
-[description] nvarchar(500) NULL ,
-[entity_status] int NULL ,
-[owner_id] int NULL ,
-[modified_user_id] int NULL ,
-[modified_user_name] nvarchar(255) NULL ,
-[modified_datetime] datetime2(7) NULL ,
-[operation_type] int NULL ,
-[effective_start_datetime] datetime2(7) NULL ,
-[effective_end_datetime] datetime2(7) NULL ,
-[QualityObservationTypeid] int NULL ,
-[QualityObservationTypeName] nvarchar(100) NULL ,
-[QualityObservationTypeDescription] nvarchar(500) NULL ,
-[QualityObservationTypeSystemId] int NOT NULL ,
-[ServiceReportid] int NULL ,
-[ServiceReportName] nvarchar(100) NULL ,
-[ServiceReportDescription] nvarchar(500) NULL ,
-[ServiceReportSystemId] int NOT NULL ,
-[IncidentsOnThisJob] int NULL ,
-[WasJobDelayByCustomer] int NULL ,
-[WasThereAnyQualityObservations] int NULL ,
-[NumbersOfDelayHoursByCustomer] float NULL ,
-[CommentForDelayByCustomer] nvarchar(255) NULL ,
-[CommentForIncidentOnThisJob] nvarchar(255) NULL ,
-[QualityObservationDetails] nvarchar(255) NULL
-)
-GO
-
 CREATE TABLE [dbo].[fld_ServiceReport] (
 [id] int NOT NULL ,
 [system_id] int NOT NULL IDENTITY(1,1) PRIMARY KEY ,
@@ -162,7 +102,7 @@ CREATE TABLE [dbo].[fld_ServiceReport] (
 )
 GO
 
-CREATE TABLE [dbo].[fld_UnitSection] (
+CREATE TABLE [dbo].[fld_HSEInformation] (
 [id] int NOT NULL ,
 [system_id] int NOT NULL IDENTITY(1,1) PRIMARY KEY ,
 [version] int NULL ,
@@ -176,20 +116,24 @@ CREATE TABLE [dbo].[fld_UnitSection] (
 [operation_type] int NULL ,
 [effective_start_datetime] datetime2(7) NULL ,
 [effective_end_datetime] datetime2(7) NULL ,
+[QualityObservationTypeid] int NULL ,
+[QualityObservationTypeSystemId] int NOT NULL ,
+[QualityObservationTypeName] nvarchar(100) NULL ,
+[QualityObservationTypeDescription] nvarchar(500) NULL ,
 [ServiceReportid] int NULL ,
+[ServiceReportSystemId] int NOT NULL ,
 [ServiceReportName] nvarchar(100) NULL ,
 [ServiceReportDescription] nvarchar(500) NULL ,
-[ServiceReportSystemId] int NOT NULL ,
-[TractorUnitid] int NULL ,
-[TractorUnitName] nvarchar(100) NULL ,
-[TractorUnitDescription] nvarchar(500) NULL ,
-[TractorUnitSystemId] int NOT NULL ,
-[TruckUnitid] int NULL ,
-[TruckUnitName] nvarchar(100) NULL ,
-[TruckUnitDescription] nvarchar(500) NULL ,
-[TruckUnitSystemId] int NOT NULL
+[IncidentsOnThisJob] int NULL ,
+[WasJobDelayByCustomer] int NULL ,
+[WasThereAnyQualityObservations] int NULL ,
+[NumbersOfDelayHoursByCustomer] float NULL ,
+[CommentForDelayByCustomer] nvarchar(255) NULL ,
+[CommentForIncidentOnThisJob] nvarchar(255) NULL ,
+[QualityObservationDetails] nvarchar(255) NULL
 )
 GO
+
 
 CREATE TABLE [dbo].[fld_HSEIncidentDetailsServiceSection] (
 [id] int NOT NULL ,
@@ -206,33 +150,33 @@ CREATE TABLE [dbo].[fld_HSEIncidentDetailsServiceSection] (
 [effective_start_datetime] datetime2(7) NULL ,
 [effective_end_datetime] datetime2(7) NULL ,
 [HSEInformationid] int NULL ,
+[HSEInformationSystemId] int NOT NULL ,
 [HSEInformationName] nvarchar(100) NULL ,
 [HSEInformationDescription] nvarchar(500) NULL ,
-[HSEInformationSystemId] int NOT NULL ,
 [IncidentTypeid] int NULL ,
+[IncidentTypeSystemId] int NOT NULL ,
 [IncidentTypeName] nvarchar(100) NULL ,
 [IncidentTypeDescription] nvarchar(500) NULL ,
-[IncidentTypeSystemId] int NOT NULL ,
 [PerformanceMetricid] int NULL ,
+[PerformanceMetricSystemId] int NOT NULL ,
 [PerformanceMetricName] nvarchar(100) NULL ,
 [PerformanceMetricDescription] nvarchar(500) NULL ,
-[PerformanceMetricSystemId] int NOT NULL ,
 [PotentialSeverityid] int NULL ,
+[PotentialSeveritySystemId] int NOT NULL ,
 [PotentialSeverityName] nvarchar(100) NULL ,
 [PotentialSeverityDescription] nvarchar(500) NULL ,
-[PotentialSeveritySystemId] int NOT NULL ,
 [PrimaryIncidentid] int NULL ,
+[PrimaryIncidentSystemId] int NOT NULL ,
 [PrimaryIncidentName] nvarchar(100) NULL ,
 [PrimaryIncidentDescription] nvarchar(500) NULL ,
-[PrimaryIncidentSystemId] int NOT NULL ,
 [PrimaryUnitNumberid] int NULL ,
+[PrimaryUnitNumberSystemId] int NOT NULL ,
 [PrimaryUnitNumberName] nvarchar(100) NULL ,
 [PrimaryUnitNumberDescription] nvarchar(500) NULL ,
-[PrimaryUnitNumberSystemId] int NOT NULL ,
 [SeverityMatrixTypeid] int NULL ,
+[SeverityMatrixTypeSystemId] int NOT NULL ,
 [SeverityMatrixTypeName] nvarchar(100) NULL ,
 [SeverityMatrixTypeDescription] nvarchar(500) NULL ,
-[SeverityMatrixTypeSystemId] int NOT NULL ,
 [ClientReactionAdviceNotification] nvarchar(255) NULL ,
 [NonProductiveTime] int NULL ,
 [EventsLeadingUpToIncident] nvarchar(255) NULL ,
@@ -242,6 +186,66 @@ CREATE TABLE [dbo].[fld_HSEIncidentDetailsServiceSection] (
 [TimeOfOccurrence] datetime2(7) NULL
 )
 GO
+
+
+CREATE TABLE [dbo].[fld_FluidReturnSection] (
+[id] int NOT NULL ,
+[system_id] int NOT NULL IDENTITY(1,1) PRIMARY KEY ,
+[version] int NULL ,
+[name] nvarchar(100) NULL ,
+[description] nvarchar(500) NULL ,
+[entity_status] int NULL ,
+[owner_id] int NULL ,
+[modified_user_id] int NULL ,
+[modified_user_name] nvarchar(255) NULL ,
+[modified_datetime] datetime2(7) NULL ,
+[operation_type] int NULL ,
+[effective_start_datetime] datetime2(7) NULL ,
+[effective_end_datetime] datetime2(7) NULL ,
+[FluidReturnType] int NULL ,
+[ServiceReportid] int NULL ,
+[ServiceReportSystemId] int NOT NULL ,
+[ServiceReportName] nvarchar(100) NULL ,
+[ServiceReportDescription] nvarchar(500) NULL ,
+[IntervalNumber] int NULL ,
+[IntervalName] nvarchar(255) NULL ,
+[IsFluidReturn] int NULL ,
+[FluidReturnVolume] float NULL ,
+[FluidReturnTemperature] float NULL ,
+[FluidReturnDensity] float NULL
+)
+GO
+
+
+CREATE TABLE [dbo].[fld_UnitSection] (
+[id] int NOT NULL ,
+[system_id] int NOT NULL IDENTITY(1,1) PRIMARY KEY ,
+[version] int NULL ,
+[name] nvarchar(100) NULL ,
+[description] nvarchar(500) NULL ,
+[entity_status] int NULL ,
+[owner_id] int NULL ,
+[modified_user_id] int NULL ,
+[modified_user_name] nvarchar(255) NULL ,
+[modified_datetime] datetime2(7) NULL ,
+[operation_type] int NULL ,
+[effective_start_datetime] datetime2(7) NULL ,
+[effective_end_datetime] datetime2(7) NULL ,
+[ServiceReportid] int NULL ,
+[ServiceReportSystemId] int NOT NULL ,
+[ServiceReportName] nvarchar(100) NULL ,
+[ServiceReportDescription] nvarchar(500) NULL ,
+[TractorUnitid] int NULL ,
+[TractorUnitSystemId] int NOT NULL ,
+[TractorUnitName] nvarchar(100) NULL ,
+[TractorUnitDescription] nvarchar(500) NULL ,
+[TruckUnitid] int NULL,
+[TruckUnitSystemId] int NOT NULL ,
+[TruckUnitName] nvarchar(100) NULL ,
+[TruckUnitDescription] nvarchar(500) NULL 
+)
+GO
+
 ```
 
 </details>

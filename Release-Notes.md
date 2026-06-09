@@ -23,6 +23,8 @@
  - PostJobReport Data sync to Server(Update SanjelMessaging)
     - **SanjelMessaging:** Update SanjelData SanjelLibrary version(Only ExpressMessaging_Server need to deploy).
 
+  - **SanjelEService:** Add Step footer to service ticket/service report print out [#169](https://github.com/Sanjel-Energy-Services/SanjelEService/issues/169)
+
 ### Architect Enhancement
  - **eServiceMDM:** Create SanjelData Model for Service Report [#459](https://github.com/Sanjel-Energy-Services/eService_WorkItems/issues/459)
  - **eServiceExpress:** Build up the SanjelData and eService mapping layer to allow eServiceExpress to access eService data. for migirating eService Model to SanjelData [#146](https://github.com/Sanjel-Energy-Services/eServiceExpress/issues/146)

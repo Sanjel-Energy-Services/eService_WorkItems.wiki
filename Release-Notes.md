@@ -886,7 +886,6 @@ GO
 - Fix Issue of Missing Pod Capacity Value when Assign Bin #593
 
 
-</details>
 
 ```sql
   
@@ -988,3 +987,6 @@ GO
 
 
 ```
+
+
+</details>

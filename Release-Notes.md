@@ -1,5 +1,255 @@
 ## 2026
 
+
+### Mini project 9
+
+<details><summary>Application Changes</summary>
+
+### [Flush Enhancement](https://github.com/Sanjel-Energy-Services/eService_WorkItems/issues/494)
+
+
+> Database change
+```sql
+--eService6
+
+
+ALTER TABLE dbo.PRG_BLEND_SCTNS
+	ADD PLUG_TYPE_ID INT NULL,
+		PLUG_TYPE_NAME NVARCHAR(255) NULL;
+GO
+
+ALTER TABLE dbo.PUMP_BLEND_SCTNS
+	ADD PLUG_TYPE_ID INT NULL,
+		PLUG_TYPE_NAME NVARCHAR(255) NULL;
+GO
+
+ALTER TABLE dbo.PSPT_BLEND_SCTNS
+	ADD PLUG_TYPE_ID INT NULL,
+		PLUG_TYPE_NAME NVARCHAR(255) NULL;
+GO
+
+
+```
+
+```sql
+--SanjelData
+
+--Create PlugType Table & Insert PlugType Data
+
+CREATE TABLE [dbo].[PlugType] (
+    [id] int NOT NULL,
+    [system_id] int NOT NULL IDENTITY(1,1) PRIMARY KEY,
+    [version] int NULL,
+    [owner_id] int NULL,
+    [name] nvarchar(100) NULL,
+    [description] nvarchar(500) NULL,
+    [entity_status] int NULL,
+    [operation_type] int NULL,
+    [modified_user_id] int NULL,
+    [modified_user_name] nvarchar(255) NULL,
+    [modified_datetime] datetime2(7) NULL,
+    [effective_start_datetime] datetime2(7) NULL,
+    [effective_end_datetime] datetime2(7) NULL
+)
+
+-- Step 1: Enable IDENTITY_INSERT for the PlugType table
+SET IDENTITY_INSERT [dbo].[PlugType] ON;
+
+-- Step 2: Insert data into the PlugType table (reflecting the new column order)
+INSERT INTO [dbo].[PlugType] (
+    [id],
+    [system_id],
+    [version],
+    [owner_id],
+    [name],
+    [description],
+    [entity_status],
+    [operation_type],
+    [modified_user_id],
+    [modified_user_name],
+    [modified_datetime],
+    [effective_start_datetime],
+    [effective_end_datetime]
+)
+VALUES 
+(1, 1, 1, NULL, N'', N'', 0, 1, '1002348', N'bela', GETDATE(), GETDATE(), '9999-12-31 23:59:59.0000000'),
+(2, 2, 1, NULL, N'Abandonment', N'Abandonment', 0, 1, '1002348', N'bela', GETDATE(), GETDATE(), '9999-12-31 23:59:59.0000000'),
+(3, 3, 1, NULL, N'Whipstock', N'Whipstock', 0, 1, '1002348', N'bela', GETDATE(), GETDATE(), '9999-12-31 23:59:59.0000000'),
+(4, 4, 1, NULL, N'Loss Circulation', N'Loss Circulation', 0, 1, '1002348', N'bela', GETDATE(), GETDATE(), '9999-12-31 23:59:59.0000000'),
+(5, 5, 1, NULL, N'Well Stability', N'Well Stability', 0, 1, '1002348', N'bela', GETDATE(), GETDATE(), '9999-12-31 23:59:59.0000000');
+
+-- Step 3: Disable IDENTITY_INSERT for the PlugType table
+SET IDENTITY_INSERT [dbo].[PlugType] OFF;
+GO
+
+
+--Alter ProductHaulLoad Table
+ALTER TABLE [ProductHaulLoad] ADD [PlugTypeId] INT;
+ALTER TABLE [ProductHaulLoad] ADD [PlugTypeSystemId] INT;
+ALTER TABLE [ProductHaulLoad] ADD [PlugTypeName] NVARCHAR(255);
+ALTER TABLE [ProductHaulLoad] ADD [PlugTypeDescription] NVARCHAR(500);
+GO
+
+--Alter TestIterationBlendSection Table
+ALTER TABLE [sld_TestIterationBlendSection] ADD [PlugTypeId] INT;
+ALTER TABLE [sld_TestIterationBlendSection] ADD [PlugTypeSystemId] INT;
+ALTER TABLE [sld_TestIterationBlendSection] ADD [PlugTypeName] NVARCHAR(255);
+ALTER TABLE [sld_TestIterationBlendSection] ADD [PlugTypeDescription] NVARCHAR(500);
+GO
+
+
+
+--Update CallSheetBlendSection View
+
+IF EXISTS (SELECT 1 FROM sys.objects WHERE object_id = OBJECT_ID(N'dbo.CallSheetBlendSection') AND type = 'U')
+BEGIN
+    DROP TABLE dbo.CallSheetBlendSection;
+END;
+
+IF NOT EXISTS ( SELECT 1 FROM sys.synonyms WHERE name = 'SYN_ES_PUMP_BLEND_SCTNS' )
+BEGIN
+    CREATE SYNONYM [SYN_ES_PUMP_BLEND_SCTNS] FOR [eservice6].[dbo].[PUMP_BLEND_SCTNS];
+END;
+
+GO
+CREATE OR ALTER VIEW [dbo].[CallSheetBlendSection]
+with view_metadata
+AS
+select 
+	PBD.id as Id,
+    cast(0 as int) as entity_status,
+    cast(PBD.ROOT_ID as int) as owner_id,
+    cast(null as varchar(100)) as name,
+    cast(null as varchar(500)) as description,
+	cast(BAMU.id as int) as BlendAmountUnitid,
+	cast(BAMU.name as varchar(100)) as BlendAmountUnitName,
+	cast(BAMU.description as varchar(500)) as BlendAmountUnitDescription,
+	cast(BAMU.system_id as int) as BlendAmountUnitSystemId,
+	cast(PBD.BLEND_CATEGORY_ID as int) as BlendCategoryid,
+	cast(PBD.BLEND_CATEGORY_NAME as varchar(100)) as BlendCategoryName,
+	cast(PBD.BLEND_CATEGORY_NAME as varchar(100)) as BlendCategoryDescription,
+	cast(0 as int) as BlendCategorySystemId,
+	cast(PBD.BLEND_FLUID_TYPE_ID as int) as BlendFluidTypeid,
+	cast(PBD.BLEND_FLUID_TYPE_NAME as varchar(100)) as BlendFluidTypeName,
+	cast(null as varchar(500)) as BlendFluidTypeDescription,
+	cast(0 as int) as BlendFluidTypeSystemId,
+	cast(PBD.ROOT_ID as int) as CallSheetid,
+	cast(CS.CallSheetNumber as varchar(100)) as CallSheetName,
+	cast(null as varchar(500)) as CallSheetDescription,
+	cast(PBD.EVENT_NUMBER as int) as EventNumber,
+	cast(PBD.NEED_FIELD_TESTING as bit) as IsNeedFieldTesting,
+	cast(PBD.IS_NEED_HUAL as bit) as IsNeedHaul,
+	cast(PBD.PILOT_TEST_ID as varchar(100)) as PilotTestId,
+	cast(PBD.PILOT_TEST_ITERATION as int) as PilotTestIteration,
+	cast(PBD.QUANTITY as float) as Quantity,
+	cast(PBD.BLEND_HAULED_ON as varchar(100)) as BlendHaulOn,
+	cast(PBD.DENSITY as float) as Density,
+	cast(PBD.INTERVAL as int) as Interval,
+	cast(PBD.IS_CLIENT_APPROVAL_REQUIRED as bit) as IsClientApprovalRequired,
+	cast(PBD.ORIGINAL_QUANTITY as float) as OriginalQuantity,
+	cast(PBD.MIX_WATER_REQUIREMENT as float) as MixWaterRequirement,
+	cast(PBD.YIELD as float) as Yield,
+	cast(PBD.SACK_WEIGHT as float) as SackWeight,
+	cast(PBD.PROGRAM_ID as varchar(20)) as ProgramId,
+	cast(PBD.REVISION as int) as Revision,
+	cast(PBD.IS_ACTIVE as bit) as IsActive,
+	cast(PBD.BLEND_INDEX as int) as BlendIndex,
+	cast(PBD.REF_BLEND_SECTION_ID as int) as RefBlendSectionId,
+	--cast(PBD.PLUG_TYPE_ID as int) as PlugTypeId,
+	--cast(PBD.PLUG_TYPE_ID as int) as PlugTypeSystemId,
+	----cast(0 as int) as PlugTypeSystemId,
+	--cast(PBD.PLUG_TYPE_NAME as varchar(255)) as PlugTypeName,
+	--cast(PBD.PLUG_TYPE_NAME as varchar(500)) as PlugTypeDescription
+	cast(PBD.PLUG_TYPE_ID as int) as PlugTypeId,
+	cast(PT.system_id as int) as PlugTypeSystemId,
+	cast(PT.name as varchar(100)) as PlugTypeName,
+	cast(PT.description as varchar(500)) as PlugTypeDescription
+from SYN_ES_PUMP_BLEND_SCTNS PBD 
+Join BlendAdditiveMeasureUnit BAMU on PBD.BLEND_AMOUNT_UNIT_ABBR = BAMU.Abbreviation and BAMU.effective_end_datetime > GETDATE()
+Join PlugType PT on PBD.PLUG_TYPE_ID = PT.ID and PT.effective_end_datetime > GETDATE()
+Join CallSheet CS on PBD.ROOT_ID = CS.ID
+GO
+
+--Update JobDesignBlendSection View
+
+IF EXISTS (SELECT 1 FROM sys.objects WHERE object_id = OBJECT_ID(N'dbo.JobDesignBlendSection') AND type = 'U')
+BEGIN
+    DROP TABLE dbo.JobDesignBlendSection;
+END;
+
+IF NOT EXISTS ( SELECT 1 FROM sys.synonyms WHERE name = 'SYN_ES_PRG_BLEND_SCTNS' )
+BEGIN
+    CREATE SYNONYM [SYN_ES_PRG_BLEND_SCTNS] FOR [eservice6].[dbo].[PRG_BLEND_SCTNS];
+END;
+
+GO	
+CREATE OR ALTER VIEW [dbo].[JobDesignBlendSection]
+with view_metadata
+AS
+select 
+	PBD.id as Id,
+    cast(0 as int) as entity_status,
+	cast(PBD.PARENT_ID as int) as owner_id,
+    cast(null as varchar(100)) as name,
+    cast(null as varchar(500)) as description,
+	cast(BAMU.id as int) as BlendAmountUnitid,
+	cast(BAMU.name as varchar(100)) as BlendAmountUnitName,
+	cast(BAMU.description as varchar(500)) as BlendAmountUnitDescription,
+	cast(BAMU.system_id as int) as BlendAmountUnitSystemId,
+	cast(PBD.BLEND_CATEGORY_ID as int) as BlendCategoryid,
+	cast(PBD.BLEND_CATEGORY_NAME as varchar(100)) as BlendCategoryName,
+	cast(PBD.BLEND_CATEGORY_NAME as varchar(100)) as BlendCategoryDescription,
+	cast(0 as int) as BlendCategorySystemId,
+	cast(PBD.BLEND_FLUID_TYPE_ID as int) as BlendFluidTypeid,
+	cast(PBD.BLEND_FLUID_TYPE_NAME as varchar(100)) as BlendFluidTypeName,
+	cast(null as varchar(500)) as BlendFluidTypeDescription,
+	cast(0 as int) as BlendFluidTypeSystemId,
+	cast(PBD.PARENT_ID as int) as JobDesignPumpingJobSectionid,
+	cast(null as varchar(100)) as JobDesignPumpingJobSectionName,
+	cast(null as varchar(500)) as JobDesignPumpingJobSectionDescription,
+	cast(PBD.EVENT_NUMBER as int) as EventNumber,
+	cast(PBD.NEED_FIELD_TESTING as bit) as IsNeedFieldTesting,
+	cast(PBD.[IS_NEED_HUAL] as bit) as IsNeedHaul,
+	cast(PBD.PILOT_TEST_ID as varchar(100)) as PilotTestId,
+	cast(PBD.PILOT_TEST_ITERATION as int) as PilotTestIteration,
+	cast(PBD.QUANTITY as float) as Quantity,
+	cast(PBD.BLEND_HAULED_ON as varchar(200)) as BlendHaulOn,
+	cast(PBD.DENSITY as [float]) as Density,
+	cast(PBD.INTERVAL as int) as Interval,
+	cast(PBD.IS_CLIENT_APPROVAL_REQUIRED as bit) as IsClientApprovalRequired,
+	cast(PBD.ORIGINAL_QUANTITY as float) as OriginalQuantity,
+	cast(PBD.MIX_WATER_REQUIREMENT as float) as MixWaterRequirement,
+	cast(PBD.YIELD as float) as Yield,
+	cast(PBD.SACK_WEIGHT as float) as SackWeight,
+	cast(PBD.PROGRAM_ID as varchar(20)) as ProgramId,
+	cast(PBD.REVISION as int) as Revision,
+	cast(PBD.IS_ACTIVE as bit) as IsActive,
+	cast(PBD.BLEND_INDEX as int) as BlendIndex,
+	cast(PBD.REF_BLEND_SECTION_ID as int) as RefBlendSectionId,
+	--cast(PBD.PLUG_TYPE_ID as int) as PlugTypeId,
+	--cast(PBD.PLUG_TYPE_ID as int) as PlugTypeSystemId,
+	----cast(0 as int) as PlugTypeSystemId,
+	--cast(PBD.PLUG_TYPE_NAME as varchar(255)) as PlugTypeName,
+	--cast(PBD.PLUG_TYPE_NAME as varchar(500)) as PlugTypeDescription
+	cast(PBD.PLUG_TYPE_ID as int) as PlugTypeId,
+	cast(PT.system_id as int) as PlugTypeSystemId,
+	cast(PT.name as varchar(100)) as PlugTypeName,
+	cast(PT.description as varchar(500)) as PlugTypeDescription
+from dbo.SYN_ES_PRG_BLEND_SCTNS PBD 
+Join BlendAdditiveMeasureUnit BAMU on PBD.BLEND_AMOUNT_UNIT_ABBR = BAMU.Abbreviation and BAMU.effective_end_datetime > GETDATE()
+Join PlugType PT on PBD.PLUG_TYPE_ID = PT.ID and PT.effective_end_datetime > GETDATE()
+GO
+
+```
+
+```sql
+--SanjelData
+
+```
+
+</details>
+
+
 ### Mini project 8
 
 <details><summary>Application Changes</summary>

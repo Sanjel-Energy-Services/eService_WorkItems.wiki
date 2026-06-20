@@ -249,6 +249,344 @@ GO
 ```
 
 
+
+```sql
+--SanjelData
+
+
+-- ============================================================
+-- SECTION : Stored procedure  dbo.sp_FindDuplicateData
+-- ============================================================
+CREATE OR ALTER PROCEDURE dbo.sp_FindDuplicateData
+AS
+BEGIN
+    SET NOCOUNT ON;
+
+    IF OBJECT_ID('tempdb..#SpFindResult') IS NOT NULL DROP TABLE #SpFindResult;
+    CREATE TABLE #SpFindResult
+    (
+        TableName   NVARCHAR(255) NOT NULL,
+        DuplicateId INT           NOT NULL
+    );
+
+    DECLARE @tbl NVARCHAR(255);
+    DECLARE @sql NVARCHAR(MAX);
+
+    DECLARE @Tables TABLE (TableName NVARCHAR(255) NOT NULL);
+    INSERT INTO @Tables (TableName) VALUES
+    ('AdditionMethod'), ('AdditiveBlendMethod'), ('AdditiveFunction')
+    , ('AdditiveType'), ('ArchivePlcData')
+    , ('Bin'), ('BinInformation'), ('BinLoadHistory'), ('BinNote'), ('BinType')
+    , ('BlendAdditiveMeasureUnit'), ('BlendAdditiveSection'), ('BlendCategory')
+    , ('BlendChemical'), ('BlendChemicalSection'), ('BlendCostItem'), ('BlendCut')
+    , ('BlendFluidType'), ('BlendLog'), ('BlendPrimaryCategory'), ('BlendRecipe')
+    , ('BlendSample'), ('BlendSection'), ('BlendShippingFacade'), ('BlendTankLog')
+    , ('BlendTransfer'), ('BlendUnloadSheet'), ('BonusPosition'), ('BulkerCrewLog')
+    , ('CallSheet'), ('CallSheetBlendAdditiveSection'), ('CallSheetBlendSection')
+    , ('Certificate'), ('ChartDefinition'), ('ClientCompany'), ('ClientConsultant')
+    , ('Company'), ('ContractorCompany'), ('Country')
+    , ('Crew'), ('CrewPosition'), ('CrewType'), ('CutDetail'), ('CutSize')
+    , ('DcFlag'), ('DrillingCompany'), ('DrillOrder')
+    , ('Employee'), ('EmployeeNote'), ('EmployeeProfile')
+    , ('EntityUid'), ('EseFlag'), ('EstimateJob')
+    , ('fld_BlendConsumption'), ('fld_BlendReport'), ('fld_ChangeRequest')
+    , ('fld_FluidReturnSection'), ('fld_HSEIncidentDetailsServiceSection')
+    , ('fld_HSEInformation'), ('fld_JobTag'), ('fld_MaintenanceNote')
+    , ('fld_PostJobReport'), ('fld_ServiceReport'), ('fld_StorageInfo')
+    , ('fld_UnitSection'), ('FreightCost')
+    , ('GeneralWellLocation'), ('GeoWellLocation')
+    , ('hse_IncidentType'), ('hse_IncidentTypePerformanceMetric')
+    , ('hse_PerformanceMetric'), ('hse_PotentialSeverity'), ('hse_PrimaryIncident')
+    , ('hse_PrimaryIncidentActualSeverity'), ('hse_PrimaryIncidentIncidentType')
+    , ('hse_PrimaryIncidentPerformanceMetric'), ('hse_QualityObservationType')
+    , ('hse_SeverityMatrixType')
+    , ('JobBase'), ('JobDesign'), ('JobDesignBlendAdditiveSection')
+    , ('JobDesignBlendSection'), ('JobDesignPumpingJobSection'), ('JobIntervalType')
+    , ('JobLog'), ('JobMonitorSetting'), ('JobOrder'), ('JobRole')
+    , ('JobTimeReport'), ('JobType')
+    , ('Laboratory'), ('LocalDataTransmissionRecord'), ('LocationLookup')
+    , ('Manifold'), ('ManifoldInformation'), ('ManifoldType')
+    , ('MaterialInventory'), ('MeasureUnitSystem'), ('MeasureUnitType')
+    , ('Note'), ('NTSWellLocation'), ('Nubbin'), ('NubbinInformation')
+    , ('NubbinSize'), ('NubbinThreadType')
+    , ('Person'), ('PlcData'), ('PlcDataCalculationFormula')
+    , ('PlcDataTransmissionRecord'), ('PlcParameter')
+    , ('PlugLoadingHead'), ('PlugLoadingHeadInformation')
+    , ('PlugLoadingHeadManufacture'), ('PlugLoadingHeadSize')
+    , ('PlugLoadingHeadSpecialty'), ('PlugLoadingHeadSub')
+    , ('PlugLoadingHeadSubInformation'), ('PlugLoadingHeadSubSize')
+    , ('PlugLoadingHeadSubThreadType'), ('PlugLoadingHeadThreadType')
+    , ('PlugLoadingHeadType'), ('PlugManufacture'), ('PlugType'), ('PodLoad')
+    , ('PrintingSetting'), ('ProcessedScmPlcLog')
+    , ('Product'), ('ProductHaul'), ('ProductHaulFacade'), ('ProductHaulLoad')
+    , ('ProductLoadSection'), ('Profile'), ('ProgramRequest')
+    , ('ProvinceOrState'), ('PurchasePrice')
+    , ('RemedialObjective'), ('Rig'), ('RigJob'), ('RigJobSanjelCrewSection')
+    , ('RigJobThirdPartyBulkerCrewSection'), ('RigNote'), ('RigSize'), ('RigSizeType')
+    , ('RigWorkReport'), ('RotationTemplate')
+    , ('SalesProject'), ('SalesProjectStatusHistory'), ('SalesProjectUpdateHistory')
+    , ('SalesSpecialtyProduct'), ('SanjelCompany'), ('SanjelCrew'), ('SanjelCrewNote')
+    , ('SanjelCrewSchedule'), ('SanjelCrewTruckUnitSection'), ('SanjelCrewWorkerSection')
+    , ('SanjelUser'), ('Schedule'), ('SeriesDefinition'), ('ServiceLine')
+    , ('ServicePoint'), ('ServicePointNote'), ('ShiftType'), ('ShippingLoadSheet')
+    , ('sld_LabDatabaseView'), ('sld_LabSample'), ('sld_LabTest'), ('sld_QualityControl')
+    , ('sld_TestData'), ('sld_TestIteration'), ('sld_TestIterationBlendAdditiveSection')
+    , ('sld_TestIterationBlendSection'), ('sld_TestIterationLabSampleSection')
+    , ('sld_TestIterationLabTest'), ('sld_TestOutput'), ('sld_TestRequest')
+    , ('sld_TestRequestBatchRequest'), ('sld_TestRequirement'), ('sld_TestRequirementLabTest')
+    , ('sld_TestResult'), ('sld_TestResultFile'), ('sld_WaterAnalysis')
+    , ('SpecialtyProduct'), ('StickDiagramTemplate'), ('StoragePod')
+    , ('Swedge'), ('SwedgeInformation'), ('SwedgeSize'), ('SwedgeThreadType')
+    , ('ThirdPartyBulkerCrew'), ('ThirdPartyBulkerCrewNote'), ('ThirdPartyBulkerCrewSchedule')
+    , ('ThreadType'), ('TopDriveAdaptor'), ('TopDriveAdaptorSize')
+    , ('TopDrivceAdaptorInformation'), ('TopDrviceAdaptorThreadType')
+    , ('TorrenWellLocation'), ('TruckUnit'), ('TruckUnitNote')
+    , ('UnitCalculationFormula'), ('UnitCount'), ('UnitLocation'), ('UnitMainType')
+    , ('UnitOfMeasure'), ('UnitOfMeasureSystemOfUnits'), ('UnitOfMeasureType')
+    , ('UnitSchedule'), ('UnitSubType'), ('UploadLog'), ('UsaWellLocation')
+    , ('UserGroup'), ('UserGroupSanjelUser'), ('UserGroupUserPermission'), ('UserPermission')
+    , ('ValueUnitType'), ('VesselCount')
+    , ('vp_BaseVariablePaySchedule'), ('vp_BTrainPaySchedule'), ('vp_ChemVanPaySchedule')
+    , ('vp_CrewEfficiencyBonusPaySchedule'), ('vp_ExtendTravelPaySchedule')
+    , ('vp_EXTLPaySchedule'), ('vp_HotShotPaySchedule')
+    , ('vp_MonthlyJobCountIncentiveSchedule'), ('vp_PayArea'), ('vp_PayEntry')
+    , ('vp_PayPeriod'), ('vp_PayPeriodSummary'), ('vp_PayPosition')
+    , ('vp_PayPositionMapping'), ('vp_PayrollExportMapping'), ('vp_PaySummary')
+    , ('vp_PaySummaryType'), ('vp_PayType'), ('vp_ProductHaulPaySchedule')
+    , ('vp_RTBAPaySchedule'), ('vp_SelfLoadPaySchedule'), ('vp_StandbyPaySchedule')
+    , ('WellLocation'), ('WellObjective')
+    , ('wfr_AssignedPlan'), ('wfr_AssignedPlanComment'), ('wfr_AssignedPlanItem')
+    , ('wfr_AssignedPlanItemStatus'), ('wfr_AssignedPlanMentor')
+    , ('wfr_AssignedPlanNotification'), ('wfr_AssignedPlanStatus')
+    , ('wfr_AssignedPlanTimeLine'), ('wfr_Plan'), ('wfr_PlanItem'), ('wfr_PlanItemNote')
+    , ('wfr_PlanType'), ('wfr_PositionFamily')
+    , ('WitsBox'), ('WitsBoxInformation'), ('WitsData')
+    , ('wld_AerWellLicenseStaging'), ('wld_CasingHistory'), ('wld_CasingHistoryStaging')
+    , ('wld_CasingPipe'), ('wld_JobCasingPipeStaging'), ('wld_JobHistoryStaging')
+    , ('wld_JobOpenHoleStaging'), ('wld_OpenHole'), ('wld_PipeSegment'), ('wld_Well')
+    , ('wld_Wellbore'), ('wld_WellboreSegment'), ('wld_WellChallenge'), ('wld_WellType')
+    , ('WorkAssignment'), ('WorkerSchedule'), ('WorkType');
+
+    DECLARE cur CURSOR LOCAL FAST_FORWARD FOR
+        SELECT TableName FROM @Tables ORDER BY TableName;
+
+    OPEN cur;
+    FETCH NEXT FROM cur INTO @tbl;
+
+    WHILE @@FETCH_STATUS = 0
+    BEGIN
+        IF OBJECT_ID(@tbl, 'U') IS NOT NULL
+        BEGIN
+            BEGIN TRY
+                SET @sql = N'INSERT INTO #SpFindResult (TableName, DuplicateId) '
+                         + N'SELECT N''' + REPLACE(@tbl, N'''', N'''''') + N''', Id '
+                         + N'FROM ' + QUOTENAME(@tbl)
+                         + N' WHERE effective_end_datetime > GETDATE() '
+                         + N'GROUP BY Id HAVING COUNT(Id) > 1;';
+                EXEC sp_executesql @sql;
+            END TRY
+            BEGIN CATCH
+                -- Table lacks expected columns; skip silently
+            END CATCH
+        END
+        FETCH NEXT FROM cur INTO @tbl;
+    END
+
+    CLOSE cur;
+    DEALLOCATE cur;
+
+    SELECT TableName, DuplicateId
+    FROM   #SpFindResult
+    ORDER BY TableName, DuplicateId;
+
+    DROP TABLE #SpFindResult;
+END;
+
+GO
+
+
+
+-- ============================================================
+-- SECTION : Stored procedure  dbo.sp_CleanDuplicateData
+-- ============================================================
+CREATE OR ALTER PROCEDURE dbo.sp_CleanDuplicateData
+AS
+BEGIN
+    SET NOCOUNT ON;
+
+    IF OBJECT_ID('tempdb..#CleanLog') IS NOT NULL DROP TABLE #CleanLog;
+    CREATE TABLE #CleanLog
+    (
+        TableName    NVARCHAR(255) NOT NULL,
+        DeletedRows  INT           NOT NULL DEFAULT 0,
+        ErrorMessage NVARCHAR(MAX) NULL
+    );
+
+    DECLARE @tbl          NVARCHAR(255);
+    DECLARE @sql          NVARCHAR(MAX);
+    DECLARE @totalDeleted INT          = 0;
+    DECLARE @batchDeleted INT          = 0;
+    DECLARE @errMsg       NVARCHAR(MAX);
+
+    DECLARE @Tables TABLE (TableName NVARCHAR(255) NOT NULL);
+    INSERT INTO @Tables (TableName) VALUES
+    ('AdditionMethod'), ('AdditiveBlendMethod'), ('AdditiveFunction')
+    , ('AdditiveType'), ('ArchivePlcData')
+    , ('Bin'), ('BinInformation'), ('BinLoadHistory'), ('BinNote'), ('BinType')
+    , ('BlendAdditiveMeasureUnit'), ('BlendAdditiveSection'), ('BlendCategory')
+    , ('BlendChemical'), ('BlendChemicalSection'), ('BlendCostItem'), ('BlendCut')
+    , ('BlendFluidType'), ('BlendLog'), ('BlendPrimaryCategory'), ('BlendRecipe')
+    , ('BlendSample'), ('BlendSection'), ('BlendShippingFacade'), ('BlendTankLog')
+    , ('BlendTransfer'), ('BlendUnloadSheet'), ('BonusPosition'), ('BulkerCrewLog')
+    , ('CallSheet'), ('CallSheetBlendAdditiveSection'), ('CallSheetBlendSection')
+    , ('Certificate'), ('ChartDefinition'), ('ClientCompany'), ('ClientConsultant')
+    , ('Company'), ('ContractorCompany'), ('Country')
+    , ('Crew'), ('CrewPosition'), ('CrewType'), ('CutDetail'), ('CutSize')
+    , ('DcFlag'), ('DrillingCompany'), ('DrillOrder')
+    , ('Employee'), ('EmployeeNote'), ('EmployeeProfile')
+    , ('EntityUid'), ('EseFlag'), ('EstimateJob')
+    , ('fld_BlendConsumption'), ('fld_BlendReport'), ('fld_ChangeRequest')
+    , ('fld_FluidReturnSection'), ('fld_HSEIncidentDetailsServiceSection')
+    , ('fld_HSEInformation'), ('fld_JobTag'), ('fld_MaintenanceNote')
+    , ('fld_PostJobReport'), ('fld_ServiceReport'), ('fld_StorageInfo')
+    , ('fld_UnitSection'), ('FreightCost')
+    , ('GeneralWellLocation'), ('GeoWellLocation')
+    , ('hse_IncidentType'), ('hse_IncidentTypePerformanceMetric')
+    , ('hse_PerformanceMetric'), ('hse_PotentialSeverity'), ('hse_PrimaryIncident')
+    , ('hse_PrimaryIncidentActualSeverity'), ('hse_PrimaryIncidentIncidentType')
+    , ('hse_PrimaryIncidentPerformanceMetric'), ('hse_QualityObservationType')
+    , ('hse_SeverityMatrixType')
+    , ('JobBase'), ('JobDesign'), ('JobDesignBlendAdditiveSection')
+    , ('JobDesignBlendSection'), ('JobDesignPumpingJobSection'), ('JobIntervalType')
+    , ('JobLog'), ('JobMonitorSetting'), ('JobOrder'), ('JobRole')
+    , ('JobTimeReport'), ('JobType')
+    , ('Laboratory'), ('LocalDataTransmissionRecord'), ('LocationLookup')
+    , ('Manifold'), ('ManifoldInformation'), ('ManifoldType')
+    , ('MaterialInventory'), ('MeasureUnitSystem'), ('MeasureUnitType')
+    , ('Note'), ('NTSWellLocation'), ('Nubbin'), ('NubbinInformation')
+    , ('NubbinSize'), ('NubbinThreadType')
+    , ('Person'), ('PlcData'), ('PlcDataCalculationFormula')
+    , ('PlcDataTransmissionRecord'), ('PlcParameter')
+    , ('PlugLoadingHead'), ('PlugLoadingHeadInformation')
+    , ('PlugLoadingHeadManufacture'), ('PlugLoadingHeadSize')
+    , ('PlugLoadingHeadSpecialty'), ('PlugLoadingHeadSub')
+    , ('PlugLoadingHeadSubInformation'), ('PlugLoadingHeadSubSize')
+    , ('PlugLoadingHeadSubThreadType'), ('PlugLoadingHeadThreadType')
+    , ('PlugLoadingHeadType'), ('PlugManufacture'), ('PlugType'), ('PodLoad')
+    , ('PrintingSetting'), ('ProcessedScmPlcLog')
+    , ('Product'), ('ProductHaul'), ('ProductHaulFacade'), ('ProductHaulLoad')
+    , ('ProductLoadSection'), ('Profile'), ('ProgramRequest')
+    , ('ProvinceOrState'), ('PurchasePrice')
+    , ('RemedialObjective'), ('Rig'), ('RigJob'), ('RigJobSanjelCrewSection')
+    , ('RigJobThirdPartyBulkerCrewSection'), ('RigNote'), ('RigSize'), ('RigSizeType')
+    , ('RigWorkReport'), ('RotationTemplate')
+    , ('SalesProject'), ('SalesProjectStatusHistory'), ('SalesProjectUpdateHistory')
+    , ('SalesSpecialtyProduct'), ('SanjelCompany'), ('SanjelCrew'), ('SanjelCrewNote')
+    , ('SanjelCrewSchedule'), ('SanjelCrewTruckUnitSection'), ('SanjelCrewWorkerSection')
+    , ('SanjelUser'), ('Schedule'), ('SeriesDefinition'), ('ServiceLine')
+    , ('ServicePoint'), ('ServicePointNote'), ('ShiftType'), ('ShippingLoadSheet')
+    , ('sld_LabDatabaseView'), ('sld_LabSample'), ('sld_LabTest'), ('sld_QualityControl')
+    , ('sld_TestData'), ('sld_TestIteration'), ('sld_TestIterationBlendAdditiveSection')
+    , ('sld_TestIterationBlendSection'), ('sld_TestIterationLabSampleSection')
+    , ('sld_TestIterationLabTest'), ('sld_TestOutput'), ('sld_TestRequest')
+    , ('sld_TestRequestBatchRequest'), ('sld_TestRequirement'), ('sld_TestRequirementLabTest')
+    , ('sld_TestResult'), ('sld_TestResultFile'), ('sld_WaterAnalysis')
+    , ('SpecialtyProduct'), ('StickDiagramTemplate'), ('StoragePod')
+    , ('Swedge'), ('SwedgeInformation'), ('SwedgeSize'), ('SwedgeThreadType')
+    , ('ThirdPartyBulkerCrew'), ('ThirdPartyBulkerCrewNote'), ('ThirdPartyBulkerCrewSchedule')
+    , ('ThreadType'), ('TopDriveAdaptor'), ('TopDriveAdaptorSize')
+    , ('TopDrivceAdaptorInformation'), ('TopDrviceAdaptorThreadType')
+    , ('TorrenWellLocation'), ('TruckUnit'), ('TruckUnitNote')
+    , ('UnitCalculationFormula'), ('UnitCount'), ('UnitLocation'), ('UnitMainType')
+    , ('UnitOfMeasure'), ('UnitOfMeasureSystemOfUnits'), ('UnitOfMeasureType')
+    , ('UnitSchedule'), ('UnitSubType'), ('UploadLog'), ('UsaWellLocation')
+    , ('UserGroup'), ('UserGroupSanjelUser'), ('UserGroupUserPermission'), ('UserPermission')
+    , ('ValueUnitType'), ('VesselCount')
+    , ('vp_BaseVariablePaySchedule'), ('vp_BTrainPaySchedule'), ('vp_ChemVanPaySchedule')
+    , ('vp_CrewEfficiencyBonusPaySchedule'), ('vp_ExtendTravelPaySchedule')
+    , ('vp_EXTLPaySchedule'), ('vp_HotShotPaySchedule')
+    , ('vp_MonthlyJobCountIncentiveSchedule'), ('vp_PayArea'), ('vp_PayEntry')
+    , ('vp_PayPeriod'), ('vp_PayPeriodSummary'), ('vp_PayPosition')
+    , ('vp_PayPositionMapping'), ('vp_PayrollExportMapping'), ('vp_PaySummary')
+    , ('vp_PaySummaryType'), ('vp_PayType'), ('vp_ProductHaulPaySchedule')
+    , ('vp_RTBAPaySchedule'), ('vp_SelfLoadPaySchedule'), ('vp_StandbyPaySchedule')
+    , ('WellLocation'), ('WellObjective')
+    , ('wfr_AssignedPlan'), ('wfr_AssignedPlanComment'), ('wfr_AssignedPlanItem')
+    , ('wfr_AssignedPlanItemStatus'), ('wfr_AssignedPlanMentor')
+    , ('wfr_AssignedPlanNotification'), ('wfr_AssignedPlanStatus')
+    , ('wfr_AssignedPlanTimeLine'), ('wfr_Plan'), ('wfr_PlanItem'), ('wfr_PlanItemNote')
+    , ('wfr_PlanType'), ('wfr_PositionFamily')
+    , ('WitsBox'), ('WitsBoxInformation'), ('WitsData')
+    , ('wld_AerWellLicenseStaging'), ('wld_CasingHistory'), ('wld_CasingHistoryStaging')
+    , ('wld_CasingPipe'), ('wld_JobCasingPipeStaging'), ('wld_JobHistoryStaging')
+    , ('wld_JobOpenHoleStaging'), ('wld_OpenHole'), ('wld_PipeSegment'), ('wld_Well')
+    , ('wld_Wellbore'), ('wld_WellboreSegment'), ('wld_WellChallenge'), ('wld_WellType')
+    , ('WorkAssignment'), ('WorkerSchedule'), ('WorkType');
+
+    DECLARE cur CURSOR LOCAL FAST_FORWARD FOR
+        SELECT TableName FROM @Tables ORDER BY TableName;
+
+    OPEN cur;
+    FETCH NEXT FROM cur INTO @tbl;
+
+    WHILE @@FETCH_STATUS = 0
+    BEGIN
+        IF OBJECT_ID(@tbl, 'U') IS NOT NULL
+        BEGIN
+            BEGIN TRY
+                -- Delete all active duplicates except the row with MAX(SystemId) per Id.
+                -- Runs as a single implicit-commit DELETE per table.
+                SET @sql =
+                      N'DELETE t '
+                    + N'FROM '  + QUOTENAME(@tbl) + N' AS t '
+                    + N'INNER JOIN ('
+                    + N'    SELECT Id, MAX(SystemId) AS MaxSystemId '
+                    + N'    FROM '  + QUOTENAME(@tbl)
+                    + N'    WHERE effective_end_datetime > GETDATE() '
+                    + N'    GROUP BY Id '
+                    + N'    HAVING COUNT(Id) > 1'
+                    + N') AS dup '
+                    + N'    ON  t.Id       = dup.Id '
+                    + N'    AND t.SystemId <> dup.MaxSystemId '
+                    + N'WHERE t.effective_end_datetime > GETDATE();';
+
+                EXEC sp_executesql @sql;
+
+                SET @batchDeleted = @@ROWCOUNT;
+                SET @totalDeleted = @totalDeleted + @batchDeleted;
+
+                IF @batchDeleted > 0
+                    INSERT INTO #CleanLog (TableName, DeletedRows)
+                    VALUES (@tbl, @batchDeleted);
+            END TRY
+            BEGIN CATCH
+                -- Capture the error and continue with remaining tables
+                SET @errMsg = ERROR_MESSAGE();
+                INSERT INTO #CleanLog (TableName, DeletedRows, ErrorMessage)
+                VALUES (@tbl, 0, @errMsg);
+            END CATCH
+        END
+        FETCH NEXT FROM cur INTO @tbl;
+    END
+
+    CLOSE cur;
+    DEALLOCATE cur;
+
+    -- Result set 1: per-table summary (tables with deletions or errors only)
+    SELECT TableName, DeletedRows, ErrorMessage
+    FROM   #CleanLog
+    ORDER BY TableName;
+
+    -- Result set 2: grand total
+    SELECT @totalDeleted AS TotalDeletedRows;
+
+    DROP TABLE #CleanLog;
+END;
+
+GO
+
+
+```
 </details>
 
 

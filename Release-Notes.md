@@ -406,6 +406,7 @@ GO
 
 
 
+
 -- ============================================================
 -- SECTION : Stored procedure  dbo.sp_CleanDuplicateData
 -- ============================================================
@@ -534,20 +535,20 @@ BEGIN
         IF OBJECT_ID(@tbl, 'U') IS NOT NULL
         BEGIN
             BEGIN TRY
-                -- Delete all active duplicates except the row with MAX(SystemId) per Id.
+                -- Delete all active duplicates except the row with MAX(system_id) per Id.
                 -- Runs as a single implicit-commit DELETE per table.
                 SET @sql =
                       N'DELETE t '
                     + N'FROM '  + QUOTENAME(@tbl) + N' AS t '
                     + N'INNER JOIN ('
-                    + N'    SELECT Id, MAX(SystemId) AS MaxSystemId '
+                    + N'    SELECT Id, MAX(system_id) AS Maxsystem_id '
                     + N'    FROM '  + QUOTENAME(@tbl)
                     + N'    WHERE effective_end_datetime > GETDATE() '
                     + N'    GROUP BY Id '
                     + N'    HAVING COUNT(Id) > 1'
                     + N') AS dup '
                     + N'    ON  t.Id       = dup.Id '
-                    + N'    AND t.SystemId <> dup.MaxSystemId '
+                    + N'    AND t.system_id <> dup.Maxsystem_id '
                     + N'WHERE t.effective_end_datetime > GETDATE();';
 
                 EXEC sp_executesql @sql;

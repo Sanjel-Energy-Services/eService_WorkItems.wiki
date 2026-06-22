@@ -249,6 +249,7 @@ GO
 -- ============================================================
 -- SECTION : Stored procedure  dbo.sp_FindDuplicateData
 -- ============================================================
+
 CREATE OR ALTER PROCEDURE dbo.sp_FindDuplicateData
 AS
 BEGIN
@@ -257,8 +258,9 @@ BEGIN
     IF OBJECT_ID('tempdb..#SpFindResult') IS NOT NULL DROP TABLE #SpFindResult;
     CREATE TABLE #SpFindResult
     (
-        TableName   NVARCHAR(255) NOT NULL,
-        DuplicateId INT           NOT NULL
+        TableName      NVARCHAR(255) NOT NULL,
+        DuplicateId    INT           NOT NULL,
+        DuplicateCount INT           NOT NULL
     );
 
     DECLARE @tbl NVARCHAR(255);
@@ -308,7 +310,7 @@ BEGIN
     , ('PlugLoadingHeadSpecialty'), ('PlugLoadingHeadSub')
     , ('PlugLoadingHeadSubInformation'), ('PlugLoadingHeadSubSize')
     , ('PlugLoadingHeadSubThreadType'), ('PlugLoadingHeadThreadType')
-    , ('PlugLoadingHeadType'), ('PlugManufacture'), ('PlugType'), ('PodLoad')
+    , ('PlugLoadingHeadType'), ('PlugManufacture'), ('PlugType'), ('PlugType'), ('PlugType'), ('PlugType'), ('PlugType'), ('PodLoad')
     , ('PrintingSetting'), ('ProcessedScmPlcLog')
     , ('Product'), ('ProductHaul'), ('ProductHaulFacade'), ('ProductHaulLoad')
     , ('ProductLoadSection'), ('Profile'), ('ProgramRequest')
@@ -370,10 +372,10 @@ BEGIN
         IF OBJECT_ID(@tbl, 'U') IS NOT NULL
         BEGIN
             BEGIN TRY
-                SET @sql = N'INSERT INTO #SpFindResult (TableName, DuplicateId) '
-                         + N'SELECT N''' + REPLACE(@tbl, N'''', N'''''') + N''', Id '
+                SET @sql = N'INSERT INTO #SpFindResult (TableName, DuplicateId, DuplicateCount) '
+                         + N'SELECT N''' + REPLACE(@tbl, N'''', N'''''') + N''', Id, COUNT(Id) '
                          + N'FROM ' + QUOTENAME(@tbl)
-                         + N' WHERE effective_end_datetime > GETDATE() '
+                         + N' WHERE effective_end_datetime > GETDATE() AND entity_status = 0 '
                          + N'GROUP BY Id HAVING COUNT(Id) > 1;';
                 EXEC sp_executesql @sql;
             END TRY
@@ -387,7 +389,7 @@ BEGIN
     CLOSE cur;
     DEALLOCATE cur;
 
-    SELECT TableName, DuplicateId
+    SELECT TableName, DuplicateId, DuplicateCount
     FROM   #SpFindResult
     ORDER BY TableName, DuplicateId;
 

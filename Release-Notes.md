@@ -107,17 +107,13 @@ GO
 
 --Update CallSheetBlendSection View
 
-IF EXISTS (SELECT 1 FROM sys.objects WHERE object_id = OBJECT_ID(N'dbo.CallSheetBlendSection') AND type = 'U')
-BEGIN
-    DROP TABLE dbo.CallSheetBlendSection;
-END;
-
 IF NOT EXISTS ( SELECT 1 FROM sys.synonyms WHERE name = 'SYN_ES_PUMP_BLEND_SCTNS' )
 BEGIN
     CREATE SYNONYM [SYN_ES_PUMP_BLEND_SCTNS] FOR [eservice6].[dbo].[PUMP_BLEND_SCTNS];
 END;
 
 GO
+
 CREATE OR ALTER VIEW [dbo].[CallSheetBlendSection]
 with view_metadata
 AS
@@ -172,16 +168,12 @@ select
 	cast(PT.description as varchar(500)) as PlugTypeDescription
 from SYN_ES_PUMP_BLEND_SCTNS PBD 
 Join BlendAdditiveMeasureUnit BAMU on PBD.BLEND_AMOUNT_UNIT_ABBR = BAMU.Abbreviation and BAMU.effective_end_datetime > GETDATE()
-Join PlugType PT on PBD.PLUG_TYPE_ID = PT.ID and PT.effective_end_datetime > GETDATE()
+LEFT Join PlugType PT on PBD.PLUG_TYPE_ID = PT.ID and PT.effective_end_datetime > GETDATE()
 Join CallSheet CS on PBD.ROOT_ID = CS.ID
 GO
 
 --Update JobDesignBlendSection View
 
-IF EXISTS (SELECT 1 FROM sys.objects WHERE object_id = OBJECT_ID(N'dbo.JobDesignBlendSection') AND type = 'U')
-BEGIN
-    DROP TABLE dbo.JobDesignBlendSection;
-END;
 
 IF NOT EXISTS ( SELECT 1 FROM sys.synonyms WHERE name = 'SYN_ES_PRG_BLEND_SCTNS' )
 BEGIN
@@ -243,7 +235,7 @@ select
 	cast(PT.description as varchar(500)) as PlugTypeDescription
 from dbo.SYN_ES_PRG_BLEND_SCTNS PBD 
 Join BlendAdditiveMeasureUnit BAMU on PBD.BLEND_AMOUNT_UNIT_ABBR = BAMU.Abbreviation and BAMU.effective_end_datetime > GETDATE()
-Join PlugType PT on PBD.PLUG_TYPE_ID = PT.ID and PT.effective_end_datetime > GETDATE()
+LEFT Join PlugType PT on PBD.PLUG_TYPE_ID = PT.ID and PT.effective_end_datetime > GETDATE()
 GO
 
 ```

@@ -5,8 +5,21 @@
 
 <details><summary>Application Changes</summary>
 
-### [Flush Enhancement](https://github.com/Sanjel-Energy-Services/eService_WorkItems/issues/494)
+### Flush Enhancement - **eServiceOnline:**
 
+ - Enhance the DetermineNeedFlush [#634](https://github.com/Sanjel-Energy-Services/eServiceOnline/issues/634)
+ - Enhance the DetermineFlushProduct [#636](https://github.com/Sanjel-Energy-Services/eServiceOnline/issues/636)
+ - Enhance the GetLoadSheetBundle API (Enhance DetermineNeedFlush & DetermineFlushProduct) [#641](https://github.com/Sanjel-Energy-Services/eServiceOnline/issues/641)
+
+### BP Flush - plug types - **eServiceOnline & eServiceCloud & E-Program & SanjelEService & LabDataBase**
+
+ - Import Plug Type per interval to program [#52](https://github.com/Sanjel-Energy-Services/SanjelClientSolutionTool/issues/52)
+
+ - Update create batch request process to add Plug Type [#50](https://github.com/Sanjel-Energy-Services/SanjelCommonLibrary/issues/50) [#162](https://github.com/Sanjel-Energy-Services/eServiceMDM/issues/162) [#632](https://github.com/Sanjel-Energy-Services/eServiceOnline/issues/632)
+
+ - Add Validation for Required Plug Type When Job Interval Type Is Plug
+[#178](https://github.com/Sanjel-Energy-Services/SanjelEService/issues/178jel-Energy-Services/SanjelEService/issues/169)
+ 
 
 > Database change
 ```sql

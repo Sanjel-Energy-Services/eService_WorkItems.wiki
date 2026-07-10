@@ -20,6 +20,11 @@
  - Add Validation for Required Plug Type When Job Interval Type Is Plug
 [#178](https://github.com/Sanjel-Energy-Services/SanjelEService/issues/178jel-Energy-Services/SanjelEService/issues/169)
  
+### SanjelData DB Enhancement
+
+ - Create Procedure to find Duplicate Valid Records per Id in SanjelData [#2405](https://github.com/Sanjel-Energy-Services/DigitalResourceBoard/issues/2405)
+ - Create Procedure to cleanup Duplicate Valid Records per Id in SanjelData [#2405](https://github.com/Sanjel-Energy-Services/DigitalResourceBoard/issues/2405)
+
 
 > Database change
 ```sql

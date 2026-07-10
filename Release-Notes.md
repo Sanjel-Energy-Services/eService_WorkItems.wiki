@@ -22,8 +22,8 @@
  
 ### SanjelData DB Enhancement
 
- - Create Procedure to find Duplicate Valid Records per Id in SanjelData [#2405](https://github.com/Sanjel-Energy-Services/DigitalResourceBoard/issues/2405)
- - Create Procedure to cleanup Duplicate Valid Records per Id in SanjelData [#2405](https://github.com/Sanjel-Energy-Services/DigitalResourceBoard/issues/2405)
+ - Create Procedure to find Duplicate Valid Records per Id in SanjelData DB [#2405](https://github.com/Sanjel-Energy-Services/DigitalResourceBoard/issues/2405)
+ - Create Procedure to cleanup Duplicate Valid Records per Id in SanjelData DB [#2405](https://github.com/Sanjel-Energy-Services/DigitalResourceBoard/issues/2405)
 
 
 > Database change

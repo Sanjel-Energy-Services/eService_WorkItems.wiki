@@ -1,5 +1,30 @@
 ## 2026
 
+### Mini project 10
+
+<details><summary>Application Changes</summary>
+
+### Refactor LabTesting authentication and authorization - **LabDatabase:**
+
+ - Refactor the authentication and authorization logic of the LabTesting project and use the SanjelData data source [#238](https://github.com/Sanjel-Energy-Services/LabDatabase/issues/238)
+
+
+### LocalData & PLCData Transmission Enhancement - **eServiceExpress:**
+
+ - Avoid sending message to MQ when server is not connected [#186](https://github.com/Sanjel-Energy-Services/eServiceExpress/issues/186)
+ - Move plc sending cursor out of EseFlag table [#198](https://github.com/Sanjel-Energy-Services/eServiceExpress/issues/198)
+
+
+### Bug fix - **eServiceOnline & eServiceCloud & DigitalResourceBoard**
+
+
+> Database change
+```sql
+
+```
+
+</details>
+
 
 ### Mini project 9
 

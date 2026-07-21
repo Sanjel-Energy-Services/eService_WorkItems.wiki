@@ -18,7 +18,6 @@
 ### Bug fix - **eServiceOnline & eServiceCloud & DigitalResourceBoard**
  - DRB - Client Naming on Job Status VS Bulk Plant Pages  [#502](https://github.com/Sanjel-Energy-Services/eService_WorkItems/issues/502)
  - DRB - Bulk Plant Page Font Colour ISsues [#503](https://github.com/Sanjel-Energy-Services/eService_WorkItems/issues/503)
- - DRB - Bulk Plant Page Font Colour ISsues [#503](https://github.com/Sanjel-Energy-Services/eService_WorkItems/issues/503)
  - DRB - Job Status page [#449](https://github.com/Sanjel-Energy-Services/eService_WorkItems/issues/449)
  - DRB - Job Status Board - Prehydration [#476](https://github.com/Sanjel-Energy-Services/eService_WorkItems/issues/476)
  - DRB Product Haul - timing of hauls [#498](https://github.com/Sanjel-Energy-Services/eService_WorkItems/issues/498)

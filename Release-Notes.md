@@ -89,7 +89,502 @@ GO
 
 
 --Update TYPE_VALUES View
---TODO
+
+USE [eService6]
+GO
+
+IF NOT EXISTS ( SELECT 1 FROM sys.synonyms WHERE name = 'SYN_SD_PlugType' )
+BEGIN
+    CREATE SYNONYM [dbo].[SYN_SD_PlugType] FOR [SanjelData].[dbo].[PlugType];
+END;
+
+
+/****** Object:  View [dbo].[TYPE_VALUES]    Script Date: 7/20/2026 10:30:59 PM ******/
+SET ANSI_NULLS ON
+GO
+
+SET QUOTED_IDENTIFIER OFF
+GO
+
+
+
+-- This view does the following :
+-- 1. Pulls BlendFluidType (TYPE_ID=5) and AdditiveType (TYPE_ID=4) data from MDM database
+-- 2, Identifies BlendFluidType and AdditiveType old records that are in eService table (dbo.TYPE_VALUES originally, renamed to TYPE_VALUES_ConvertedToView) but not in MD
+-- 3. Union all records from steps 1 & 2 and, also, all other (not BlendFluidType or AdditiveType) records from TYPE_VALUES_ConvertedToView
+
+CREATE OR ALTER   VIEW [dbo].[TYPE_VALUES]
+AS
+
+with
+eservice_full as 
+(
+    select * from dbo.TYPE_VALUES_ConvertedToView
+)
+,mdm_126 as 
+(
+    select
+        6128000 + id        ID
+        ,id                        TYPE_INDEX
+        ,126                         TYPE_ID
+        ,IsNull(name, description) DESCRIPTION
+        ,1                   VERSION
+        ,'A'  STATUS
+        ,0          LAST_MODIFIED_USER_ID
+        ,'MDM'        LAST_MODIFIED_USER_NAME
+        ,GETDATE()          LAST_MODIFIED_DATE_TIME
+        ,1            LAST_OPERATION_TYPE
+        ,GETDATE()   EFFECTIVE_START_DATE_TIME
+        ,'9999-12-31 23:59:59.0000000'    EFFECTIVE_END_DATE_TIME
+        --, entity_status
+        --, owner_id
+    from dbo.SYN_SD_hse_PrimaryIncident
+),mdm_m as 
+(
+    select
+        6127000 + id        ID
+        ,id                        TYPE_INDEX
+        ,125                         TYPE_ID
+        ,IsNull(name, description) DESCRIPTION
+        ,1                   VERSION
+        ,'A'  STATUS
+        ,0          LAST_MODIFIED_USER_ID
+        ,'MDM'        LAST_MODIFIED_USER_NAME
+        ,GETDATE()          LAST_MODIFIED_DATE_TIME
+        ,1            LAST_OPERATION_TYPE
+        ,GETDATE()   EFFECTIVE_START_DATE_TIME
+        ,'9999-12-31 23:59:59.0000000'    EFFECTIVE_END_DATE_TIME
+        --, entity_status
+        --, owner_id
+    from dbo.SYN_SD_RemedialObjective
+)
+,mdm_l as 
+(
+    select
+        6126000 + id        ID
+        ,id                        TYPE_INDEX
+        ,119                         TYPE_ID
+        ,IsNull(name, description) DESCRIPTION
+        ,1                   VERSION
+        ,'A'  STATUS
+        ,0          LAST_MODIFIED_USER_ID
+        ,'MDM'        LAST_MODIFIED_USER_NAME
+        ,GETDATE()          LAST_MODIFIED_DATE_TIME
+        ,1            LAST_OPERATION_TYPE
+        ,GETDATE()   EFFECTIVE_START_DATE_TIME
+        ,'9999-12-31 23:59:59.0000000'    EFFECTIVE_END_DATE_TIME
+        --, entity_status
+        --, owner_id
+    from dbo.SYN_SD_WellObjective
+)
+,mdm_k as 
+(
+    select
+        6125000 + id        ID
+        ,id                        TYPE_INDEX
+        ,84                         TYPE_ID
+        ,IsNull(name, description) DESCRIPTION
+        ,1                   VERSION
+        ,'A'  STATUS
+        ,0          LAST_MODIFIED_USER_ID
+        ,'MDM'        LAST_MODIFIED_USER_NAME
+        ,GETDATE()          LAST_MODIFIED_DATE_TIME
+        ,1            LAST_OPERATION_TYPE
+        ,GETDATE()   EFFECTIVE_START_DATE_TIME
+        ,'9999-12-31 23:59:59.0000000'    EFFECTIVE_END_DATE_TIME
+        --, entity_status
+        --, owner_id
+    from dbo.SYN_SD_WellType
+)
+,mdm_j as 
+(
+    select
+        6124000 + system_id        ID
+        ,id                        TYPE_INDEX
+        ,124                         TYPE_ID
+        ,IsNull(name, description) DESCRIPTION
+        ,version                   VERSION
+        ,iif(effective_end_datetime > getdate(), 'A', 'T')  STATUS
+        ,modified_user_id          LAST_MODIFIED_USER_ID
+        ,modified_user_name        LAST_MODIFIED_USER_NAME
+        ,modified_datetime         LAST_MODIFIED_DATE_TIME
+        ,operation_type            LAST_OPERATION_TYPE
+        ,effective_start_datetime  EFFECTIVE_START_DATE_TIME
+        ,effective_end_datetime    EFFECTIVE_END_DATE_TIME
+        --, entity_status
+        --, owner_id
+    from 
+        (select ROW_NUMBER() OVER (Partition By Id ORDER BY Version desc) as rowNum, * from dbo.SYN_SD_PlugLoadingHeadSpecialty) a
+    where 
+        rowNum = 1
+)
+,mdm_i as 
+(
+    select
+        6123000 + system_id        ID
+        ,id                        TYPE_INDEX
+        ,123                         TYPE_ID
+        ,IsNull(name, description) DESCRIPTION
+        ,version                   VERSION
+        ,iif(effective_end_datetime > getdate(), 'A', 'T')  STATUS
+        ,modified_user_id          LAST_MODIFIED_USER_ID
+        ,modified_user_name        LAST_MODIFIED_USER_NAME
+        ,modified_datetime         LAST_MODIFIED_DATE_TIME
+        ,operation_type            LAST_OPERATION_TYPE
+        ,effective_start_datetime  EFFECTIVE_START_DATE_TIME
+        ,effective_end_datetime    EFFECTIVE_END_DATE_TIME
+        --, entity_status
+        --, owner_id
+    from 
+        (select ROW_NUMBER() OVER (Partition By Id ORDER BY Version desc) as rowNum, * from dbo.SYN_SD_PlugManufacture) a
+    where 
+        rowNum = 1
+)
+,mdm_h as 
+(
+    select
+        6122000 + system_id        ID
+        ,id                        TYPE_INDEX
+        ,122                         TYPE_ID
+        ,IsNull(name, description) DESCRIPTION
+        ,version                   VERSION
+        ,iif(effective_end_datetime > getdate(), 'A', 'T')  STATUS
+        ,modified_user_id          LAST_MODIFIED_USER_ID
+        ,modified_user_name        LAST_MODIFIED_USER_NAME
+        ,modified_datetime         LAST_MODIFIED_DATE_TIME
+        ,operation_type            LAST_OPERATION_TYPE
+        ,effective_start_datetime  EFFECTIVE_START_DATE_TIME
+        ,effective_end_datetime    EFFECTIVE_END_DATE_TIME
+        --, entity_status
+        --, owner_id
+    from 
+        (select ROW_NUMBER() OVER (Partition By Id ORDER BY Version desc) as rowNum, * from dbo.SYN_SD_PlugLoadingHeadManufacture) a
+    where 
+        rowNum = 1
+)
+,mdm_g as 
+(
+    select
+        6121000 + system_id        ID
+        ,id                        TYPE_INDEX
+        ,121                         TYPE_ID
+        ,IsNull(name, description) DESCRIPTION
+        ,version                   VERSION
+        ,iif(effective_end_datetime > getdate(), 'A', 'T')  STATUS
+        ,modified_user_id          LAST_MODIFIED_USER_ID
+        ,modified_user_name        LAST_MODIFIED_USER_NAME
+        ,modified_datetime         LAST_MODIFIED_DATE_TIME
+        ,operation_type            LAST_OPERATION_TYPE
+        ,effective_start_datetime  EFFECTIVE_START_DATE_TIME
+        ,effective_end_datetime    EFFECTIVE_END_DATE_TIME
+        --, entity_status
+        --, owner_id
+    from 
+        (select ROW_NUMBER() OVER (Partition By Id ORDER BY Version desc) as rowNum, * from dbo.SYN_SD_hse_QualityObservationType) a
+    where 
+        rowNum = 1
+)
+,mdm_f as 
+(
+    select
+        6120000 + system_id        ID
+        ,id                        TYPE_INDEX
+        ,120                         TYPE_ID
+        ,IsNull(name, description) DESCRIPTION
+        ,version                   VERSION
+        ,iif(effective_end_datetime > getdate(), 'A', 'T')  STATUS
+        ,modified_user_id          LAST_MODIFIED_USER_ID
+        ,modified_user_name        LAST_MODIFIED_USER_NAME
+        ,modified_datetime         LAST_MODIFIED_DATE_TIME
+        ,operation_type            LAST_OPERATION_TYPE
+        ,effective_start_datetime  EFFECTIVE_START_DATE_TIME
+        ,effective_end_datetime    EFFECTIVE_END_DATE_TIME
+        --, entity_status
+        --, owner_id
+    from 
+        (select ROW_NUMBER() OVER (Partition By Id ORDER BY Version desc) as rowNum, * from dbo.SYN_SD_hse_PotentialSeverity) a
+    where 
+        rowNum = 1
+)
+,mdm_117 as 
+(
+    select
+        6117000 + system_id        ID
+        ,id                        TYPE_INDEX
+        ,117                         TYPE_ID
+        ,IsNull(name, description) DESCRIPTION
+        ,version                   VERSION
+        ,iif(effective_end_datetime > getdate(), 'A', 'T')  STATUS
+        ,modified_user_id          LAST_MODIFIED_USER_ID
+        ,modified_user_name        LAST_MODIFIED_USER_NAME
+        ,modified_datetime         LAST_MODIFIED_DATE_TIME
+        ,operation_type            LAST_OPERATION_TYPE
+        ,effective_start_datetime  EFFECTIVE_START_DATE_TIME
+        ,effective_end_datetime    EFFECTIVE_END_DATE_TIME
+        --, entity_status
+        --, owner_id
+    from 
+        (select ROW_NUMBER() OVER (Partition By Id ORDER BY Version desc) as rowNum, * from dbo.SYN_SD_hse_PerformanceMetric) a
+    where 
+        rowNum = 1
+)
+,es_117_extra as 
+(
+    select 
+        e.* 
+    from
+        eservice_full e
+        left join mdm_117 m on m.TYPE_INDEX = e.TYPE_INDEX
+    where 
+        e.TYPE_ID in (117)
+        and m.TYPE_INDEX is null
+)
+,mdm_116 as 
+(
+    select
+        6116000 + system_id        ID
+        ,id                        TYPE_INDEX
+        ,116                         TYPE_ID
+        ,IsNull(name, description) DESCRIPTION
+        ,version                   VERSION
+        ,iif(effective_end_datetime > getdate(), 'A', 'T')  STATUS
+        ,modified_user_id          LAST_MODIFIED_USER_ID
+        ,modified_user_name        LAST_MODIFIED_USER_NAME
+        ,modified_datetime         LAST_MODIFIED_DATE_TIME
+        ,operation_type            LAST_OPERATION_TYPE
+        ,effective_start_datetime  EFFECTIVE_START_DATE_TIME
+        ,effective_end_datetime    EFFECTIVE_END_DATE_TIME
+        --, entity_status
+        --, owner_id
+    from 
+        (select ROW_NUMBER() OVER (Partition By Id ORDER BY Version desc) as rowNum, * from dbo.SYN_SD_hse_IncidentType) a
+    where 
+        rowNum = 1
+)
+,es_116_extra as 
+(
+    select 
+        e.* 
+    from
+        eservice_full e
+        left join mdm_116 m on m.TYPE_INDEX = e.TYPE_INDEX
+    where 
+        e.TYPE_ID in (116)
+        and m.TYPE_INDEX is null
+)
+,mdm_115 as 
+(
+    select
+        6115000 + system_id        ID
+        ,id                        TYPE_INDEX
+        ,115                         TYPE_ID
+        ,IsNull(name, description) DESCRIPTION
+        ,version                   VERSION
+        ,iif(effective_end_datetime > getdate(), 'A', 'T')  STATUS
+        ,modified_user_id          LAST_MODIFIED_USER_ID
+        ,modified_user_name        LAST_MODIFIED_USER_NAME
+        ,modified_datetime         LAST_MODIFIED_DATE_TIME
+        ,operation_type            LAST_OPERATION_TYPE
+        ,effective_start_datetime  EFFECTIVE_START_DATE_TIME
+        ,effective_end_datetime    EFFECTIVE_END_DATE_TIME
+        --, entity_status
+        --, owner_id
+    from 
+        (select ROW_NUMBER() OVER (Partition By Id ORDER BY Version desc) as rowNum, * from dbo.SYN_SD_hse_SeverityMatrixtype) a
+    where 
+        rowNum = 1
+)
+,es_115_extra as 
+(
+    select 
+        e.* 
+    from
+        eservice_full e
+        left join mdm_115 m on m.TYPE_INDEX = e.TYPE_INDEX
+    where 
+        e.TYPE_ID in (115)
+        and m.TYPE_INDEX is null
+)
+,mdm_b as 
+(
+    select
+        5000000 + system_id        ID
+        ,id                        TYPE_INDEX
+        ,5                         TYPE_ID
+        ,IsNull(name, description) DESCRIPTION
+        ,version                   VERSION
+        ,iif(effective_end_datetime > getdate(), 'A', 'T')  STATUS
+        ,modified_user_id          LAST_MODIFIED_USER_ID
+        ,modified_user_name        LAST_MODIFIED_USER_NAME
+        ,modified_datetime         LAST_MODIFIED_DATE_TIME
+        ,operation_type            LAST_OPERATION_TYPE
+        ,effective_start_datetime  EFFECTIVE_START_DATE_TIME
+        ,effective_end_datetime    EFFECTIVE_END_DATE_TIME
+        --, entity_status
+        --, owner_id
+    from 
+        (select ROW_NUMBER() OVER (Partition By Id ORDER BY Version desc) as rowNum, * from dbo.SYN_SD_BlendFluidType) a
+    where 
+        rowNum = 1
+)
+,es_b_extra as 
+(
+    select 
+        e.* 
+    from
+        eservice_full e
+        left join mdm_b m on m.TYPE_INDEX = e.TYPE_INDEX
+    where 
+        e.TYPE_ID in (5)
+        and m.TYPE_INDEX is null
+)
+,mdm_a as 
+(
+    select
+        4000000 + system_id        ID
+        ,id                        TYPE_INDEX
+        ,4                         TYPE_ID
+        ,IsNull(name, description) DESCRIPTION
+        ,version                   VERSION
+        ,iif(effective_end_datetime > getdate(), 'A', 'T')  STATUS
+        ,modified_user_id          LAST_MODIFIED_USER_ID
+        ,modified_user_name        LAST_MODIFIED_USER_NAME
+        ,modified_datetime         LAST_MODIFIED_DATE_TIME
+        ,operation_type            LAST_OPERATION_TYPE
+        ,effective_start_datetime  EFFECTIVE_START_DATE_TIME
+        ,effective_end_datetime    EFFECTIVE_END_DATE_TIME
+        --, entity_status
+        --, owner_id
+    from 
+        (select ROW_NUMBER() OVER (Partition By Id ORDER BY Version desc) as rowNum, * from dbo.SYN_SD_AdditiveType) a
+    where 
+        rowNum = 1
+)
+,es_a_extra as 
+(
+    select 
+        e.* 
+    from 
+        eservice_full e 
+        left join mdm_a m on m.TYPE_INDEX = e.TYPE_INDEX
+    where 
+        e.TYPE_ID in (4)
+        and m.TYPE_INDEX is null
+)
+,mdm_6 as 
+(
+    select
+        6006000 + system_id        ID
+        ,id                        TYPE_INDEX
+        ,6                         TYPE_ID
+        ,IsNull(name, description) DESCRIPTION
+        ,version                   VERSION
+        ,iif(effective_end_datetime > getdate(), 'A', 'T')  STATUS
+        ,modified_user_id          LAST_MODIFIED_USER_ID
+        ,modified_user_name        LAST_MODIFIED_USER_NAME
+        ,modified_datetime         LAST_MODIFIED_DATE_TIME
+        ,operation_type            LAST_OPERATION_TYPE
+        ,effective_start_datetime  EFFECTIVE_START_DATE_TIME
+        ,effective_end_datetime    EFFECTIVE_END_DATE_TIME
+        --, entity_status
+        --, owner_id
+    from 
+        (select ROW_NUMBER() OVER (Partition By Id ORDER BY Version desc) as rowNum, * from dbo.SYN_SD_BlendCategory) a
+    where 
+        rowNum = 1
+)
+,mdm_28 as 
+(
+    select
+        6028000 + system_id        ID
+        ,id                        TYPE_INDEX
+        ,28                         TYPE_ID
+        ,IsNull(name, description) DESCRIPTION
+        ,version                   VERSION
+        ,iif(effective_end_datetime > getdate(), 'A', 'T')  STATUS
+        ,modified_user_id          LAST_MODIFIED_USER_ID
+        ,modified_user_name        LAST_MODIFIED_USER_NAME
+        ,modified_datetime         LAST_MODIFIED_DATE_TIME
+        ,operation_type            LAST_OPERATION_TYPE
+        ,effective_start_datetime  EFFECTIVE_START_DATE_TIME
+        ,effective_end_datetime    EFFECTIVE_END_DATE_TIME
+        --, entity_status
+        --, owner_id
+    from 
+        (select ROW_NUMBER() OVER (Partition By Id ORDER BY Version desc) as rowNum, * from dbo.SYN_SD_PlugType) a
+    where 
+        rowNum = 1
+)
+--select * from eservice
+select ID, TYPE_INDEX, TYPE_ID, DESCRIPTION, STATUS, VERSION, LAST_MODIFIED_USER_ID, LAST_MODIFIED_USER_NAME, LAST_MODIFIED_DATE_TIME, LAST_OPERATION_TYPE, EFFECTIVE_START_DATE_TIME, EFFECTIVE_END_DATE_TIME
+from mdm_126
+ union
+select ID, TYPE_INDEX, TYPE_ID, DESCRIPTION, STATUS, VERSION, LAST_MODIFIED_USER_ID, LAST_MODIFIED_USER_NAME, LAST_MODIFIED_DATE_TIME, LAST_OPERATION_TYPE, EFFECTIVE_START_DATE_TIME, EFFECTIVE_END_DATE_TIME
+from mdm_m
+    union
+select ID, TYPE_INDEX, TYPE_ID, DESCRIPTION, STATUS, VERSION, LAST_MODIFIED_USER_ID, LAST_MODIFIED_USER_NAME, LAST_MODIFIED_DATE_TIME, LAST_OPERATION_TYPE, EFFECTIVE_START_DATE_TIME, EFFECTIVE_END_DATE_TIME
+from mdm_l
+    union
+select ID, TYPE_INDEX, TYPE_ID, DESCRIPTION, STATUS, VERSION, LAST_MODIFIED_USER_ID, LAST_MODIFIED_USER_NAME, LAST_MODIFIED_DATE_TIME, LAST_OPERATION_TYPE, EFFECTIVE_START_DATE_TIME, EFFECTIVE_END_DATE_TIME
+from mdm_k
+    union
+select ID, TYPE_INDEX, TYPE_ID, DESCRIPTION, STATUS, VERSION, LAST_MODIFIED_USER_ID, LAST_MODIFIED_USER_NAME, LAST_MODIFIED_DATE_TIME, LAST_OPERATION_TYPE, EFFECTIVE_START_DATE_TIME, EFFECTIVE_END_DATE_TIME
+from mdm_j
+    union
+select ID, TYPE_INDEX, TYPE_ID, DESCRIPTION, STATUS, VERSION, LAST_MODIFIED_USER_ID, LAST_MODIFIED_USER_NAME, LAST_MODIFIED_DATE_TIME, LAST_OPERATION_TYPE, EFFECTIVE_START_DATE_TIME, EFFECTIVE_END_DATE_TIME
+from mdm_i
+    union
+select ID, TYPE_INDEX, TYPE_ID, DESCRIPTION, STATUS, VERSION, LAST_MODIFIED_USER_ID, LAST_MODIFIED_USER_NAME, LAST_MODIFIED_DATE_TIME, LAST_OPERATION_TYPE, EFFECTIVE_START_DATE_TIME, EFFECTIVE_END_DATE_TIME
+from mdm_h
+    union
+select ID, TYPE_INDEX, TYPE_ID, DESCRIPTION, STATUS, VERSION, LAST_MODIFIED_USER_ID, LAST_MODIFIED_USER_NAME, LAST_MODIFIED_DATE_TIME, LAST_OPERATION_TYPE, EFFECTIVE_START_DATE_TIME, EFFECTIVE_END_DATE_TIME
+from mdm_g
+    union
+select ID, TYPE_INDEX, TYPE_ID, DESCRIPTION, STATUS, VERSION, LAST_MODIFIED_USER_ID, LAST_MODIFIED_USER_NAME, LAST_MODIFIED_DATE_TIME, LAST_OPERATION_TYPE, EFFECTIVE_START_DATE_TIME, EFFECTIVE_END_DATE_TIME
+from mdm_f
+    union
+select ID, TYPE_INDEX, TYPE_ID, DESCRIPTION, STATUS, VERSION, LAST_MODIFIED_USER_ID, LAST_MODIFIED_USER_NAME, LAST_MODIFIED_DATE_TIME, LAST_OPERATION_TYPE, EFFECTIVE_START_DATE_TIME, EFFECTIVE_END_DATE_TIME
+from mdm_117
+    union
+select ID, TYPE_INDEX, TYPE_ID, DESCRIPTION, STATUS, VERSION, LAST_MODIFIED_USER_ID, LAST_MODIFIED_USER_NAME, LAST_MODIFIED_DATE_TIME, LAST_OPERATION_TYPE, EFFECTIVE_START_DATE_TIME, EFFECTIVE_END_DATE_TIME
+from es_117_extra
+    union
+select ID, TYPE_INDEX, TYPE_ID, DESCRIPTION, STATUS, VERSION, LAST_MODIFIED_USER_ID, LAST_MODIFIED_USER_NAME, LAST_MODIFIED_DATE_TIME, LAST_OPERATION_TYPE, EFFECTIVE_START_DATE_TIME, EFFECTIVE_END_DATE_TIME
+from mdm_116
+    union
+select ID, TYPE_INDEX, TYPE_ID, DESCRIPTION, STATUS, VERSION, LAST_MODIFIED_USER_ID, LAST_MODIFIED_USER_NAME, LAST_MODIFIED_DATE_TIME, LAST_OPERATION_TYPE, EFFECTIVE_START_DATE_TIME, EFFECTIVE_END_DATE_TIME
+from es_116_extra
+    union
+select ID, TYPE_INDEX, TYPE_ID, DESCRIPTION, STATUS, VERSION, LAST_MODIFIED_USER_ID, LAST_MODIFIED_USER_NAME, LAST_MODIFIED_DATE_TIME, LAST_OPERATION_TYPE, EFFECTIVE_START_DATE_TIME, EFFECTIVE_END_DATE_TIME
+from mdm_115
+    union
+select ID, TYPE_INDEX, TYPE_ID, DESCRIPTION, STATUS, VERSION, LAST_MODIFIED_USER_ID, LAST_MODIFIED_USER_NAME, LAST_MODIFIED_DATE_TIME, LAST_OPERATION_TYPE, EFFECTIVE_START_DATE_TIME, EFFECTIVE_END_DATE_TIME
+from es_115_extra
+    union
+select ID, TYPE_INDEX, TYPE_ID, DESCRIPTION, STATUS, VERSION, LAST_MODIFIED_USER_ID, LAST_MODIFIED_USER_NAME, LAST_MODIFIED_DATE_TIME, LAST_OPERATION_TYPE, EFFECTIVE_START_DATE_TIME, EFFECTIVE_END_DATE_TIME
+from mdm_b
+    union
+select ID, TYPE_INDEX, TYPE_ID, DESCRIPTION, STATUS, VERSION, LAST_MODIFIED_USER_ID, LAST_MODIFIED_USER_NAME, LAST_MODIFIED_DATE_TIME, LAST_OPERATION_TYPE, EFFECTIVE_START_DATE_TIME, EFFECTIVE_END_DATE_TIME
+from es_b_extra
+    union
+select ID, TYPE_INDEX, TYPE_ID, DESCRIPTION, STATUS, VERSION, LAST_MODIFIED_USER_ID, LAST_MODIFIED_USER_NAME, LAST_MODIFIED_DATE_TIME, LAST_OPERATION_TYPE, EFFECTIVE_START_DATE_TIME, EFFECTIVE_END_DATE_TIME
+from mdm_a
+    union
+select ID, TYPE_INDEX, TYPE_ID, DESCRIPTION, STATUS, VERSION, LAST_MODIFIED_USER_ID, LAST_MODIFIED_USER_NAME, LAST_MODIFIED_DATE_TIME, LAST_OPERATION_TYPE, EFFECTIVE_START_DATE_TIME, EFFECTIVE_END_DATE_TIME
+from es_a_extra
+    union
+select ID, TYPE_INDEX, TYPE_ID, DESCRIPTION, STATUS, VERSION, LAST_MODIFIED_USER_ID, LAST_MODIFIED_USER_NAME, LAST_MODIFIED_DATE_TIME, LAST_OPERATION_TYPE, EFFECTIVE_START_DATE_TIME, EFFECTIVE_END_DATE_TIME
+from mdm_6
+    union
+select ID, TYPE_INDEX, TYPE_ID, DESCRIPTION, STATUS, VERSION, LAST_MODIFIED_USER_ID, LAST_MODIFIED_USER_NAME, LAST_MODIFIED_DATE_TIME, LAST_OPERATION_TYPE, EFFECTIVE_START_DATE_TIME, EFFECTIVE_END_DATE_TIME
+from mdm_28
+    union
+select ID, TYPE_INDEX, TYPE_ID, DESCRIPTION, STATUS, VERSION, LAST_MODIFIED_USER_ID, LAST_MODIFIED_USER_NAME, LAST_MODIFIED_DATE_TIME, LAST_OPERATION_TYPE, EFFECTIVE_START_DATE_TIME, EFFECTIVE_END_DATE_TIME
+from eservice_full
+where TYPE_ID not in (4, 5,120,121,122,123,124,115,116,117, 84, 119, 125, 126, 6, 28);
+
+GO
+
 
 
 ```

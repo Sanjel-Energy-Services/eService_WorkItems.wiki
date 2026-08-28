@@ -65,7 +65,7 @@
 
 ### Bug Fix
  - ChangeRequest is not attached to Job Package correctly [#185](https://github.com/Sanjel-Energy-Services/SanjelEService/issues/185)
-
+ - Fix #660 bug
 > Database change
 ```sql
 

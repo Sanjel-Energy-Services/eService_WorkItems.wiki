@@ -14,7 +14,6 @@
  - Avoid sending message to MQ when server is not connected [#186](https://github.com/Sanjel-Energy-Services/eServiceExpress/issues/186)
  - Move plc sending cursor out of EseFlag table [#198](https://github.com/Sanjel-Energy-Services/eServiceExpress/issues/198)
 
-
 ### Bug fix - **eServiceOnline & eServiceCloud & DigitalResourceBoard**
  - DRB - Client Naming on Job Status VS Bulk Plant Pages  [#502](https://github.com/Sanjel-Energy-Services/eService_WorkItems/issues/502)
  - DRB - Bulk Plant Page Font Colour ISsues [#503](https://github.com/Sanjel-Energy-Services/eService_WorkItems/issues/503)
@@ -64,7 +63,9 @@
  - Create Procedure to find Duplicate Valid Records per Id in SanjelData DB [#2405](https://github.com/Sanjel-Energy-Services/DigitalResourceBoard/issues/2405)
  - Create Procedure to cleanup Duplicate Valid Records per Id in SanjelData DB [#2405](https://github.com/Sanjel-Energy-Services/DigitalResourceBoard/issues/2405)
 
-
+### Bug Fix
+ - ChangeRequest is not attached to Job Package correctly [#185](https://github.com/Sanjel-Energy-Services/SanjelEService/issues/185)
+ - Fix #660 bug [#619](https://github.com/Sanjel-Energy-Services/eServiceOnline/issues/619)
 > Database change
 ```sql
 

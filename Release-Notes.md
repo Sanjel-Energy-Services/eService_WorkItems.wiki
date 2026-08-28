@@ -64,8 +64,8 @@
  - Create Procedure to cleanup Duplicate Valid Records per Id in SanjelData DB [#2405](https://github.com/Sanjel-Energy-Services/DigitalResourceBoard/issues/2405)
 
 ### Bug Fix
- - ChangeRequest is not attached to Job Package correctly
-https://github.com/Sanjel-Energy-Services/SanjelEService/issues/185
+ - ChangeRequest is not attached to Job Package correctly [#185]
+(https://github.com/Sanjel-Energy-Services/SanjelEService/issues/185)
 
 > Database change
 ```sql

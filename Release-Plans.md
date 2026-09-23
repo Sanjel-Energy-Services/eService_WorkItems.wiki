@@ -2,8 +2,17 @@
 
 ### Mini project 9 & Transmission2
 
-<details><summary> Flush Enhancements & eServiceExpress Message Enhancements </summary>
+<details><summary> <b>Flush Enhancements & eServiceExpress Message Enhancements</b> </summary>
 
+<br/>
+
+**一、发布迭代版本**
+- 发布迭代：Mini project 9 & Transmission2
+- 发布功能：
+  - BlendFlush Enhancements
+  - eServiceExpress Message Enhancements
+
+**二、发布范围与版本**
 
 | 阶段 | 子系统 | 版本 | 说明 | 打包链接 |
 |---|---|---|---|---|

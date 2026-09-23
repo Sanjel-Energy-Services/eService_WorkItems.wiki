@@ -5,14 +5,6 @@
 <details><summary> Flush Enhancements & eServiceExpress Message Enhancements </summary>
 
 
-
-**一、发布迭代版本**
-- 发布迭代：Mini project 9 & Transmission2
-- 发布功能：
-  - BlendFlush Enhancements
-  - eServiceExpress Message Enhancements
-
-**二、发布范围与版本**
 | 阶段 | 子系统 | 版本 | 说明 | 打包链接 |
 |---|---|---|---|---|
 | **Phase 1** |  |  |  |  |
@@ -22,12 +14,13 @@
 |  | eServiceOnline | 7.3.8.0 | 与 SanjelEService-AVD/eServiceCloud 同阶段并行发布 | https://github.com/Sanjel-Energy-Services/eServiceOnline/actions/runs/35732713341 |
 |  | eServiceCloud | 7.4.0 | 与 SanjelEService-AVD/eServiceOnline 同阶段并行发布 | https://github.com/Sanjel-Energy-Services/eServiceCloud/actions/runs/35732278191 |
 |  | eServiceOnline.API | 7.3.8.0 |  | https://github.com/Sanjel-Energy-Services/eServiceOnline/actions/runs/35732713341 |
-|  | eServiceExpress | 2.1.4.25+ | 依赖旧版本 SanjelMessaging |  |
 | **Phase 2** |  |  |  |  |
+|  | eServiceExpress | 2.1.4.25+ | 依赖旧版本 SanjelMessaging |  |
+| **Phase 3** |  |  |  |  |
 |  | SanjelMessaging(PlcMessaging_Server) | 1.0.14.0 | 新服务器部署 | https://github.com/Sanjel-Energy-Services/SanjelMessaging/actions/runs/35735721325 |
 |  | SanjelMessaging(ExpressMessaging_Server) | 1.0.14.0 | 新服务器部署 | https://github.com/Sanjel-Energy-Services/SanjelMessaging/actions/runs/35735721325 |
 |  | SanjelMessaging(Mqtt Installers Setup) | 1.0.10.1 | 新服务器部署 | https://github.com/Sanjel-Energy-Services/SanjelMessaging/actions/runs/35735721325 |
-| **Phase 3** |  |  |  |  |
+| **Phase 4** |  |  |  |  |
 |  | SanjelEService | 7.3.7.4 | 与新版本 eServiceExpress(2.1.5.2+) 同步发布 | https://github.com/Sanjel-Energy-Services/SanjelEService/actions/runs/35736672792 |
 |  | eServiceExpress | 2.1.5.2+ | 依赖新服务器 SanjelMessaging | https://github.com/Sanjel-Energy-Services/eServiceExpress/actions/runs/35732438941 |
 

@@ -2,7 +2,7 @@
 
 ### Mini project 9 & Transmission2
 
-<details><summary> BlendFlush Enhancements & eServiceExpress Message Enhancements </summary>
+<details><summary> Flush Enhancements & eServiceExpress Message Enhancements </summary>
 
 
 

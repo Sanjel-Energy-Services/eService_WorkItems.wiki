@@ -51,5 +51,21 @@ flowchart LR
 ```
 
 
+**四、发布次序**
+
+1. SanjelEService.WCF 7.3.7.4
+
+2. eProgram 7.2.8.5
+
+3. 
+ - SanjelEService 7.3.7.4
+ - eServiceOnline 7.3.8.0
+ - eServiceCloud 7.4.0
+ 
+4. eServiceOnline.API 7.3.8.0
+
+5. 
+ - eServiceExpress 2.1.5.2
+ - SanjelMessagingg(PlcMessaging.Server)1.0.14.0
 
 </details>

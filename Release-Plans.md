@@ -13,7 +13,7 @@
   - eServiceExpress Message Enhancements
 
 **二、发布范围与版本清单**
-| 子系统 | 发布版本 | 说明 | 打包/产物链接 |
+| 子系统 | 发布版本 | 说明 | 打包链接 |
 |---|---:|---|---|
 | eProgram | 7.2.8.5 | 本次发布 | https://github.com/Sanjel-Energy-Services/SanjelClientSolutionTool/actions/runs/35728536325 |
 | SanjelEService | 7.3.7.4 | 与 WCF 同步 | https://github.com/Sanjel-Energy-Services/SanjelEService/actions/runs/35736672792 |

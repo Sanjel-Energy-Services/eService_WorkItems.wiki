@@ -41,20 +41,26 @@ flowchart LR
   WCF[SanjelEService.WCF]
   EPROG[eProgram]
   ESVC[SanjelEService]
+
   EON[eServiceOnline]
-  EAPI[eServiceOnline.API]
   ECLOUD[eServiceCloud]
   EEXP[eServiceExpress]
+
+  EAPI[eServiceOnline.API]
+  LAB[LabDataBase]
   MSG[PlcMessaging.Server]
 
   WCF --> EPROG
   WCF --> ESVC
   EPROG --> ESVC
+
   ESVC <--> EON
-  EON --- ECLOUD
-  ESVC --> EAPI
-  EON --> EAPI
-  ECLOUD --> EAPI
+  ESVC <--> ECLOUD
+  EON --> ECLOUD
+
+  EON --> LAB
+  ECLOUD --> LAB
+
   ESVC <--> EEXP
   EEXP --> MSG
 ```

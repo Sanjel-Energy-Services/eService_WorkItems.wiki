@@ -9,11 +9,6 @@
  - Refactor the authentication and authorization logic of the LabTesting project and use the SanjelData data source [#238](https://github.com/Sanjel-Energy-Services/LabDatabase/issues/238)
 
 
-### LocalData & PLCData Transmission Enhancement - **eServiceExpress:**
-
- - Avoid sending message to MQ when server is not connected [#186](https://github.com/Sanjel-Energy-Services/eServiceExpress/issues/186)
- - Move plc sending cursor out of EseFlag table [#198](https://github.com/Sanjel-Energy-Services/eServiceExpress/issues/198)
-
 ### Bug fix - **eServiceOnline & eServiceCloud & DigitalResourceBoard**
  - DRB - Client Naming on Job Status VS Bulk Plant Pages  [#502](https://github.com/Sanjel-Energy-Services/eService_WorkItems/issues/502)
  - DRB - Bulk Plant Page Font Colour ISsues [#503](https://github.com/Sanjel-Energy-Services/eService_WorkItems/issues/503)
@@ -43,7 +38,7 @@
 
 <details><summary>Application Changes</summary>
 
-### Flush Enhancement - **eServiceOnline:**
+### Flush Enhancement - **eServiceOnline.API:**
 
  - Enhance the DetermineNeedFlush [#634](https://github.com/Sanjel-Energy-Services/eServiceOnline/issues/634)
  - Enhance the DetermineFlushProduct [#636](https://github.com/Sanjel-Energy-Services/eServiceOnline/issues/636)
@@ -57,7 +52,14 @@
 
  - Add Validation for Required Plug Type When Job Interval Type Is Plug
 [#178](https://github.com/Sanjel-Energy-Services/SanjelEService/issues/178jel-Energy-Services/SanjelEService/issues/169)
- 
+
+
+### LocalData & PLCData Transmission Enhancement - **eServiceExpress:**
+
+ - Avoid sending message to MQ when server is not connected [#186](https://github.com/Sanjel-Energy-Services/eServiceExpress/issues/186)
+ - Move plc sending cursor out of EseFlag table [#198](https://github.com/Sanjel-Energy-Services/eServiceExpress/issues/198)
+
+
 ### SanjelData DB Enhancement
 
  - Create Procedure to find Duplicate Valid Records per Id in SanjelData DB [#2405](https://github.com/Sanjel-Energy-Services/DigitalResourceBoard/issues/2405)

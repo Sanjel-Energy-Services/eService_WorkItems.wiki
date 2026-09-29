@@ -38,7 +38,7 @@
 
 <details><summary>Application Changes</summary>
 
-### Flush Enhancement - **eServiceOnline.API:**
+### Flush Enhancement - **eServiceOnline:**
 
  - Enhance the DetermineNeedFlush [#634](https://github.com/Sanjel-Energy-Services/eServiceOnline/issues/634)
  - Enhance the DetermineFlushProduct [#636](https://github.com/Sanjel-Energy-Services/eServiceOnline/issues/636)

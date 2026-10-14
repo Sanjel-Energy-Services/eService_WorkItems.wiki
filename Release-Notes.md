@@ -1,5 +1,21 @@
 ## 2026
 
+### eServiceExpress PLC Uploading Enhancement
+
+<details><summary>2.1.5.5 Changes</summary>
+
+The changes are primarily focused on more reliable PLC/local-data transmission, database migration and cleanup, and a set of printing and job-data fixes.
+
+- **Transmission and resend reliability:** Refactored local-data resending and added handling for failed PLC/local-data transmission records, including records without associated messages. PLC sending now prioritizes non-idle data, avoids sending while the server is disconnected, and improves cursor and database-lock handling. 
+- **Database migration and cleanup:** Added a database-cleanup utility and moved transmission records into a dedicated Transmission database. Migration and post-migration cleanup were strengthened, and purging now better protects data that has not been fully synced. 
+- **PLC data handling:** PLC records now include the sending computer and server-send timestamp. Archiving and transmission-reset behavior were also adjusted for improved compatibility and reliability.
+- **Job and report fixes:** Corrected pumped-volume and revenue formatting in post-job reports, improved report printing, and synchronized job data to the job tag when a package is saved as Ready. 
+- **Logging and release maintenance:** Improved migration/cleanup logging, changed the Serilog minimum level to Verbose, and updated related library versions.
+
+This is a cumulative summary of the tagged release range; it omits intermediate merge and version-bump commits.
+
+</Details>
+
 ### Mini project 10
 
 <details><summary>Application Changes</summary>

@@ -34,6 +34,9 @@ This is a cumulative summary of the tagged release range; it omits intermediate 
  - BlendUnloadSheet information is lost after rescheduling the product haul [#589](https://github.com/Sanjel-Energy-Services/eServiceOnline/issues/589)
 
 
+### Ensure modified_username [#771](https://github.com/Sanjel-Energy-Services/eServiceCloud/issues/771)
+
+### Log review [#535](https://github.com/Sanjel-Energy-Services/eService_WorkItems/issues/535)
 
 
 

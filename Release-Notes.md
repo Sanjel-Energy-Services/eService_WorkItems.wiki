@@ -57,20 +57,20 @@ Related Issues: #238, #606, #602, #604, #603, #608
 - Fixed an issue where BlendUnloadSheet information was lost when a Product Haul was rescheduled. 
 - Fixed an issue where Job Cards were not being sent along with Product Hauls scheduled through the new Bulk Plant Board.
 
-2.3 Blend Management
+#### 2.3 Blend Management
 
 - Dry Blend Comparison：Updated Dry Blend comparison handling across eServiceOnline and eServiceCloud to improve consistency when comparing blend information
 - Fixed an issue that prevented users from transferring blends on a Rig Bin in eServiceOnline
 
-2.4 Treatment Report Validation
+#### 2.4 Treatment Report Validation
 
 Add validation so that the data/time in the treatment report cannot be greater than now
 
-2.5 Data Integrity and Audit Tracking
+#### 2.5 Data Integrity and Audit Tracking
 
  Ensure modified_username Is Recorded
 
-2.6 System Logging and Diagnostics
+#### 2.6 System Logging and Diagnostics
 
 Enhanced logging coverage to improve troubleshooting and system diagnostics across multiple applications and services.
 

@@ -21,19 +21,12 @@ This is a cumulative summary of the tagged release range; it omits intermediate 
 <details><summary>Application Changes</summary>
 
 ### 1.LabTesting Authentication and Authorization — LabDatabase [#238](https://github.com/Sanjel-Energy-Services/LabDatabase/issues/238)
-
 Refactored the LabTesting authentication and authorization architecture to use the SanjelData data source, improving the consistency and maintainability of user authentication and access control.
-
 Changes include:
-
 - Updated API controllers to work with the refactored authentication and authorization logic. [#602](https://github.com/Sanjel-Energy-Services/LabDatabase/issues/602)
-
 - Implemented UserGroup-to-UserRole mapping to support role-based access control.[#604](https://github.com/Sanjel-Energy-Services/LabDatabase/issues/604)
-
 - Migrated the required authentication and authorization data. [#603](https://github.com/Sanjel-Energy-Services/LabDatabase/issues/603)
-
 - Removed the dependency on the separate LabDatabase database. [#608](https://github.com/Sanjel-Energy-Services/LabDatabase/issues/608)
-
 
 ### 2.Bug fix - **eServiceOnline & eServiceCloud & DigitalResourceBoard**
 #### 2.1 Digital Resource Board (DRB)
@@ -43,7 +36,7 @@ Changes include:
 - Job Status Page — Improved the Job Status page by addressing navigation and filtering issues
     - Added the missing Job Status menu entry in DRB [#2445](https://github.com/Sanjel-Energy-Services/DigitalResourceBoard/issues/2445)
     - Fixed the Bulk Plant filter on the Job Status page so users can filter job information by the selected Bulk Plant [#905](https://github.com/Sanjel-Energy-Services/eServiceCloud/issues/905)
-- Job Status Board — Corrected the Prehydration indicator on the Job Status Board to display prehydration information for applicable blended products #904(https://github.com/Sanjel-Energy-Services/eServiceCloud/issues/904)
+- Job Status Board — Corrected the Prehydration indicator on the Job Status Board to display prehydration information for applicable blended products [#904](https://github.com/Sanjel-Energy-Services/eServiceCloud/issues/904)
 
 #### 2.2 Product Haul Management
 

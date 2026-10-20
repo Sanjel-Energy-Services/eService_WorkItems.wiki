@@ -38,41 +38,41 @@ Changes include:
 ### 2.Bug fix - **eServiceOnline & eServiceCloud & DigitalResourceBoard**
 #### 2.1 Digital Resource Board (DRB)
 
-- Improved the consistency of client names displayed on the Job Status and Bulk Plant pages #900(https://github.com/Sanjel-Energy-Services/eServiceCloud/issues/900)
-- Bulk Plant Page — Corrected font colour issues on the Bulk Plant page to improve text visibility and readability #903(https://github.com/Sanjel-Energy-Services/eServiceCloud/issues/903)
+- Improved the consistency of client names displayed on the Job Status and Bulk Plant pages [#900](https://github.com/Sanjel-Energy-Services/eServiceCloud/issues/900)
+- Bulk Plant Page — Corrected font colour issues on the Bulk Plant page to improve text visibility and readability [#903](https://github.com/Sanjel-Energy-Services/eServiceCloud/issues/903)
 - Job Status Page — Improved the Job Status page by addressing navigation and filtering issues
-    - Added the missing Job Status menu entry in DRB #2445(https://github.com/Sanjel-Energy-Services/DigitalResourceBoard/issues/2445)
-    - Fixed the Bulk Plant filter on the Job Status page so users can filter job information by the selected Bulk Plant #905(https://github.com/Sanjel-Energy-Services/eServiceCloud/issues/905)
+    - Added the missing Job Status menu entry in DRB [#2445](https://github.com/Sanjel-Energy-Services/DigitalResourceBoard/issues/2445)
+    - Fixed the Bulk Plant filter on the Job Status page so users can filter job information by the selected Bulk Plant [#905](https://github.com/Sanjel-Energy-Services/eServiceCloud/issues/905)
 - Job Status Board — Corrected the Prehydration indicator on the Job Status Board to display prehydration information for applicable blended products #904(https://github.com/Sanjel-Energy-Services/eServiceCloud/issues/904)
 
 #### 2.2 Product Haul Management
 
 - Product Haul Scheduling and Timing：Improved Product Haul scheduling and crew management across DRB, eServiceOnline, and eServiceCloud
-   - Improved handling of Product Haul scheduling and timing #2461(https://github.com/Sanjel-Energy-Services/DigitalResourceBoard/issues/2461)
-   - Enabled cancellation of scheduled Product Hauls after a job has been completed #910(https://github.com/Sanjel-Energy-Services/eServiceCloud/issues/910)
-- Fixed an issue where BlendUnloadSheet information was lost when a Product Haul was rescheduled. #589(https://github.com/Sanjel-Energy-Services/eServiceOnline/issues/589)
-- Fixed an issue where Job Cards were not being sent along with Product Hauls scheduled through the new Bulk Plant Board #921(https://github.com/Sanjel-Energy-Services/eServiceCloud/issues/921)
+   - Improved handling of Product Haul scheduling and timing [#2461](https://github.com/Sanjel-Energy-Services/DigitalResourceBoard/issues/2461)
+   - Enabled cancellation of scheduled Product Hauls after a job has been completed [#910](https://github.com/Sanjel-Energy-Services/eServiceCloud/issues/910)
+- Fixed an issue where BlendUnloadSheet information was lost when a Product Haul was rescheduled. [#589](https://github.com/Sanjel-Energy-Services/eServiceOnline/issues/589)
+- Fixed an issue where Job Cards were not being sent along with Product Hauls scheduled through the new Bulk Plant Board [#921](https://github.com/Sanjel-Energy-Services/eServiceCloud/issues/921)
 
 #### 2.3 Blend Management
 
-- Dry Blend Comparison：Updated Dry Blend comparison handling across eServiceOnline and eServiceCloud to improve consistency when comparing blend information #658(https://github.com/Sanjel-Energy-Services/eServiceOnline/issues/658)
-- Fixed an issue that prevented users from transferring blends on a Rig Bin in eServiceOnline #925(https://github.com/Sanjel-Energy-Services/eServiceOnline/issues/625)
+- Dry Blend Comparison：Updated Dry Blend comparison handling across eServiceOnline and eServiceCloud to improve consistency when comparing blend information [#658](https://github.com/Sanjel-Energy-Services/eServiceOnline/issues/658)
+- Fixed an issue that prevented users from transferring blends on a Rig Bin in eServiceOnline [#925](https://github.com/Sanjel-Energy-Services/eServiceOnline/issues/625)
 
 #### 2.4 Treatment Report Validation
 
-Add validation so that the data/time in the treatment report cannot be greater than now #200(https://github.com/Sanjel-Energy-Services/eServiceExpress/issues/200)
+Add validation so that the data/time in the treatment report cannot be greater than now [#200](https://github.com/Sanjel-Energy-Services/eServiceExpress/issues/200)
 
 #### 2.5 Data Integrity and Audit Tracking
 
- Ensure modified_username Is Recorded #771(https://github.com/Sanjel-Energy-Services/eServiceCloud/issues/771)
+ Ensure modified_username Is Recorded [#771](https://github.com/Sanjel-Energy-Services/eServiceCloud/issues/771)
 
 #### 2.6 System Logging and Diagnostics
 
-Enhanced logging coverage to improve troubleshooting and system diagnostics across multiple applications and services. #535(https://github.com/Sanjel-Energy-Services/eService_WorkItems/issues/535)
+Enhanced logging coverage to improve troubleshooting and system diagnostics across multiple applications and services. [#535](https://github.com/Sanjel-Energy-Services/eService_WorkItems/issues/535)
 
 #### 2.7 Rig Name Validation
 
-Restricted special characters in the Rig Name field in Call Sheets to prevent errors in the Digital Resource Board (DRB). Rig names now accept only letters, numbers, and spaces. #668(https://github.com/Sanjel-Energy-Services/eServiceOnline/issues/668)
+Restricted special characters in the Rig Name field in Call Sheets to prevent errors in the Digital Resource Board (DRB). Rig names now accept only letters, numbers, and spaces. [#668](https://github.com/Sanjel-Energy-Services/eServiceOnline/issues/668)
 
 
 

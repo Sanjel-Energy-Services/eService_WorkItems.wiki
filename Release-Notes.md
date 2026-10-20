@@ -20,19 +20,19 @@ This is a cumulative summary of the tagged release range; it omits intermediate 
 
 <details><summary>Application Changes</summary>
 
-### 1.LabTesting Authentication and Authorization — LabDatabase #238(https://github.com/Sanjel-Energy-Services/LabDatabase/issues/238)
+### 1.LabTesting Authentication and Authorization — LabDatabase [#238](https://github.com/Sanjel-Energy-Services/LabDatabase/issues/238)
 
 Refactored the LabTesting authentication and authorization architecture to use the SanjelData data source, improving the consistency and maintainability of user authentication and access control.
 
 Changes include:
 
-- Updated API controllers to work with the refactored authentication and authorization logic. #602(https://github.com/Sanjel-Energy-Services/LabDatabase/issues/602)
+- Updated API controllers to work with the refactored authentication and authorization logic. [#602](https://github.com/Sanjel-Energy-Services/LabDatabase/issues/602)
 
-- Implemented UserGroup-to-UserRole mapping to support role-based access control.#604(https://github.com/Sanjel-Energy-Services/LabDatabase/issues/604)
+- Implemented UserGroup-to-UserRole mapping to support role-based access control.[#604](https://github.com/Sanjel-Energy-Services/LabDatabase/issues/604)
 
-- Migrated the required authentication and authorization data. #603(https://github.com/Sanjel-Energy-Services/LabDatabase/issues/603)
+- Migrated the required authentication and authorization data. [#603](https://github.com/Sanjel-Energy-Services/LabDatabase/issues/603)
 
-- Removed the dependency on the separate LabDatabase database. #608(https://github.com/Sanjel-Energy-Services/LabDatabase/issues/608)
+- Removed the dependency on the separate LabDatabase database. [#608](https://github.com/Sanjel-Energy-Services/LabDatabase/issues/608)
 
 
 ### 2.Bug fix - **eServiceOnline & eServiceCloud & DigitalResourceBoard**

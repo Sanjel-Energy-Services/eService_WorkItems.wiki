@@ -20,7 +20,7 @@ This is a cumulative summary of the tagged release range; it omits intermediate 
 
 <details><summary>Application Changes</summary>
 
-### LabTesting Authentication and Authorization — LabDatabase 
+### 1.LabTesting Authentication and Authorization — LabDatabase 
 
 Refactored the LabTesting authentication and authorization architecture to use the SanjelData data source, improving the consistency and maintainability of user authentication and access control.
 
@@ -37,19 +37,45 @@ Changes include:
 Related Issues: #238, #606, #602, #604, #603, #608
 
 
-### Bug fix - **eServiceOnline & eServiceCloud & DigitalResourceBoard**
- - DRB - Client Naming on Job Status VS Bulk Plant Pages  [#502](https://github.com/Sanjel-Energy-Services/eService_WorkItems/issues/502)
- - DRB - Bulk Plant Page Font Colour ISsues [#503](https://github.com/Sanjel-Energy-Services/eService_WorkItems/issues/503)
- - DRB - Job Status page [#449](https://github.com/Sanjel-Energy-Services/eService_WorkItems/issues/449)
- - DRB - Job Status Board - Prehydration [#476](https://github.com/Sanjel-Energy-Services/eService_WorkItems/issues/476)
- - DRB Product Haul - timing of hauls [#498](https://github.com/Sanjel-Energy-Services/eService_WorkItems/issues/498)
- - BlendUnloadSheet information is lost after rescheduling the product haul [#589](https://github.com/Sanjel-Energy-Services/eServiceOnline/issues/589)
+### 2.Bug fix - **eServiceOnline & eServiceCloud & DigitalResourceBoard**
+#### 2.1 Digital Resource Board (DRB)
+
+- Improved the consistency of client names displayed on the Job Status and Bulk Plant pages #900
+- Bulk Plant Page — Corrected font colour issues on the Bulk Plant page to improve text visibility and readability #903
+- Job Status Page — Improved the Job Status page by addressing navigation and filtering issues
+    - Added the missing Job Status menu entry in DRB
+    - Fixed the Bulk Plant filter on the Job Status page so users can filter job information by the selected Bulk Plant
+- Job Status Board — Corrected the Prehydration indicator on the Job Status Board to display prehydration information for applicable blended products
+
+#### 2.2 Product Haul Management
+
+- Product Haul Scheduling and Timing：Improved Product Haul scheduling and crew management across DRB, eServiceOnline, and eServiceCloud
+   - Improved handling of Product Haul scheduling and timing
+   - Added a Cancel Product Haul option to the Crew Card right-click menu
+   - Enabled cancellation of scheduled Product Hauls after a job has been completed
+   - Improved visibility of scheduled and loaded crews
+- Fixed an issue where BlendUnloadSheet information was lost when a Product Haul was rescheduled. 
+- Fixed an issue where Job Cards were not being sent along with Product Hauls scheduled through the new Bulk Plant Board.
+
+2.3 Blend Management
+
+- Dry Blend Comparison：Updated Dry Blend comparison handling across eServiceOnline and eServiceCloud to improve consistency when comparing blend information
+- Fixed an issue that prevented users from transferring blends on a Rig Bin in eServiceOnline
+
+2.4 Treatment Report Validation
+
+Add validation so that the data/time in the treatment report cannot be greater than now
+
+2.5 Data Integrity and Audit Tracking
+
+ Ensure modified_username Is Recorded
+
+2.6 System Logging and Diagnostics
+
+Enhanced logging coverage to improve troubleshooting and system diagnostics across multiple applications and services.
 
 
-### Ensure modified_username [#771](https://github.com/Sanjel-Energy-Services/eServiceCloud/issues/771)
-
-### Log review [#535](https://github.com/Sanjel-Energy-Services/eService_WorkItems/issues/535)
-
+DRB — DC#1
 
 
 

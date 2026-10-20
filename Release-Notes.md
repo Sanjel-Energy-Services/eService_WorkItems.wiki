@@ -74,8 +74,11 @@ Add validation so that the data/time in the treatment report cannot be greater t
 
 Enhanced logging coverage to improve troubleshooting and system diagnostics across multiple applications and services.
 
+#### 2.7 Rig Name Validation
 
-DRB — DC#1
+Restricted special characters in the Rig Name field in Call Sheets to prevent errors in the Digital Resource Board (DRB). Rig names now accept only letters, numbers, and spaces.
+
+
 
 
 

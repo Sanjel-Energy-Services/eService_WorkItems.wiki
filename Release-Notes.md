@@ -20,9 +20,21 @@ This is a cumulative summary of the tagged release range; it omits intermediate 
 
 <details><summary>Application Changes</summary>
 
-### Refactor LabTesting authentication and authorization - **LabDatabase:**
+### LabTesting Authentication and Authorization — LabDatabase 
 
- - Refactor the authentication and authorization logic of the LabTesting project and use the SanjelData data source [#238](https://github.com/Sanjel-Energy-Services/LabDatabase/issues/238)
+Refactored the LabTesting authentication and authorization architecture to use the SanjelData data source, improving the consistency and maintainability of user authentication and access control.
+
+Changes include:
+
+- Updated API controllers to work with the refactored authentication and authorization logic.
+
+- Implemented UserGroup-to-UserRole mapping to support role-based access control.
+
+- Migrated the required authentication and authorization data.
+
+- Removed the dependency on the separate LabDatabase database.
+
+Related Issues: #238, #606, #602, #604, #603, #608
 
 
 ### Bug fix - **eServiceOnline & eServiceCloud & DigitalResourceBoard**

@@ -55,6 +55,19 @@ Changes include:
 - Add validation so that the data/time in the treatment report cannot be greater than now [#200](https://github.com/Sanjel-Energy-Services/eServiceExpress/issues/200)
 - fix -eServiceExpress version exception handling [#216](https://github.com/Sanjel-Energy-Services/SanjelEService/issues/216)
 
+#### 2.4 DRB
+
+- Fix: BUG - ActivePageCircuitManager.OnConnectionUpAsync throw exception #2440
+- Perf: 2425
+- Fix: DRB Employee filter made security management not working #2448
+- Pref: Reduce Call To GetHeighestVersion #2393
+- Fix: remove getheighestversion #2463
+- Fix: Job Status menu was not added in DRB #2445
+- feat: add email address field to user creation and editing forms with validation #2453
+- Fix dropdown select Usergroup and other dropdown releated #2460
+- Fix: all missing modified_username #2347
+
+
 ### 3.Data Integrity and System Logging Improvements
 
 #### 3.1 Data Integrity and Audit Tracking

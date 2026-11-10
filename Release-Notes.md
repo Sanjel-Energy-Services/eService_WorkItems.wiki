@@ -11,8 +11,8 @@ The changes are primarily focused on more reliable PLC/local-data transmission, 
 - **PLC data handling:** PLC records now include the sending computer and server-send timestamp. Archiving and transmission-reset behavior were also adjusted for improved compatibility and reliability.
 - **Job and report fixes:** Corrected pumped-volume and revenue formatting in post-job reports, improved report printing, and synchronized job data to the job tag when a package is saved as Ready. 
 - **Logging and release maintenance:** Improved migration/cleanup logging, changed the Serilog minimum level to Verbose, and updated related library versions.
-- **Addressed Alberta time zone changes[539](https://github.com/Sanjel-Energy-Services/eService_WorkItems/issues/539)
-- **Improved PLC data archiving efficiency and compatibility with legacy and new transmission records [312](https://github.com/Sanjel-Energy-Services/eServiceExpress/issues/312)
+- **Addressed Alberta time zone changes**[539](https://github.com/Sanjel-Energy-Services/eService_WorkItems/issues/539)
+- **Improved PLC data archiving efficiency and compatibility with legacy and new transmission records** [312](https://github.com/Sanjel-Energy-Services/eServiceExpress/issues/312)
 
 This is a cumulative summary of the tagged release range; it omits intermediate merge and version-bump commits.
 

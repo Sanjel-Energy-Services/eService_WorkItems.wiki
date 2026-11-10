@@ -2,7 +2,7 @@
 
 ### eServiceExpress PLC Uploading Enhancement
 
-<details><summary>2.1.5.5 Changes</summary>
+<details><summary>2.1.6.3 Changes</summary>
 
 The changes are primarily focused on more reliable PLC/local-data transmission, database migration and cleanup, and a set of printing and job-data fixes.
 
@@ -11,6 +11,8 @@ The changes are primarily focused on more reliable PLC/local-data transmission, 
 - **PLC data handling:** PLC records now include the sending computer and server-send timestamp. Archiving and transmission-reset behavior were also adjusted for improved compatibility and reliability.
 - **Job and report fixes:** Corrected pumped-volume and revenue formatting in post-job reports, improved report printing, and synchronized job data to the job tag when a package is saved as Ready. 
 - **Logging and release maintenance:** Improved migration/cleanup logging, changed the Serilog minimum level to Verbose, and updated related library versions.
+- **Addressed Alberta time zone changes[539](https://github.com/Sanjel-Energy-Services/eService_WorkItems/issues/539)
+- **Improved PLC data archiving efficiency and compatibility with legacy and new transmission records [312](https://github.com/Sanjel-Energy-Services/eServiceExpress/issues/312)
 
 This is a cumulative summary of the tagged release range; it omits intermediate merge and version-bump commits.
 
@@ -25,10 +27,6 @@ https://github.com/Sanjel-Energy-Services/eService_WorkItems/issues/540)
   - Fixed incorrect product displays across job types in eProgram (Mini Project 9)[59](https://github.com/Sanjel-Energy-Services/SanjelClientSolutionTool/issues/59)
   - Resolved logging and data archiving issues in the new eServiceExpress version (Mini Project 9)[303](https://github.com/Sanjel-Energy-Services/eServiceExpress/issues/303)
   - Fixed exceptions during Job Tag updates when saving job packages [208](https://github.com/Sanjel-Energy-Services/SanjelEService/issues/208)
-  - Addressed Alberta time zone changes[539](https://github.com/Sanjel-Energy-Services/eService_WorkItems/issues/539)
-  - Reviewed .NET 10 upgrade requirements and compatibility [546](https://github.com/Sanjel-Energy-Services/eService_WorkItems/issues/546)
--PLC Data Improvements
-  - Improved PLC data archiving efficiency and compatibility with legacy and new transmission records [312](https://github.com/Sanjel-Energy-Services/eServiceExpress/issues/312)
   - Prepared test data for CSV-based PLC data import and archiving validation [308](https://github.com/Sanjel-Energy-Services/eServiceExpress/issues/308)
 > Database change
 

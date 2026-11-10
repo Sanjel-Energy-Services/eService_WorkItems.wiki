@@ -16,7 +16,16 @@ This is a cumulative summary of the tagged release range; it omits intermediate 
 
 </Details>
 
+### Other Changes in October 2026
+
 ### Mini project 10
+<details><summary>Application Changes</summary>
+> Database change
+```sql
+
+```
+
+</details>
 
 <details><summary>Application Changes</summary>
 

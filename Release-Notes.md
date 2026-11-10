@@ -24,7 +24,7 @@ https://github.com/Sanjel-Energy-Services/eService_WorkItems/issues/540)
 
 
 > Database change
-```sql
+
 
 
 </details>

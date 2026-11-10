@@ -24,7 +24,6 @@ This is a cumulative summary of the tagged release range; it omits intermediate 
 - Reviewed and updated applications to support the email domain transition from sanjel.com to step-es.com [540](
 https://github.com/Sanjel-Energy-Services/eService_WorkItems/issues/540)
 - Application Maintenance & Enhancements
-  - Fixed incorrect product displays across job types in eProgram (Mini Project 9)[59](https://github.com/Sanjel-Energy-Services/SanjelClientSolutionTool/issues/59)
   - Resolved logging and data archiving issues in the new eServiceExpress version (Mini Project 9)[303](https://github.com/Sanjel-Energy-Services/eServiceExpress/issues/303)
   - Fixed exceptions during Job Tag updates when saving job packages [208](https://github.com/Sanjel-Energy-Services/SanjelEService/issues/208)
   - Prepared test data for CSV-based PLC data import and archiving validation [308](https://github.com/Sanjel-Energy-Services/eServiceExpress/issues/308)
@@ -74,7 +73,7 @@ Changes include:
 
 - Add validation so that the data/time in the treatment report cannot be greater than now [#200](https://github.com/Sanjel-Energy-Services/eServiceExpress/issues/200)
 - fix -eServiceExpress version exception handling [#216](https://github.com/Sanjel-Energy-Services/SanjelEService/issues/216)
-
+- Fixed incorrect product displays across job types in eProgram (Mini Project 9)[59](https://github.com/Sanjel-Energy-Services/SanjelClientSolutionTool/issues/59)
 #### 2.4 DRB
 
 - Fix: BUG - ActivePageCircuitManager.OnConnectionUpAsync throw exception #2440

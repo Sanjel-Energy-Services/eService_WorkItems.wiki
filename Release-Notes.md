@@ -21,7 +21,9 @@ This is a cumulative summary of the tagged release range; it omits intermediate 
 
 - Reviewed and updated applications to support the email domain transition from sanjel.com to step-es.com [540](
 https://github.com/Sanjel-Energy-Services/eService_WorkItems/issues/540)
-
+- Application Maintenance & Enhancements
+  - Fixed incorrect product displays across job types in eProgram (Mini Project 9)[59](https://github.com/Sanjel-Energy-Services/SanjelClientSolutionTool/issues/59)
+  - Resolved logging and data archiving issues in the new eServiceExpress version (Mini Project 9)[303](https://github.com/Sanjel-Energy-Services/eServiceExpress/issues/303)
 
 > Database change
 

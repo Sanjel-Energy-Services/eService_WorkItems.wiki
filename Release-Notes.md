@@ -18,6 +18,10 @@ This is a cumulative summary of the tagged release range; it omits intermediate 
 
 ### Other Changes in October 2026
 <details><summary>Application Changes</summary>
+- Reviewed and updated applications to support the email domain transition from sanjel.com to step-es.com [540](
+https://github.com/Sanjel-Energy-Services/eService_WorkItems/issues/540)
+
+
 > Database change
 ```sql
 

@@ -21,7 +21,6 @@ This is a cumulative summary of the tagged release range; it omits intermediate 
 > Database change
 ```sql
 
-```
 
 </details>
 
